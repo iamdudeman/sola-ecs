@@ -50,7 +50,7 @@ public class Example {
         public void update(World world, float deltaTime) {
             world.createView().of(ExampleComponent.class)
                 .getEntries()
-                .forEach(view -> System.out.println(view.getC1().message()));
+                .forEach(entry -> System.out.println(entry.c1().message()));
         }
     }
 }
@@ -58,7 +58,7 @@ public class Example {
 
 ## Performance
 
-Execute benchmark view gradle task `jmhBenchmark` in verification category.
+Execute benchmark via gradle task `jmhBenchmark` in verification category.
 
 Results:
 ```
