@@ -122,6 +122,17 @@ implements <a href="ViewEntry.html" title="interface in technology.sola.ecs.view
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br>T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#c(int)" class="member-name-link">c</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets a component from the component array at desired index.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br>T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#c(int,java.lang.Class)" class="member-name-link">c</a><wbr>(int&nbsp;index,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;componentClass)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Gets a component from the component array at desired index.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#components()" class="member-name-link">components</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -185,6 +196,38 @@ implements <a href="ViewEntry.html" title="interface in technology.sola.ecs.view
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="c(int)">
+<h3>c</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">c</span><wbr><span class="parameters">(int&nbsp;index)</span></div>
+<div class="block">Gets a component from the component array at desired index. The order is based on how the view was created.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> type</dd>
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the component in the array</dd>
+<dt>Returns:</dt>
+<dd>the component or null</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="c(int,java.lang.Class)">
+<h3>c</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">c</span><wbr><span class="parameters">(int&nbsp;index,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;componentClass)</span></div>
+<div class="block">Gets a component from the component array at desired index. The order is based on how the view was created.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> type</dd>
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the component in the array</dd>
+<dd><code>componentClass</code> - the class of the component for the explicit cast</dd>
+<dt>Returns:</dt>
+<dd>the component or null</dd>
+</dl>
+</section>
+</li>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
