@@ -244,6 +244,30 @@ class WorldTest {
       assertEquals(1, view.getEntries().size());
       assertEquals(entity, view.getEntries().iterator().next().entity());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void whenViewNCreated_shouldExposeComponentsOutsideViewPackage() {
+      World world = new World(2);
+      TestComponent1 testComponent = new TestComponent1();
+      TestComponent2 testComponent2 = new TestComponent2();
+      TestComponent3 testComponent3 = new TestComponent3();
+      TestComponent4 testComponent4 = new TestComponent4();
+      TestComponent5 testComponent5 = new TestComponent5();
+      world.createEntity(testComponent, testComponent2, testComponent3, testComponent4, testComponent5);
+      world.update();
+
+      var view = world.createView().of(new Class[] {
+        TestComponent1.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent5.class
+      });
+      assertEquals(1, view.getEntries().size());
+
+      var entry = view.getEntries().iterator().next();
+      TestComponent1 c1 = entry.c(0);
+      assertEquals(testComponent, c1);
+      assertEquals(testComponent2, entry.c(1, TestComponent2.class));
+      assertEquals(testComponent5, entry.c(4, TestComponent5.class));
+    }
   }
 
   @Nested
@@ -340,5 +364,14 @@ class WorldTest {
   }
 
   private record TestComponent2() implements Component {
+  }
+
+  private record TestComponent3() implements Component {
+  }
+
+  private record TestComponent4() implements Component {
+  }
+
+  private record TestComponent5() implements Component {
   }
 }
