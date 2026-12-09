@@ -82,7 +82,7 @@ public class SolaEcs {
   }
 
   /**
-   * Adds an {@link EcsSystem} to the collection.
+   * Adds an {@link EcsSystem} to the collection. Systems with the same order run in the order they were added.
    *
    * @param ecsSystem the {@code EcsSystem} to add
    */
@@ -90,7 +90,7 @@ public class SolaEcs {
     int insertIndex = 0;
 
     for (EcsSystem orderedUpdateSystem : ecsSystems) {
-      if (ecsSystem.getOrder() <= orderedUpdateSystem.getOrder()) {
+      if (ecsSystem.getOrder() < orderedUpdateSystem.getOrder()) {
         break;
       }
 

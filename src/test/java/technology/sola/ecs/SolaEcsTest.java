@@ -55,6 +55,27 @@ class SolaEcsTest {
     }
 
     @Test
+    void whenAddingWithSameOrder_shouldKeepInsertionOrder() {
+      EcsSystem ecsSystem = Mockito.mock(EcsSystem.class);
+      Mockito.when(ecsSystem.getOrder()).thenReturn(0);
+      EcsSystem ecsSystem2 = Mockito.mock(EcsSystem.class);
+      Mockito.when(ecsSystem2.getOrder()).thenReturn(1);
+      EcsSystem ecsSystem3 = Mockito.mock(EcsSystem.class);
+      Mockito.when(ecsSystem3.getOrder()).thenReturn(0);
+      EcsSystem ecsSystem4 = Mockito.mock(EcsSystem.class);
+      Mockito.when(ecsSystem4.getOrder()).thenReturn(0);
+
+      solaEcs.addSystems(ecsSystem, ecsSystem2, ecsSystem3, ecsSystem4);
+
+      Iterator<EcsSystem> iter = solaEcs.systemIterator();
+
+      assertEquals(ecsSystem, iter.next());
+      assertEquals(ecsSystem3, iter.next());
+      assertEquals(ecsSystem4, iter.next());
+      assertEquals(ecsSystem2, iter.next());
+    }
+
+    @Test
     void whenRemoving_shouldRemoveSystem() {
       EcsSystem ecsSystem = Mockito.mock(EcsSystem.class);
       Mockito.when(ecsSystem.getOrder()).thenReturn(1);
