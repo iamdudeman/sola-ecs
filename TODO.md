@@ -3,7 +3,6 @@
 
 ## Performance
 
-- [ ] `World.getComponent` / `hasComponent` use `computeIfAbsent`, so querying a component type that no entity has yet allocates a full-capacity array and adds it to the map (which also slows `getCurrentComponents` and `destroy`). Use `get()` with a null check.
 - [ ] Every add / remove / disable / destroy notifies every cached view, and each view does a linear `isWatchingComponent` check. Index views by watched component class (`Map<Class, List<ViewImpl>>`) so a change only touches views that care.
 - [ ] `ViewImpl` stores entries in a `HashMap<Integer, E>`; iterating `values()` is pointer-chasing with boxed keys and no guaranteed order. Use a dense `ArrayList<E>` plus an index map (sparse set, swap-remove) for faster, stable iteration.
 - [ ] Component lookup goes through a `HashMap<Class, Component[]>`. Assign each component class a small integer id (via `ClassValue` or a registry) and store components in a `Component[][]`.
