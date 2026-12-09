@@ -30,7 +30,6 @@
 
 ## Bugs
 
-- [ ] `ViewNEntry.c(int)` and `c(int, Class)` are package-private, so `ViewN` is unusable outside the library (`ViewNTest` is in the same package, which hides it).
 - [ ] Stale `Entity` references act on new entities. Mutations record only `entityIndex` and slots are reused, so `stale.addComponent(x)`, `stale.destroy()` or `stale.getComponent(...)` affect whatever entity now holds the slot. Have mutations carry the `Entity` instance (or a generation number) and check `entities[idx] == entity` before applying.
 - [ ] Unique ids repeat when slots are reused: ids are `baseUuid + entityIndex`, so a new entity in a reused slot gets the destroyed entity's id. Generate from a monotonically increasing counter instead.
 - [ ] Disabled entities appear in views when a component is added: `ViewImpl.addEntryIfValidEntity` never checks `entity.isDisabled()`.

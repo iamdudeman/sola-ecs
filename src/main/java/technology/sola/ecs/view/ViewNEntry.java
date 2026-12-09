@@ -25,7 +25,7 @@ public record ViewNEntry(
    * @return the component or null
    */
   @SuppressWarnings("unchecked")
-  <T extends Component> T c(int index) {
+  public <T extends Component> T c(int index) {
     return (T) components.get(index);
   }
 
@@ -37,7 +37,7 @@ public record ViewNEntry(
    * @param <T>            the {@link Component} type
    * @return the component or null
    */
-  <T extends Component> T c(int index, Class<T> componentClass) {
+  public <T extends Component> T c(int index, Class<T> componentClass) {
     return componentClass.cast(components.get(index));
   }
 }
