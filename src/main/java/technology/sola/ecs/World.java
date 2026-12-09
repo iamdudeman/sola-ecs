@@ -268,12 +268,9 @@ public class World {
 
   @Nullable
   <T extends Component> T getComponent(int entityIndex, Class<T> componentClass) {
-    @Nullable Component[] componentsOfType = components.computeIfAbsent(
-      componentClass,
-      componentsMappingFunction
-    );
+    @Nullable Component[] componentsOfType = components.get(componentClass);
 
-    return componentClass.cast(componentsOfType[entityIndex]);
+    return componentsOfType == null ? null : componentClass.cast(componentsOfType[entityIndex]);
   }
 
   List<Class<? extends Component>> getCurrentComponents(int entityIndex) {
@@ -289,12 +286,9 @@ public class World {
   }
 
   boolean hasComponent(int entityIndex, Class<? extends Component> componentClass) {
-    @Nullable Component[] componentsOfType = components.computeIfAbsent(
-      componentClass,
-      componentsMappingFunction
-    );
+    @Nullable Component[] componentsOfType = components.get(componentClass);
 
-    return componentsOfType[entityIndex] != null;
+    return componentsOfType != null && componentsOfType[entityIndex] != null;
   }
 
   void removeComponent(int entityIndex, Class<? extends Component> componentClass, boolean updateViewCache) {

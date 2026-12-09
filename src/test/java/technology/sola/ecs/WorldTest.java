@@ -312,6 +312,21 @@ class WorldTest {
     assertNull(world.getComponent(0, TestComponent1.class));
   }
 
+  @Test
+  void whenQueryingComponentTypeNeverAdded_shouldReturnNullAndFalse() {
+    World world = new World(1);
+    world.createEntity();
+
+    assertNull(world.getComponent(0, TestComponent1.class));
+    assertFalse(world.hasComponent(0, TestComponent1.class));
+
+    TestComponent1 testComponent = new TestComponent1();
+    world.addComponent(0, testComponent);
+
+    assertEquals(testComponent, world.getComponent(0, TestComponent1.class));
+    assertTrue(world.hasComponent(0, TestComponent1.class));
+  }
+
   @Nested
   class update {
     @Test
