@@ -56,7 +56,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#addComponent(technology.sola.ecs.Component)" class="member-name-link">addComponent(Component)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
 <dd>
-<div class="block">Adds a <a href="technology.sola.ecs/technology/sola/ecs/Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> to this Entity.</div>
+<div class="block">Queues adding a <a href="technology.sola.ecs/technology/sola/ecs/Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> to this Entity.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html#addSystem(technology.sola.ecs.EcsSystem)" class="member-name-link">addSystem(EcsSystem)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html" title="class in technology.sola.ecs">SolaEcs</a></dt>
 <dd>
@@ -351,7 +351,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the <a href="technology.sola.ecs/technology/sola/ecs/EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> corresponding to the passed class.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html#getSystems()" class="member-name-link">getSystems()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html" title="class in technology.sola.ecs">SolaEcs</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns a read-only view of the current <a href="technology.sola.ecs/technology/sola/ecs/EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s in update order.</div>
+</dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#getUniqueId()" class="member-name-link">getUniqueId()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
 <dd>
 <div class="block">Gets the unique id of this entity that persists through serialization and deserialization.</div>
@@ -393,6 +395,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/EcsSystem.html#isActive()" class="member-name-link">isActive()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a></dt>
 <dd>
 <div class="block">Returns true if this <a href="technology.sola.ecs/technology/sola/ecs/EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> is active.</div>
+</dd>
+<dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#isAlive()" class="member-name-link">isAlive()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
+<dd>
+<div class="block">Returns whether this Entity still exists in its <a href="technology.sola.ecs/technology/sola/ecs/World.html" title="class in technology.sola.ecs"><code>World</code></a>.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#isDisabled()" class="member-name-link">isDisabled()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
 <dd>
@@ -466,7 +472,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#removeComponent(java.lang.Class)" class="member-name-link">removeComponent(Class&lt;? extends Component&gt;)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
 <dd>
-<div class="block">Removes a <a href="technology.sola.ecs/technology/sola/ecs/Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> from this Entity.</div>
+<div class="block">Queues removing a <a href="technology.sola.ecs/technology/sola/ecs/Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> from this Entity.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html#removeSystem(technology.sola.ecs.EcsSystem)" class="member-name-link">removeSystem(EcsSystem)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html" title="class in technology.sola.ecs">SolaEcs</a></dt>
 <dd>
@@ -481,11 +487,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#setDisabled(boolean)" class="member-name-link">setDisabled(boolean)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
 <dd>
-<div class="block">Updates the disabled state of this Entity.</div>
+<div class="block">Queues an update to the disabled state of this Entity.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/Entity.html#setName(java.lang.String)" class="member-name-link">setName(String)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs">Entity</a></dt>
 <dd>
-<div class="block">Sets the name of this Entity.</div>
+<div class="block">Queues setting the name of this Entity.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html#setWorld(technology.sola.ecs.World)" class="member-name-link">setWorld(World)</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/SolaEcs.html" title="class in technology.sola.ecs">SolaEcs</a></dt>
 <dd>
@@ -571,7 +577,8 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="technology.sola.ecs/technology/sola/ecs/World.html#update()" class="member-name-link">update()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/World.html" title="class in technology.sola.ecs">World</a></dt>
 <dd>
-<div class="block">Applies all entity mutations that happened during the previous frame.</div>
+<div class="block">Applies all queued <a href="technology.sola.ecs/technology/sola/ecs/Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> mutations (creation, component changes, name and disabled state changes, and
+ destruction) in the order they were made.</div>
 </dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/cache/EntityNameCache.html#update(technology.sola.ecs.Entity,java.lang.String)" class="member-name-link">update(Entity, String)</a> - Method in class technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/EntityNameCache.html" title="class in technology.sola.ecs.cache">EntityNameCache</a></dt>
 <dd>

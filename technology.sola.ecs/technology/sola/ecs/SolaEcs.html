@@ -134,7 +134,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSystems()" class="member-name-link">getSystems</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a read-only view of the current <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s in update order.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="World.html" title="class in technology.sola.ecs">World</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWorld()" class="member-name-link">getWorld</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -291,9 +293,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getSystems()">
 <h3>getSystems</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&gt;</span>&nbsp;<span class="element-name">getSystems</span>()</div>
+<div class="block">Returns a read-only view of the current <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s in update order. The view reflects later calls to
+ <a href="#addSystem(technology.sola.ecs.EcsSystem)"><code>addSystem(EcsSystem)</code></a> and <a href="#removeSystem(technology.sola.ecs.EcsSystem)"><code>removeSystem(EcsSystem)</code></a>, which are the only way to change the systems.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of the current <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s</dd>
+<dd>an unmodifiable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of the current <code>EcsSystem</code>s</dd>
 </dl>
 </section>
 </li>

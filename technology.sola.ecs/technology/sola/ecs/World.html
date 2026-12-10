@@ -80,7 +80,21 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">World</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">World contains arrays of <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s and methods for creating <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> instances and searching for
- entities.</div>
+ entities.
+
+ <h2>Deferred mutations</h2>
+ Creating an <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> and changing one (adding or removing <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s, renaming, enabling or disabling,
+ destroying) are queued and only applied, in the order they were made, when <a href="#update()"><code>update()</code></a> is called.
+ <a href="SolaEcs.html#updateWorld(float)"><code>SolaEcs.updateWorld(float)</code></a> calls it after all <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s have run. A newly created <code>Entity</code>
+ is returned by <a href="#getEntityAtIndex(int)"><code>getEntityAtIndex(int)</code></a>, <a href="#findEntityByUniqueId(java.lang.String)"><code>findEntityByUniqueId(String)</code></a> and <a href="#getEntities()"><code>getEntities()</code></a>
+ right away, but until <code>update()</code> it is disabled, has no <code>Component</code>s or name, and does not appear in
+ <a href="#getEnabledEntities()"><code>getEnabledEntities()</code></a>, <a href="#findEntitiesWithComponents(java.lang.Class...)"><code>findEntitiesWithComponents(Class[])</code></a>, <a href="#findEntityByName(java.lang.String)"><code>findEntityByName(String)</code></a> or
+ any <a href="view/View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>. See <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> for details.
+
+ <h2>Component classes</h2>
+ <code>Component</code>s are stored under their exact runtime class (<code>component.getClass()</code>). Lookups by a superclass
+ or interface, such as <code>findEntitiesWithComponents(Base.class)</code> or a view of <code>Base.class</code>, will not match
+ a subclass or anonymous-class instance.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -183,7 +197,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Applies all entity mutations that happened during the previous frame.</div>
+<div class="block">Applies all queued <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> mutations (creation, component changes, name and disabled state changes, and
+ destruction) in the order they were made.</div>
 </div>
 </div>
 </div>
@@ -280,7 +295,9 @@ loadScripts(document, 'script');</script>
  @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</span></div>
 <div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a set unique id. It is initialized with name and components. If
- the provided unique id is null, then one will be generated.</div>
+ the provided unique id is null, then one will be generated.
+ <p>
+ The <code>Entity</code> is disabled and its name and components are not set until the next <a href="#update()"><code>update()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>uniqueId</code> - the unique id to initialize this Entity with or null to generate one automatically</dd>
@@ -396,7 +413,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="update()">
 <h3>update</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">update</span>()</div>
-<div class="block">Applies all entity mutations that happened during the previous frame. Should be called at the end of a frame.</div>
+<div class="block">Applies all queued <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> mutations (creation, component changes, name and disabled state changes, and
+ destruction) in the order they were made. Should be called at the end of a frame;
+ <a href="SolaEcs.html#updateWorld(float)"><code>SolaEcs.updateWorld(float)</code></a> calls it after all <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s have run.</div>
 </section>
 </li>
 </ul>

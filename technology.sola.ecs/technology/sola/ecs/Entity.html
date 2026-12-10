@@ -79,7 +79,30 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@NullMarked
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">Entity</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">An Entity is identified by its index in the <a href="World.html" title="class in technology.sola.ecs"><code>World</code></a> that ties a set of <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s together.</div>
+<div class="block">An Entity is identified by its index in the <a href="World.html" title="class in technology.sola.ecs"><code>World</code></a> that ties a set of <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s together.
+
+ <h2>Deferred mutations</h2>
+ Changes made through an Entity (<a href="#addComponent(technology.sola.ecs.Component)"><code>addComponent(Component)</code></a>, <a href="#removeComponent(java.lang.Class)"><code>removeComponent(Class)</code></a>,
+ <a href="#setName(java.lang.String)"><code>setName(String)</code></a>, <a href="#setDisabled(boolean)"><code>setDisabled(boolean)</code></a> and <a href="#destroy()"><code>destroy()</code></a>), as well as the name and components
+ passed to <a href="World.html#createEntity(java.lang.String,java.lang.String,technology.sola.ecs.Component...)"><code>World.createEntity(String, String, Component...)</code></a>, are queued. They are applied in the order they
+ were made when <a href="World.html#update()"><code>World.update()</code></a> is called (<a href="SolaEcs.html#updateWorld(float)"><code>SolaEcs.updateWorld(float)</code></a> calls it after all
+ <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s have run). Until then, reads return the previous state. For example, after
+ <code>createEntity(...)</code> or <code>addComponent(...)</code> and before <code>World.update()</code>:
+ <ul>
+   <li><a href="#getComponent(java.lang.Class)"><code>getComponent(Class)</code></a> returns <code>null</code> and <a href="#hasComponent(java.lang.Class)"><code>hasComponent(Class)</code></a> returns <code>false</code>
+   for the new component</li>
+   <li><a href="#isDisabled()"><code>isDisabled()</code></a> returns <code>true</code> for a newly created Entity</li>
+   <li><a href="#getName()"><code>getName()</code></a> returns the previous name (or <code>null</code> for a new Entity) and
+   <a href="World.html#findEntityByName(java.lang.String)"><code>World.findEntityByName(String)</code></a> does not find the new name</li>
+   <li><a href="view/View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>s do not include the change</li>
+   <li><a href="#isAlive()"><code>isAlive()</code></a> still returns <code>true</code> after <a href="#destroy()"><code>destroy()</code></a> is called</li>
+ </ul>
+
+ <h2>Component classes</h2>
+ A Component is stored under its exact runtime class (<code>component.getClass()</code>), not under any superclass or
+ interface it extends or implements. <code>getComponent(Base.class)</code> will not find an instance of a subclass of
+ <code>Base</code> or of an anonymous class, and <code>removeComponent(Base.class)</code> will not remove it. Adding a Component
+ whose exact class is already present on this Entity replaces the existing instance.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -97,7 +120,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addComponent(technology.sola.ecs.Component)" class="member-name-link">addComponent</a><wbr>(<a href="Component.html" title="interface in technology.sola.ecs">Component</a>&nbsp;component)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> to this Entity.</div>
+<div class="block">Queues adding a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> to this Entity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#destroy()" class="member-name-link">destroy</a>()</code></div>
@@ -135,24 +158,29 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns true if this <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> has the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isDisabled()" class="member-name-link">isDisabled</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isAlive()" class="member-name-link">isAlive</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns whether this Entity still exists in its <a href="World.html" title="class in technology.sola.ecs"><code>World</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isDisabled()" class="member-name-link">isDisabled</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns whether this Entity should be considered disabled or not.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeComponent(java.lang.Class)" class="member-name-link">removeComponent</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClassToRemove)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Queues removing a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> from this Entity.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeComponent(java.lang.Class)" class="member-name-link">removeComponent</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClassToRemove)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDisabled(boolean)" class="member-name-link">setDisabled</a><wbr>(boolean&nbsp;disabled)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Removes a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> from this Entity.</div>
+<div class="block">Queues an update to the disabled state of this Entity.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDisabled(boolean)" class="member-name-link">setDisabled</a><wbr>(boolean&nbsp;disabled)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setName(java.lang.String)" class="member-name-link">setName</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates the disabled state of this Entity.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setName(java.lang.String)" class="member-name-link">setName</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the name of this Entity.</div>
+<div class="block">Queues setting the name of this Entity.</div>
 </div>
 </div>
 </div>
@@ -208,7 +236,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="setName(java.lang.String)">
 <h3>setName</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">setName</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
-<div class="block">Sets the name of this Entity. A name can be used to look up an Entity via <a href="World.html#findEntityByName(java.lang.String)"><code>World.findEntityByName(String)</code></a>.</div>
+<div class="block">Queues setting the name of this Entity. A name can be used to look up an Entity via
+ <a href="World.html#findEntityByName(java.lang.String)"><code>World.findEntityByName(String)</code></a>. The change is applied on the next <a href="World.html#update()"><code>World.update()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - the name of the Entity</dd>
@@ -218,10 +247,24 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="isAlive()">
+<h3>isAlive</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAlive</span>()</div>
+<div class="block">Returns whether this Entity still exists in its <a href="World.html" title="class in technology.sola.ecs"><code>World</code></a>. An Entity is alive from the moment it is created
+ until a queued <a href="#destroy()"><code>destroy()</code></a> is applied by <a href="World.html#update()"><code>World.update()</code></a>. Once an Entity is no longer alive, its index
+ may be reused by a new Entity, so a stale reference should not be used to read or mutate the <code>World</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if this Entity still exists in its <code>World</code></dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="isDisabled()">
 <h3>isDisabled</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isDisabled</span>()</div>
-<div class="block">Returns whether this Entity should be considered disabled or not.</div>
+<div class="block">Returns whether this Entity should be considered disabled or not. A newly created Entity is disabled until
+ <a href="World.html#update()"><code>World.update()</code></a> is called.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true if this Entity is disabled</dd>
@@ -232,7 +275,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="setDisabled(boolean)">
 <h3>setDisabled</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">setDisabled</span><wbr><span class="parameters">(boolean&nbsp;disabled)</span></div>
-<div class="block">Updates the disabled state of this Entity.</div>
+<div class="block">Queues an update to the disabled state of this Entity. The change is applied on the next <a href="World.html#update()"><code>World.update()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>disabled</code> - the new disabled state of this Entity</dd>
@@ -245,7 +288,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="addComponent(technology.sola.ecs.Component)">
 <h3>addComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">addComponent</span><wbr><span class="parameters">(<a href="Component.html" title="interface in technology.sola.ecs">Component</a>&nbsp;component)</span></div>
-<div class="block">Adds a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> to this Entity.</div>
+<div class="block">Queues adding a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> to this Entity. The change is applied on the next <a href="World.html#update()"><code>World.update()</code></a>. The
+ <code>Component</code> is stored under its exact class (<code>component.getClass()</code>) and replaces any
+ <code>Component</code> of that exact class already on this Entity.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>component</code> - the <code>Component</code> to add</dd>
@@ -258,7 +303,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="removeComponent(java.lang.Class)">
 <h3>removeComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">removeComponent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClassToRemove)</span></div>
-<div class="block">Removes a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> from this Entity.</div>
+<div class="block">Queues removing a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> from this Entity. The change is applied on the next <a href="World.html#update()"><code>World.update()</code></a>.
+ The class must be the exact class the <code>Component</code> was added as; a superclass or interface will not match.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>componentClassToRemove</code> - the Class of the <code>Component</code> to remove</dd>
@@ -271,7 +317,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getComponent(java.lang.Class)">
 <h3>getComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type">@Nullable T</span>&nbsp;<span class="element-name">getComponent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;componentClass)</span></div>
-<div class="block">Gets a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> instance for the class passed in.</div>
+<div class="block">Gets a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> instance for the class passed in. The class must be the exact class the
+ <code>Component</code> was added as; a superclass or interface will not match. A <code>Component</code> added since the last
+ <a href="World.html#update()"><code>World.update()</code></a> is not returned yet.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>T</code> - the type of the <code>Component</code> class to get</dd>
@@ -286,7 +334,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="hasComponent(java.lang.Class)">
 <h3>hasComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasComponent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;componentClass)</span></div>
-<div class="block">Returns true if this <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> has the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="block">Returns true if this <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> has the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>. The class must be the exact class the
+ <code>Component</code> was added as, and changes queued since the last <a href="World.html#update()"><code>World.update()</code></a> are not reflected.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>T</code> - the type extending <code>Component</code></dd>
@@ -312,7 +361,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="destroy()">
 <h3>destroy</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">destroy</span>()</div>
-<div class="block">Queues this Entity for destruction. This typically should happen at the end of the current frame.</div>
+<div class="block">Queues this Entity for destruction. The Entity is destroyed on the next <a href="World.html#update()"><code>World.update()</code></a>, which typically
+ happens at the end of the current frame.</div>
 </section>
 </li>
 </ul>
