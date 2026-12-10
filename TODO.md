@@ -16,14 +16,10 @@
 
 ## Features
 
-1. Add `Entity.isAlive()` / `isValid()` so callers can detect stale references.
-2. `SolaEcs.getSystems()` exposes the internal mutable list, letting callers bypass ordering. Return an unmodifiable view.
-3. Document the deferred-mutation behavior prominently in `Entity` and `World` Javadoc: after `createEntity(...)` or `addComponent(...)`, `getComponent` returns `null` and `isDisabled()` returns `true` until `World.update()`.
-4. Document that components are stored under their exact class (`component.getClass()`), so `getComponent(Base.class)` will not find a subclass or anonymous-class instance.
-5. "Without" filters for views (e.g. everything with `Transform` but not `Static`).
-6. Optional components in views.
-7. Callbacks / events when components are added or removed.
-8. Consider renaming `World.createView()` (e.g. `view()` / `query()`), since it returns a shared builder that hands back cached views.
+1. "Without" filters for views (e.g. everything with `Transform` but not `Static`).
+2. Optional components in views.
+3. Callbacks / events when components are added or removed.
+4. Consider renaming `World.createView()` (e.g. `view()` / `query()`), since it returns a shared builder that hands back cached views.
 
 
 ## Bugs

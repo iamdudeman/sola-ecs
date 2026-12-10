@@ -4,6 +4,7 @@ import org.jspecify.annotations.NullMarked;
 import technology.sola.ecs.exception.EcsSystemNotFoundException;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
@@ -13,6 +14,7 @@ import java.util.List;
 @NullMarked
 public class SolaEcs {
   private final List<EcsSystem> ecsSystems = new ArrayList<>();
+  private final List<EcsSystem> unmodifiableEcsSystems = Collections.unmodifiableList(ecsSystems);
   private World world = new World(1);
 
   /**
@@ -128,10 +130,13 @@ public class SolaEcs {
   }
 
   /**
-   * @return a {@link List} of the current {@link EcsSystem}s
+   * Returns a read-only view of the current {@link EcsSystem}s in update order. The view reflects later calls to
+   * {@link #addSystem(EcsSystem)} and {@link #removeSystem(EcsSystem)}, which are the only way to change the systems.
+   *
+   * @return an unmodifiable {@link List} of the current {@code EcsSystem}s
    */
   public List<EcsSystem> getSystems() {
-    return ecsSystems;
+    return unmodifiableEcsSystems;
   }
 
   /**

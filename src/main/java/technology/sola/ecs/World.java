@@ -11,6 +11,20 @@ import java.util.function.Function;
 /**
  * World contains arrays of {@link Component}s and methods for creating {@link Entity} instances and searching for
  * entities.
+ *
+ * <h2>Deferred mutations</h2>
+ * Creating an {@link Entity} and changing one (adding or removing {@link Component}s, renaming, enabling or disabling,
+ * destroying) are queued and only applied, in the order they were made, when {@link #update()} is called.
+ * {@link SolaEcs#updateWorld(float)} calls it after all {@link EcsSystem}s have run. A newly created {@code Entity}
+ * is returned by {@link #getEntityAtIndex(int)}, {@link #findEntityByUniqueId(String)} and {@link #getEntities()}
+ * right away, but until {@code update()} it is disabled, has no {@code Component}s or name, and does not appear in
+ * {@link #getEnabledEntities()}, {@link #findEntitiesWithComponents(Class[])}, {@link #findEntityByName(String)} or
+ * any {@link technology.sola.ecs.view.View}. See {@link Entity} for details.
+ *
+ * <h2>Component classes</h2>
+ * {@code Component}s are stored under their exact runtime class ({@code component.getClass()}). Lookups by a superclass
+ * or interface, such as {@code findEntitiesWithComponents(Base.class)} or a view of {@code Base.class}, will not match
+ * a subclass or anonymous-class instance.
  */
 @NullMarked
 public class World {
@@ -86,6 +100,8 @@ public class World {
   /**
    * Creates a new {@link Entity} inside this World with a set unique id. It is initialized with name and components. If
    * the provided unique id is null, then one will be generated.
+   * <p>
+   * The {@code Entity} is disabled and its name and components are not set until the next {@link #update()}.
    *
    * @param uniqueId   the unique id to initialize this Entity with or null to generate one automatically
    * @param name       the name to initialize this Entity with
@@ -238,7 +254,9 @@ public class World {
   }
 
   /**
-   * Applies all entity mutations that happened during the previous frame. Should be called at the end of a frame.
+   * Applies all queued {@link Entity} mutations (creation, component changes, name and disabled state changes, and
+   * destruction) in the order they were made. Should be called at the end of a frame;
+   * {@link SolaEcs#updateWorld(float)} calls it after all {@link EcsSystem}s have run.
    */
   public void update() {
     while (!entityMutations.isEmpty()) {

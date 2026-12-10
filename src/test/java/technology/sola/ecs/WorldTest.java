@@ -328,6 +328,74 @@ class WorldTest {
   }
 
   @Nested
+  class entityIsAlive {
+    @Test
+    void shouldBeAliveFromCreationUntilDestroyIsApplied() {
+      World world = new World(1);
+      Entity entity = world.createEntity();
+
+      assertTrue(entity.isAlive());
+
+      world.update();
+      entity.destroy();
+
+      assertTrue(entity.isAlive());
+
+      world.update();
+
+      assertFalse(entity.isAlive());
+    }
+
+    @Test
+    void whenSlotReused_staleReferenceShouldNotBeAlive() {
+      World world = new World(1);
+      Entity staleEntity = world.createEntity();
+      world.update();
+      staleEntity.destroy();
+      world.update();
+
+      Entity newEntity = world.createEntity();
+
+      assertEquals(staleEntity.getIndexInWorld(), newEntity.getIndexInWorld());
+      assertFalse(staleEntity.isAlive());
+      assertTrue(newEntity.isAlive());
+    }
+  }
+
+  @Nested
+  class documentedBehavior {
+    @Test
+    void mutationsShouldNotBeVisibleUntilUpdate() {
+      World world = new World(1);
+      Entity entity = world.createEntity("name", new TestComponent1());
+
+      assertTrue(entity.isDisabled());
+      assertNull(entity.getName());
+      assertNull(entity.getComponent(TestComponent1.class));
+      assertNull(world.findEntityByName("name"));
+
+      world.update();
+
+      assertFalse(entity.isDisabled());
+      assertEquals("name", entity.getName());
+      assertNotNull(entity.getComponent(TestComponent1.class));
+      assertEquals(entity, world.findEntityByName("name"));
+    }
+
+    @Test
+    void componentsShouldOnlyBeFoundByExactClass() {
+      World world = new World(1);
+      Entity entity = world.createEntity(new SubclassComponent());
+      world.update();
+
+      assertNull(entity.getComponent(BaseComponent.class));
+      assertFalse(entity.hasComponent(BaseComponent.class));
+      assertTrue(world.findEntitiesWithComponents(BaseComponent.class).isEmpty());
+      assertNotNull(entity.getComponent(SubclassComponent.class));
+    }
+  }
+
+  @Nested
   class update {
     @Test
     void whenDestroyingEntity_shouldNotBeAbleToGetComponents() {
@@ -373,6 +441,12 @@ class WorldTest {
 
       assertNull(world.getComponent(0, TestComponent1.class));
     }
+  }
+
+  private static class BaseComponent implements Component {
+  }
+
+  private static class SubclassComponent extends BaseComponent {
   }
 
   private record TestComponent1() implements Component {
