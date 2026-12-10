@@ -94,9 +94,12 @@ public class Entity {
    * Removes a {@link Component} from this Entity.
    *
    * @param componentClassToRemove the Class of the {@code Component} to remove
+   * @return this Entity
    */
-  public void removeComponent(Class<? extends Component> componentClassToRemove) {
+  public Entity removeComponent(Class<? extends Component> componentClassToRemove) {
     world.addEntityMutation(new EntityMutation.RemoveComponent(entityIndex, componentClassToRemove));
+
+    return this;
   }
 
   /**

@@ -102,6 +102,13 @@ public class EntityTest {
       Mockito.verify(mockWorld, Mockito.times(1))
         .addEntityMutation(Mockito.any(EntityMutation.RemoveComponent.class));
     }
+
+    @Test
+    void shouldReturnSameEntityForChaining() {
+      Entity entity = new Entity(mockWorld, 0, "");
+
+      assertSame(entity, entity.removeComponent(TestComponent1.class));
+    }
   }
 
   @Nested
