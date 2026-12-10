@@ -23,8 +23,7 @@
 5. "Without" filters for views (e.g. everything with `Transform` but not `Static`).
 6. Optional components in views.
 7. Callbacks / events when components are added or removed.
-8. API consistency: `Entity.removeComponent` returns `void` while `addComponent` returns `Entity` for chaining.
-9. Consider renaming `World.createView()` (e.g. `view()` / `query()`), since it returns a shared builder that hands back cached views.
+8. Consider renaming `World.createView()` (e.g. `view()` / `query()`), since it returns a shared builder that hands back cached views.
 
 
 ## Bugs
@@ -34,6 +33,5 @@
 3. Unique ids repeat when slots are reused: ids are `baseUuid + entityIndex`, so a new entity in a reused slot gets the destroyed entity's id. Generate from a monotonically increasing counter instead.
 4. Disabled entities appear in views when a component is added: `ViewImpl.addEntryIfValidEntity` never checks `entity.isDisabled()`.
 5. `EntityNameCache` can remove the wrong entity: with two entities sharing a name, destroying or renaming the first removes the second's entry. Use `nameToEntityMap.remove(name, entity)`.
-6. `WorldJsonMapper` does not serialize the disabled state, so disabled entities come back enabled after loading.
-7. Adding or removing a system during `SolaEcs.updateWorld` throws `ConcurrentModificationException`. Queue system changes or iterate over a snapshot.
-8. `World.nextOpenEntityIndex` keeps counting after a resize; if the search position wasn't at the end of the array it passes the new capacity again and resizes a second time (~2.25× growth, two full copies). After `resize()`, return the old capacity as the new index.
+6. Adding or removing a system during `SolaEcs.updateWorld` throws `ConcurrentModificationException`. Queue system changes or iterate over a snapshot.
+7. `World.nextOpenEntityIndex` keeps counting after a resize; if the search position wasn't at the end of the array it passes the new capacity again and resizes a second time (~2.25× growth, two full copies). After `resize()`, return the old capacity as the new index.

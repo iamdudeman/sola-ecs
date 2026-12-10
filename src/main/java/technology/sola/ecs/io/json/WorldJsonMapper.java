@@ -71,6 +71,7 @@ public class WorldJsonMapper implements JsonMapper<World> {
 
       entityObject.put(FieldKeys.UNIQUE_ID, entity.getUniqueId());
       entityObject.put(FieldKeys.NAME, entity.getName());
+      entityObject.put(FieldKeys.DISABLED, entity.isDisabled());
       entityObject.put(FieldKeys.COMPONENTS, componentsArray);
 
       entityArray.add(entityObject);
@@ -108,6 +109,10 @@ public class WorldJsonMapper implements JsonMapper<World> {
 
         entity.addComponent(componentMapper.toObject(componentObject));
       });
+
+      if (entityObject.getBoolean(FieldKeys.DISABLED, false)) {
+        entity.setDisabled(true);
+      }
     });
 
     world.update();
@@ -120,6 +125,7 @@ public class WorldJsonMapper implements JsonMapper<World> {
     static final String COMPONENTS = "components";
     static final String UNIQUE_ID = "uniqueId";
     static final String NAME = "name";
+    static final String DISABLED = "disabled";
     static final String ENTITIES = "entities";
     static final String MAX_ENTITY_COUNT = "maxEntityCount";
   }

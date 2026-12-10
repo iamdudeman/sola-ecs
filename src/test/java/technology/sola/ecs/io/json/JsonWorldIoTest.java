@@ -14,8 +14,7 @@ import technology.sola.json.mapper.JsonMapper;
 import java.util.List;
 import java.util.function.Consumer;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(MockitoExtension.class)
 class JsonWorldIoTest {
@@ -53,6 +52,50 @@ class JsonWorldIoTest {
     assertEquals("name2", view2.getEntries().iterator().next().entity().getName());
     assertEquals(5, view2.getEntries().iterator().next().c1().number());
     Mockito.verify(mockConsumer, Mockito.times(1)).accept("test2");
+  }
+
+  @Test
+  void integrationTest_shouldPreserveDisabledState() {
+    World world = new World(2);
+    String disabledUuid = world.createEntity("disabled")
+      .addComponent(new TestComponent1("disabled"))
+      .setDisabled(true)
+      .getUniqueId();
+    String enabledUuid = world.createEntity("enabled")
+      .addComponent(new TestComponent1("enabled"))
+      .getUniqueId();
+
+    world.update();
+
+    JsonWorldIo worldIo = new JsonWorldIo(
+      List.of(TestComponent1.mapper, TestComponent2.mapper)
+    );
+    World deserializedWorld = worldIo.parse(worldIo.stringify(world));
+
+    var disabledEntity = deserializedWorld.findEntityByUniqueId(disabledUuid);
+    var enabledEntity = deserializedWorld.findEntityByUniqueId(enabledUuid);
+
+    assertNotNull(disabledEntity);
+    assertTrue(disabledEntity.isDisabled());
+    assertNotNull(enabledEntity);
+    assertFalse(enabledEntity.isDisabled());
+
+    var view = deserializedWorld.createView().of(TestComponent1.class);
+    assertEquals(1, view.getEntries().size());
+    assertEquals(enabledUuid, view.getEntries().iterator().next().entity().getUniqueId());
+  }
+
+  @Test
+  void parse_whenDisabledFieldMissing_shouldDefaultToEnabled() {
+    String json = """
+      {"maxEntityCount":1,"entities":[{"uniqueId":"id","name":null,"components":[]}]}
+      """;
+
+    World deserializedWorld = new JsonWorldIo(List.of()).parse(json);
+    var entity = deserializedWorld.findEntityByUniqueId("id");
+
+    assertNotNull(entity);
+    assertFalse(entity.isDisabled());
   }
 
   @Test
