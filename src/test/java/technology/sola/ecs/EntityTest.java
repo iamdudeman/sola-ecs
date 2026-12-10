@@ -33,6 +33,33 @@ public class EntityTest {
   }
 
   @Nested
+  class isAlive {
+    @Test
+    void whenWorldHasThisEntityAtIndex_shouldReturnTrue() {
+      Entity entity = new Entity(mockWorld, 1, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(entity);
+
+      assertTrue(entity.isAlive());
+    }
+
+    @Test
+    void whenWorldHasNoEntityAtIndex_shouldReturnFalse() {
+      Entity entity = new Entity(mockWorld, 1, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(null);
+
+      assertFalse(entity.isAlive());
+    }
+
+    @Test
+    void whenWorldHasDifferentEntityAtIndex_shouldReturnFalse() {
+      Entity entity = new Entity(mockWorld, 1, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(new Entity(mockWorld, 1, "other"));
+
+      assertFalse(entity.isAlive());
+    }
+  }
+
+  @Nested
   class setName {
     @Test
     void shouldAddEntityMutation() {

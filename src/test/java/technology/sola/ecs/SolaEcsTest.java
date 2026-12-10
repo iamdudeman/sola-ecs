@@ -88,6 +88,30 @@ class SolaEcsTest {
       assertEquals(1, solaEcs.getSystems().size());
       assertEquals(ecsSystem, solaEcs.getSystems().get(0));
     }
+
+    @Test
+    void getSystems_shouldBeUnmodifiable() {
+      EcsSystem ecsSystem = Mockito.mock(EcsSystem.class);
+      solaEcs.addSystem(ecsSystem);
+
+      var systems = solaEcs.getSystems();
+
+      assertThrows(UnsupportedOperationException.class, () -> systems.add(Mockito.mock(EcsSystem.class)));
+      assertThrows(UnsupportedOperationException.class, () -> systems.remove(ecsSystem));
+      assertThrows(UnsupportedOperationException.class, systems::clear);
+      assertEquals(1, solaEcs.getSystems().size());
+    }
+
+    @Test
+    void getSystems_shouldReflectLaterChanges() {
+      var systems = solaEcs.getSystems();
+      EcsSystem ecsSystem = Mockito.mock(EcsSystem.class);
+
+      solaEcs.addSystem(ecsSystem);
+
+      assertEquals(1, systems.size());
+      assertEquals(ecsSystem, systems.get(0));
+    }
   }
 
   @Nested
