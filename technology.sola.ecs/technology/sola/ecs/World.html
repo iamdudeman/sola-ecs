@@ -145,7 +145,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dropView(java.lang.Class...)" class="member-name-link">dropView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Drops a view with desired <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s if it exists.</div>
+<div class="block">Drops the views with desired <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s if they exist, both the typed view (such as
+ <a href="view/View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a>) and the <a href="view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the same classes.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntitiesWithComponents(java.lang.Class...)" class="member-name-link">findEntitiesWithComponents</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
@@ -403,8 +404,9 @@ loadScripts(document, 'script');</script>
 <h3>dropView</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/SafeVarargs.html" title="class or interface in java.lang" class="external-link">@SafeVarargs</a>
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dropView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</span></div>
-<div class="block">Drops a view with desired <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s if it exists. Any previous instance of this view will no longer
- receive updates.</div>
+<div class="block">Drops the views with desired <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s if they exist, both the typed view (such as
+ <a href="view/View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a>) and the <a href="view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the same classes. Any
+ previous instance of these views will no longer receive updates.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>componentClasses</code> - the component classes for the view to drop</dd>

@@ -150,7 +150,7 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#destroyView(java.lang.Class%5B%5D)" class="member-name-link">destroyView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;[]&nbsp;componentClasses)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Destroys a view from the cache so that it no longer will receive any updates.</div>
+<div class="block">Destroys the views for these component classes from the cache so that they no longer receive any updates.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateForAddComponent(technology.sola.ecs.Entity,java.lang.Class)" class="member-name-link">updateForAddComponent</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
@@ -315,7 +315,8 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <section class="detail" id="destroyView(java.lang.Class[])">
 <h3>destroyView</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">destroyView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;[]&nbsp;componentClasses)</span></div>
-<div class="block">Destroys a view from the cache so that it no longer will receive any updates.</div>
+<div class="block">Destroys the views for these component classes from the cache so that they no longer receive any updates. This
+ drops both the typed view (such as <a href="../view/View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a>) and the <a href="../view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the same classes, if either exists.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>componentClasses</code> - the component classes for the view</dd>
