@@ -252,7 +252,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAlive</span>()</div>
 <div class="block">Returns whether this Entity still exists in its <a href="World.html" title="class in technology.sola.ecs"><code>World</code></a>. An Entity is alive from the moment it is created
  until a queued <a href="#destroy()"><code>destroy()</code></a> is applied by <a href="World.html#update()"><code>World.update()</code></a>. Once an Entity is no longer alive, its index
- may be reused by a new Entity, so a stale reference should not be used to read or mutate the <code>World</code>.</div>
+ may be reused by a new Entity. A stale reference is safe to use: mutations made through it are ignored and reads
+ of its <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s return nothing, so it never affects the new Entity.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true if this Entity still exists in its <code>World</code></dd>
@@ -319,7 +320,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type">@Nullable T</span>&nbsp;<span class="element-name">getComponent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;componentClass)</span></div>
 <div class="block">Gets a <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> instance for the class passed in. The class must be the exact class the
  <code>Component</code> was added as; a superclass or interface will not match. A <code>Component</code> added since the last
- <a href="World.html#update()"><code>World.update()</code></a> is not returned yet.</div>
+ <a href="World.html#update()"><code>World.update()</code></a> is not returned yet. Returns null if this Entity is no longer <a href="#isAlive()"><code>alive</code></a>.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>T</code> - the type of the <code>Component</code> class to get</dd>
@@ -335,7 +336,8 @@ loadScripts(document, 'script');</script>
 <h3>hasComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasComponent</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;componentClass)</span></div>
 <div class="block">Returns true if this <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> has the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>. The class must be the exact class the
- <code>Component</code> was added as, and changes queued since the last <a href="World.html#update()"><code>World.update()</code></a> are not reflected.</div>
+ <code>Component</code> was added as, and changes queued since the last <a href="World.html#update()"><code>World.update()</code></a> are not reflected.
+ Returns false if this Entity is no longer <a href="#isAlive()"><code>alive</code></a>.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>T</code> - the type extending <code>Component</code></dd>
@@ -350,7 +352,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getCurrentComponents()">
 <h3>getCurrentComponents</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&gt;</span>&nbsp;<span class="element-name">getCurrentComponents</span>()</div>
-<div class="block">Returns a list of the current <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> classes that this entity has.</div>
+<div class="block">Returns a list of the current <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> classes that this entity has. Returns an empty list if this Entity
+ is no longer <a href="#isAlive()"><code>alive</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the list of <code>Component</code> classes</dd>
