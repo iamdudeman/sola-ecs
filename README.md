@@ -48,7 +48,7 @@ public class Example {
     private static class ExampleSystem extends EcsSystem {
         @Override
         public void update(World world, float deltaTime) {
-            world.createView().of(ExampleComponent.class)
+            world.view().of(ExampleComponent.class)
                 .getEntries()
                 .forEach(entry -> System.out.println(entry.c1().message()));
         }

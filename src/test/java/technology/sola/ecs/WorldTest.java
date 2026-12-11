@@ -228,7 +228,7 @@ class WorldTest {
   }
 
   @Nested
-  class createView {
+  class view {
     @Test
     void whenViewCreated_shouldContainEntities() {
       World world = new World(2);
@@ -240,7 +240,7 @@ class WorldTest {
       world.addComponent(entity.getIndexInWorld(), testComponent);
       world.addComponent(entity.getIndexInWorld(), testComponent2);
 
-      var view = world.createView().of(TestComponent1.class, TestComponent2.class);
+      var view = world.view().of(TestComponent1.class, TestComponent2.class);
       assertEquals(1, view.getEntries().size());
       assertEquals(entity, view.getEntries().iterator().next().entity());
     }
@@ -257,7 +257,7 @@ class WorldTest {
       world.createEntity(testComponent, testComponent2, testComponent3, testComponent4, testComponent5);
       world.update();
 
-      var view = world.createView().of(new Class[] {
+      var view = world.view().of(new Class[] {
         TestComponent1.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent5.class
       });
       assertEquals(1, view.getEntries().size());
@@ -278,13 +278,13 @@ class WorldTest {
       Entity entity = world.createEntity(new TestComponent1(), new TestComponent2());
       world.update();
 
-      var view = world.createView().of(TestComponent1.class, TestComponent2.class);
+      var view = world.view().of(TestComponent1.class, TestComponent2.class);
       assertEquals(1, view.getEntries().size());
 
       world.dropView(TestComponent1.class, TestComponent2.class);
       world.removeComponent(entity.getIndexInWorld(), TestComponent1.class, true);
       assertEquals(1, view.getEntries().size());
-      assertEquals(0, world.createView().of(TestComponent1.class, TestComponent2.class).getEntries().size());
+      assertEquals(0, world.view().of(TestComponent1.class, TestComponent2.class).getEntries().size());
     }
   }
 
