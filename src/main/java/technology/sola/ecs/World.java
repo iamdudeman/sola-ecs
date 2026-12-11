@@ -245,8 +245,9 @@ public class World {
   }
 
   /**
-   * Drops a view with desired {@link Component}s if it exists. Any previous instance of this view will no longer
-   * receive updates.
+   * Drops the views with desired {@link Component}s if they exist, both the typed view (such as
+   * {@link technology.sola.ecs.view.View2}) and the {@link technology.sola.ecs.view.ViewN} for the same classes. Any
+   * previous instance of these views will no longer receive updates.
    *
    * @param componentClasses the component classes for the view to drop
    */

@@ -79,6 +79,17 @@ public class ViewCacheIntegrationTest {
       assertEquals(1, testComponentView1234.getEntries().size());
       assertEquals(1, testComponentViewN.getEntries().size());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void whenViewNHasSameClassesAsTypedView_shouldReturnSeparateViews() {
+      ViewN viewN = testWorld.view().of(new Class[]{TestComponent.class, TestComponent2.class});
+      View2<TestComponent, TestComponent2> view2 = testWorld.view().of(TestComponent.class, TestComponent2.class);
+
+      assertSame(testComponentView12, view2);
+      assertNotSame(testComponentView12, viewN);
+      assertEquals(3, viewN.getEntries().size());
+    }
   }
 
   @Nested
@@ -107,6 +118,19 @@ public class ViewCacheIntegrationTest {
       testWorld.update();
       assertEquals(5, view.getEntries().size());
       assertEquals(6, testWorld.view().of(TestComponent.class).getEntries().size());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void whenTypedViewAndViewNShareClasses_shouldDropBoth() {
+      ViewN viewN = testWorld.view().of(new Class[]{TestComponent.class, TestComponent2.class});
+
+      testWorld.dropView(TestComponent.class, TestComponent2.class);
+      testWorld.createEntity(new TestComponent(), new TestComponent2());
+      testWorld.update();
+
+      assertEquals(3, testComponentView12.getEntries().size());
+      assertEquals(3, viewN.getEntries().size());
     }
   }
 
