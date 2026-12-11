@@ -165,6 +165,21 @@ class WorldTest {
 
       assertEquals(expected, result);
     }
+
+    @Test
+    void whenIndexReused_shouldGenerateNewUniqueId() {
+      World world = new World(2);
+      Entity destroyed = world.createEntity();
+      world.update();
+      destroyed.destroy();
+      world.update();
+
+      Entity replacement = world.createEntity();
+
+      assertEquals(destroyed.getIndexInWorld(), replacement.getIndexInWorld());
+      assertNotEquals(destroyed.getUniqueId(), replacement.getUniqueId());
+      assertNull(world.findEntityByUniqueId(destroyed.getUniqueId()));
+    }
   }
 
   @Nested
