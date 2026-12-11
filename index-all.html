@@ -168,11 +168,6 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/view/ViewN.html#createEntryFromEntity(technology.sola.ecs.Entity)" class="member-name-link">createEntryFromEntity(Entity)</a> - Method in class technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/ViewN.html" title="class in technology.sola.ecs.view">ViewN</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="technology.sola.ecs/technology/sola/ecs/World.html#createView()" class="member-name-link">createView()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/World.html" title="class in technology.sola.ecs">World</a></dt>
-<dd>
-<div class="block">Returns a <a href="technology.sola.ecs/technology/sola/ecs/ViewBuilder.html" title="class in technology.sola.ecs"><code>ViewBuilder</code></a> instance for creating a <a href="technology.sola.ecs/technology/sola/ecs/view/View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of
- <a href="technology.sola.ecs/technology/sola/ecs/view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> with desired <a href="technology.sola.ecs/technology/sola/ecs/Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s</div>
-</dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/cache/ViewCache.html#createView(java.lang.Class...)" class="member-name-link">createView(Class&lt;? extends Component&gt;...)</a> - Method in class technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/ViewCache.html" title="class in technology.sola.ecs.cache">ViewCache</a></dt>
 <dd>
 <div class="block">Gets a <a href="technology.sola.ecs/technology/sola/ecs/view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
@@ -611,6 +606,11 @@ loadScripts(document, 'script');</script>
 </dl>
 <h2 class="title" id="I:V">V</h2>
 <dl class="index">
+<dt><a href="technology.sola.ecs/technology/sola/ecs/World.html#view()" class="member-name-link">view()</a> - Method in class technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/World.html" title="class in technology.sola.ecs">World</a></dt>
+<dd>
+<div class="block">Returns this World's shared <a href="technology.sola.ecs/technology/sola/ecs/ViewBuilder.html" title="class in technology.sola.ecs"><code>ViewBuilder</code></a> for getting a <a href="technology.sola.ecs/technology/sola/ecs/view/View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of
+ <a href="technology.sola.ecs/technology/sola/ecs/view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> with desired <a href="technology.sola.ecs/technology/sola/ecs/Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
+</dd>
 <dt><a href="technology.sola.ecs/technology/sola/ecs/view/View.html" class="type-name-link" title="interface in technology.sola.ecs.view">View</a>&lt;<a href="technology.sola.ecs/technology/sola/ecs/view/View.html" title="type parameter in View">E</a> extends <a href="technology.sola.ecs/technology/sola/ecs/view/ViewEntry.html" title="interface in technology.sola.ecs.view">ViewEntry</a>&gt; - Interface in <a href="technology.sola.ecs/technology/sola/ecs/view/package-summary.html">technology.sola.ecs.view</a></dt>
 <dd>
 <div class="block">The View class is a container of <a href="technology.sola.ecs/technology/sola/ecs/view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> that are updated whenever a <a href="technology.sola.ecs/technology/sola/ecs/World.html" title="class in technology.sola.ecs"><code>World</code></a>
