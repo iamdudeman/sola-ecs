@@ -35,6 +35,7 @@ public class World {
   private final Function<Class<? extends Component>, @Nullable Component[]> componentsMappingFunction = (key) -> new Component[World.this.currentCapacity];
   private final Queue<EntityMutation> entityMutations = new ArrayDeque<>();
   private final String baseUuid = UUID.randomUUID().toString().substring(0, 8);
+  private long nextGeneratedUniqueId = 0;
   private int currentCapacity;
   private @Nullable Entity[] entities;
   private int currentEntityIndex = 0;
@@ -112,7 +113,7 @@ public class World {
     totalEntityCount++;
 
     var entityIndex = nextOpenEntityIndex();
-    String entityUniqueId = uniqueId == null ? baseUuid + entityIndex : uniqueId;
+    String entityUniqueId = uniqueId == null ? baseUuid + nextGeneratedUniqueId++ : uniqueId;
     Entity entity = new Entity(this, entityIndex, entityUniqueId);
 
     entities[entity.getIndexInWorld()] = entity;
