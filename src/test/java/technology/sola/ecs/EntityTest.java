@@ -143,10 +143,21 @@ public class EntityTest {
     @Test
     void whenCalled_shouldGetFromWorld() {
       Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       entity.getComponent(TestComponent1.class);
 
       Mockito.verify(mockWorld, Mockito.times(1)).getComponent(0, TestComponent1.class);
+    }
+
+    @Test
+    void whenNotAlive_shouldNotReadFromWorld() {
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other"));
+
+      entity.getComponent(TestComponent1.class);
+
+      Mockito.verify(mockWorld, Mockito.never()).getComponent(0, TestComponent1.class);
     }
   }
 
@@ -155,10 +166,21 @@ public class EntityTest {
     @Test
     void whenCalled_shouldGetFromWorld() {
       Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       entity.hasComponent(TestComponent1.class);
 
       Mockito.verify(mockWorld, Mockito.times(1)).hasComponent(0, TestComponent1.class);
+    }
+
+    @Test
+    void whenNotAlive_shouldNotReadFromWorld() {
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other"));
+
+      entity.hasComponent(TestComponent1.class);
+
+      Mockito.verify(mockWorld, Mockito.never()).hasComponent(0, TestComponent1.class);
     }
   }
 
@@ -167,10 +189,21 @@ public class EntityTest {
     @Test
     void whenCalled_shouldGetFromWorld() {
       Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       entity.getCurrentComponents();
 
       Mockito.verify(mockWorld, Mockito.times(1)).getCurrentComponents(0);
+    }
+
+    @Test
+    void whenNotAlive_shouldNotReadFromWorld() {
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other"));
+
+      entity.getCurrentComponents();
+
+      Mockito.verify(mockWorld, Mockito.never()).getCurrentComponents(0);
     }
   }
 

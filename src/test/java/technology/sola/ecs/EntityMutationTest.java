@@ -25,7 +25,7 @@ class EntityMutationTest {
       World world = new World(2);
       Entity entity = world.createEntity();
 
-      new EntityMutation.Created(0, null, new Component[0])
+      new EntityMutation.Created(entity, null, new Component[0])
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertFalse(entity.isDisabled());
@@ -36,7 +36,7 @@ class EntityMutationTest {
       World world = new World(2);
       Entity entity = world.createEntity();
 
-      new EntityMutation.Created(0, "test", new Component[0])
+      new EntityMutation.Created(entity, "test", new Component[0])
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertEquals("test", entity.getName());
@@ -48,7 +48,7 @@ class EntityMutationTest {
       World world = new World(2);
       Entity entity = world.createEntity();
 
-      new EntityMutation.Created(0, null, new Component[] { new TestComponent() })
+      new EntityMutation.Created(entity, null, new Component[] { new TestComponent() })
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertTrue(entity.hasComponent(TestComponent.class));
@@ -57,8 +57,9 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
+      Entity entity = new Entity(world, 0, "stale");
 
-      var mutation = new EntityMutation.Created(0, null, new Component[0]);
+      var mutation = new EntityMutation.Created(entity, null, new Component[0]);
 
       assertDoesNotThrow(() -> mutation.apply(world, mockViewCache, mockEntityNameCache));
     }
@@ -71,7 +72,7 @@ class EntityMutationTest {
       World world = new World(2);
       Entity entity = world.createEntity();
 
-      new EntityMutation.Name(0, "test")
+      new EntityMutation.Name(entity, "test")
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertEquals("test", entity.getName());
@@ -85,7 +86,7 @@ class EntityMutationTest {
 
       entity.setNameImmediately("previous");
 
-      new EntityMutation.Name(0, "test")
+      new EntityMutation.Name(entity, "test")
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertEquals("test", entity.getName());
@@ -99,7 +100,7 @@ class EntityMutationTest {
       Entity entity = world.createEntity();
       entity.setNameImmediately("test");
 
-      new EntityMutation.Name(0, null)
+      new EntityMutation.Name(entity, null)
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertNull(entity.getName());
@@ -108,8 +109,9 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
+      Entity entity = new Entity(world, 0, "stale");
 
-      var mutation = new EntityMutation.Name(0, "test");
+      var mutation = new EntityMutation.Name(entity, "test");
 
       assertDoesNotThrow(() -> mutation.apply(world, mockViewCache, mockEntityNameCache));
     }
@@ -122,7 +124,7 @@ class EntityMutationTest {
       World world = new World(2);
       Entity entity = world.createEntity();
 
-      new EntityMutation.Disable(0, false)
+      new EntityMutation.Disable(entity, false)
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertFalse(entity.isDisabled());
@@ -132,8 +134,9 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
+      Entity entity = new Entity(world, 0, "stale");
 
-      var mutation = new EntityMutation.Disable(0, true);
+      var mutation = new EntityMutation.Disable(entity, true);
 
       assertDoesNotThrow(() -> mutation.apply(world, mockViewCache, mockEntityNameCache));
     }
@@ -147,7 +150,7 @@ class EntityMutationTest {
       Entity entity = world.createEntity();
       entity.setNameImmediately("test");
 
-      new EntityMutation.Destroy(0)
+      new EntityMutation.Destroy(entity)
         .apply(world, mockViewCache, mockEntityNameCache);
 
       assertEquals(0, world.getEntityCount());
@@ -156,10 +159,28 @@ class EntityMutationTest {
     }
 
     @Test
+    void whenEntityIsStale_shouldNotDestroyEntityAtSameIndex() {
+      World world = new World(2);
+      Entity stale = world.createEntity();
+      world.update();
+      stale.destroy();
+      world.update();
+      Entity replacement = world.createEntity();
+      world.update();
+
+      stale.destroy();
+      world.update();
+
+      assertTrue(replacement.isAlive());
+      assertEquals(1, world.getEntityCount());
+    }
+
+    @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
+      Entity entity = new Entity(world, 0, "stale");
 
-      var mutation = new EntityMutation.Destroy(0);
+      var mutation = new EntityMutation.Destroy(entity);
 
       assertDoesNotThrow(() -> mutation.apply(world, mockViewCache, mockEntityNameCache));
     }
@@ -170,13 +191,33 @@ class EntityMutationTest {
     @Test
     void test() {
       World mockWorld = Mockito.mock(World.class);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
       var newComponent = new TestComponent();
 
-      new EntityMutation.AddComponent(0, newComponent)
+      new EntityMutation.AddComponent(entity, newComponent)
         .apply(mockWorld, mockViewCache, mockEntityNameCache);
 
       Mockito.verify(mockWorld)
         .addComponent(0, newComponent);
+    }
+
+    @Test
+    void whenEntityIsStale_shouldNotAffectEntityAtSameIndex() {
+      World world = new World(2);
+      Entity stale = world.createEntity();
+      world.update();
+      stale.destroy();
+      world.update();
+      Entity replacement = world.createEntity();
+      world.update();
+
+      assertEquals(stale.getIndexInWorld(), replacement.getIndexInWorld());
+
+      new EntityMutation.AddComponent(stale, new TestComponent())
+        .apply(world, mockViewCache, mockEntityNameCache);
+
+      assertFalse(replacement.hasComponent(TestComponent.class));
     }
   }
 
@@ -185,12 +226,30 @@ class EntityMutationTest {
     @Test
     void test() {
       World mockWorld = Mockito.mock(World.class);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
-      new EntityMutation.RemoveComponent(0, TestComponent.class)
+      new EntityMutation.RemoveComponent(entity, TestComponent.class)
         .apply(mockWorld, mockViewCache, mockEntityNameCache);
 
       Mockito.verify(mockWorld)
         .removeComponent(0, TestComponent.class, true);
+    }
+
+    @Test
+    void whenEntityIsStale_shouldNotAffectEntityAtSameIndex() {
+      World world = new World(2);
+      Entity stale = world.createEntity();
+      world.update();
+      stale.destroy();
+      world.update();
+      Entity replacement = world.createEntity(new TestComponent());
+      world.update();
+
+      new EntityMutation.RemoveComponent(stale, TestComponent.class)
+        .apply(world, mockViewCache, mockEntityNameCache);
+
+      assertTrue(replacement.hasComponent(TestComponent.class));
     }
   }
 

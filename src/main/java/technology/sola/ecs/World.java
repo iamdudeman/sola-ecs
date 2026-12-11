@@ -118,7 +118,7 @@ public class World {
     entities[entity.getIndexInWorld()] = entity;
 
     addEntityMutation(new EntityMutation.Created(
-      entityIndex, name, components
+      entity, name, components
     ));
 
     return entity;

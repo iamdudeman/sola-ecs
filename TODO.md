@@ -23,10 +23,9 @@
 
 ## Bugs
 
-1. Stale `Entity` references act on new entities. Mutations record only `entityIndex` and slots are reused, so `stale.addComponent(x)`, `stale.destroy()` or `stale.getComponent(...)` affect whatever entity now holds the slot. Have mutations carry the `Entity` instance (or a generation number) and check `entities[idx] == entity` before applying.
-2. `ViewCache` keys views by `Arrays.hashCode(classes)` (an `int`). Hash collisions return the wrong view (`ClassCastException` or wrong data); `of(new Class[]{A, B})` deliberately collides a `ViewN` with the `View2` for `A, B`. Key on `List.of(classes)` instead.
-3. Unique ids repeat when slots are reused: ids are `baseUuid + entityIndex`, so a new entity in a reused slot gets the destroyed entity's id. Generate from a monotonically increasing counter instead.
-4. Disabled entities appear in views when a component is added: `ViewImpl.addEntryIfValidEntity` never checks `entity.isDisabled()`.
-5. `EntityNameCache` can remove the wrong entity: with two entities sharing a name, destroying or renaming the first removes the second's entry. Use `nameToEntityMap.remove(name, entity)`.
-6. Adding or removing a system during `SolaEcs.updateWorld` throws `ConcurrentModificationException`. Queue system changes or iterate over a snapshot.
-7. `World.nextOpenEntityIndex` keeps counting after a resize; if the search position wasn't at the end of the array it passes the new capacity again and resizes a second time (~2.25× growth, two full copies). After `resize()`, return the old capacity as the new index.
+1. `ViewCache` keys views by `Arrays.hashCode(classes)` (an `int`). Hash collisions return the wrong view (`ClassCastException` or wrong data); `of(new Class[]{A, B})` deliberately collides a `ViewN` with the `View2` for `A, B`. Key on `List.of(classes)` instead.
+2. Unique ids repeat when slots are reused: ids are `baseUuid + entityIndex`, so a new entity in a reused slot gets the destroyed entity's id. Generate from a monotonically increasing counter instead.
+3. Disabled entities appear in views when a component is added: `ViewImpl.addEntryIfValidEntity` never checks `entity.isDisabled()`.
+4. `EntityNameCache` can remove the wrong entity: with two entities sharing a name, destroying or renaming the first removes the second's entry. Use `nameToEntityMap.remove(name, entity)`.
+5. Adding or removing a system during `SolaEcs.updateWorld` throws `ConcurrentModificationException`. Queue system changes or iterate over a snapshot.
+6. `World.nextOpenEntityIndex` keeps counting after a resize; if the search position wasn't at the end of the array it passes the new capacity again and resizes a second time (~2.25× growth, two full copies). After `resize()`, return the old capacity as the new index.

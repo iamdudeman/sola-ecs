@@ -76,7 +76,7 @@ public class Entity {
    * @return this Entity
    */
   public Entity setName(@Nullable String name) {
-    world.addEntityMutation(new EntityMutation.Name(entityIndex, name));
+    world.addEntityMutation(new EntityMutation.Name(this, name));
 
     return this;
   }
@@ -84,7 +84,8 @@ public class Entity {
   /**
    * Returns whether this Entity still exists in its {@link World}. An Entity is alive from the moment it is created
    * until a queued {@link #destroy()} is applied by {@link World#update()}. Once an Entity is no longer alive, its index
-   * may be reused by a new Entity, so a stale reference should not be used to read or mutate the {@code World}.
+   * may be reused by a new Entity. A stale reference is safe to use: mutations made through it are ignored and reads
+   * of its {@link Component}s return nothing, so it never affects the new Entity.
    *
    * @return true if this Entity still exists in its {@code World}
    */
@@ -109,7 +110,7 @@ public class Entity {
    * @return this
    */
   public Entity setDisabled(boolean disabled) {
-    world.addEntityMutation(new EntityMutation.Disable(entityIndex, disabled));
+    world.addEntityMutation(new EntityMutation.Disable(this, disabled));
 
     return this;
   }
@@ -123,7 +124,7 @@ public class Entity {
    * @return this Entity
    */
   public Entity addComponent(Component component) {
-    world.addEntityMutation(new EntityMutation.AddComponent(entityIndex, component));
+    world.addEntityMutation(new EntityMutation.AddComponent(this, component));
 
     return this;
   }
@@ -136,7 +137,7 @@ public class Entity {
    * @return this Entity
    */
   public Entity removeComponent(Class<? extends Component> componentClassToRemove) {
-    world.addEntityMutation(new EntityMutation.RemoveComponent(entityIndex, componentClassToRemove));
+    world.addEntityMutation(new EntityMutation.RemoveComponent(this, componentClassToRemove));
 
     return this;
   }
@@ -144,7 +145,7 @@ public class Entity {
   /**
    * Gets a {@link Component} instance for the class passed in. The class must be the exact class the
    * {@code Component} was added as; a superclass or interface will not match. A {@code Component} added since the last
-   * {@link World#update()} is not returned yet.
+   * {@link World#update()} is not returned yet. Returns null if this Entity is no longer {@link #isAlive() alive}.
    *
    * @param componentClass the class of the {@code Component} to get
    * @param <T>            the type of the {@code Component} class to get
@@ -152,28 +153,30 @@ public class Entity {
    */
   @Nullable
   public <T extends Component> T getComponent(Class<T> componentClass) {
-    return world.getComponent(entityIndex, componentClass);
+    return isAlive() ? world.getComponent(entityIndex, componentClass) : null;
   }
 
   /**
    * Returns true if this {@link Entity} has the {@link Component}. The class must be the exact class the
    * {@code Component} was added as, and changes queued since the last {@link World#update()} are not reflected.
+   * Returns false if this Entity is no longer {@link #isAlive() alive}.
    *
    * @param <T>            the type extending {@code Component}
    * @param componentClass {@code Component} class to check for
    * @return true if {@code Entity} has the {@code Component}
    */
   public <T extends Component> boolean hasComponent(Class<T> componentClass) {
-    return world.hasComponent(entityIndex, componentClass);
+    return isAlive() && world.hasComponent(entityIndex, componentClass);
   }
 
   /**
-   * Returns a list of the current {@link Component} classes that this entity has.
+   * Returns a list of the current {@link Component} classes that this entity has. Returns an empty list if this Entity
+   * is no longer {@link #isAlive() alive}.
    *
    * @return the list of {@code Component} classes
    */
   public List<Class<? extends Component>> getCurrentComponents() {
-    return world.getCurrentComponents(entityIndex);
+    return isAlive() ? world.getCurrentComponents(entityIndex) : List.of();
   }
 
   /**
@@ -181,7 +184,7 @@ public class Entity {
    * happens at the end of the current frame.
    */
   public void destroy() {
-    world.addEntityMutation(new EntityMutation.Destroy(entityIndex));
+    world.addEntityMutation(new EntityMutation.Destroy(this));
   }
 
   void setNameImmediately(@Nullable String name) {
