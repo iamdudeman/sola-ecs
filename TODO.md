@@ -19,7 +19,6 @@
 1. "Without" filters for views (e.g. everything with `Transform` but not `Static`).
 2. Optional components in views.
 3. Callbacks / events when components are added or removed.
-4. Consider renaming `World.createView()` (e.g. `view()` / `query()`), since it returns a shared builder that hands back cached views.
 
 
 ## Bugs

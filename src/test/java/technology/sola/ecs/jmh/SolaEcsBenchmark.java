@@ -116,7 +116,7 @@ public class SolaEcsBenchmark {
   public void loopingForOneComponent_view(OneComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
-    var view = world.createView().of(TestComponent.class);
+    var view = world.view().of(TestComponent.class);
 
     for (var entry : view.getEntries()) {
       blackhole.consume(entry.c1());
@@ -131,7 +131,7 @@ public class SolaEcsBenchmark {
   public void loopingForMultipleComponent_view(MultipleComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
-    var view = world.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class);
+    var view = world.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class);
 
     for (var entry : view.getEntries()) {
       blackhole.consume(entry.c1());
@@ -150,7 +150,7 @@ public class SolaEcsBenchmark {
   public void create_view(Blackhole blackhole) {
     World world = new World(COUNT);
 
-    var view = world.createView().of(TestComponent.class);
+    var view = world.view().of(TestComponent.class);
 
     for (int i = 0; i < world.getCurrentCapacity(); i++) {
       blackhole.consume(world.createEntity(new TestComponent()));
@@ -304,7 +304,7 @@ public class SolaEcsBenchmark {
 
       world.update();
 
-      view = world.createView().of(TestComponent.class);
+      view = world.view().of(TestComponent.class);
     }
   }
 

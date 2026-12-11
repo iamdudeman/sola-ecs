@@ -233,12 +233,14 @@ public class World {
   }
 
   /**
-   * Returns a {@link ViewBuilder} instance for creating a {@link technology.sola.ecs.view.View} of
-   * {@link technology.sola.ecs.view.ViewEntry} with desired {@link Component}s
+   * Returns this World's shared {@link ViewBuilder} for getting a {@link technology.sola.ecs.view.View} of
+   * {@link technology.sola.ecs.view.ViewEntry} with desired {@link Component}s. Views are cached: asking for the same
+   * {@code Component} classes again returns the same {@code View} instance, which is kept up to date as entities change
+   * until it is dropped via {@link #dropView(Class[])}.
    *
-   * @return the {@code ViewBuilder} instance
+   * @return the shared {@code ViewBuilder} instance
    */
-  public ViewBuilder createView() {
+  public ViewBuilder view() {
     return viewBuilder;
   }
 

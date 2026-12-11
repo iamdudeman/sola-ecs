@@ -41,13 +41,13 @@ class JsonWorldIoTest {
     String serializedWorld = worldIo.stringify(world);
     World deserializedWorld = worldIo.parse(serializedWorld);
 
-    var view1 = deserializedWorld.createView().of(TestComponent1.class);
+    var view1 = deserializedWorld.view().of(TestComponent1.class);
     assertEquals(uuid1, view1.getEntries().iterator().next().entity().getUniqueId());
     assertEquals("name1", view1.getEntries().iterator().next().entity().getName());
     assertEquals("test", view1.getEntries().iterator().next().c1().string());
     Mockito.verify(mockConsumer, Mockito.times(1)).accept("test1");
 
-    var view2 = deserializedWorld.createView().of(TestComponent2.class);
+    var view2 = deserializedWorld.view().of(TestComponent2.class);
     assertEquals(uuid2, view2.getEntries().iterator().next().entity().getUniqueId());
     assertEquals("name2", view2.getEntries().iterator().next().entity().getName());
     assertEquals(5, view2.getEntries().iterator().next().c1().number());
@@ -80,7 +80,7 @@ class JsonWorldIoTest {
     assertNotNull(enabledEntity);
     assertFalse(enabledEntity.isDisabled());
 
-    var view = deserializedWorld.createView().of(TestComponent1.class);
+    var view = deserializedWorld.view().of(TestComponent1.class);
     assertEquals(1, view.getEntries().size());
     assertEquals(enabledUuid, view.getEntries().iterator().next().entity().getUniqueId());
   }

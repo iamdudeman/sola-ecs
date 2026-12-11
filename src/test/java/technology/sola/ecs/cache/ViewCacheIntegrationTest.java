@@ -53,22 +53,22 @@ public class ViewCacheIntegrationTest {
     ).setDisabled(true);
     testWorld.update();
 
-    testComponentView1 = testWorld.createView().of(TestComponent.class);
-    testComponentView12 = testWorld.createView().of(TestComponent.class, TestComponent2.class);
-    testComponentView123 = testWorld.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class);
-    testComponentView1234 = testWorld.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class);
-    testComponentViewN = testWorld.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent.class);
+    testComponentView1 = testWorld.view().of(TestComponent.class);
+    testComponentView12 = testWorld.view().of(TestComponent.class, TestComponent2.class);
+    testComponentView123 = testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class);
+    testComponentView1234 = testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class);
+    testComponentViewN = testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent.class);
   }
 
   @Nested
-  class createView {
+  class view {
     @Test
     void whenCalledTwice_shouldReturnSameInstance() {
-      assertEquals(testComponentView1, testWorld.createView().of(TestComponent.class));
-      assertEquals(testComponentView12, testWorld.createView().of(TestComponent.class, TestComponent2.class));
-      assertEquals(testComponentView123, testWorld.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class));
-      assertEquals(testComponentView1234, testWorld.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class));
-      assertEquals(testComponentViewN, testWorld.createView().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent.class));
+      assertEquals(testComponentView1, testWorld.view().of(TestComponent.class));
+      assertEquals(testComponentView12, testWorld.view().of(TestComponent.class, TestComponent2.class));
+      assertEquals(testComponentView123, testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class));
+      assertEquals(testComponentView1234, testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class));
+      assertEquals(testComponentViewN, testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent.class));
     }
 
     @Test
@@ -85,7 +85,7 @@ public class ViewCacheIntegrationTest {
   class dropView {
     @Test
     void whenCalled_shouldClearView() {
-      var view = testWorld.createView().of(TestComponent.class);
+      var view = testWorld.view().of(TestComponent.class);
 
       testWorld.dropView(TestComponent.class);
       assertEquals(5, view.getEntries().size());
@@ -97,16 +97,16 @@ public class ViewCacheIntegrationTest {
 
     @Test
     void whenCalled_shouldBeAbleToCreateAgain() {
-      var view = testWorld.createView().of(TestComponent.class);
+      var view = testWorld.view().of(TestComponent.class);
 
       testWorld.dropView(TestComponent.class);
       assertEquals(5, view.getEntries().size());
 
-      assertEquals(5, testWorld.createView().of(TestComponent.class).getEntries().size());
+      assertEquals(5, testWorld.view().of(TestComponent.class).getEntries().size());
       testWorld.createEntity(new TestComponent());
       testWorld.update();
       assertEquals(5, view.getEntries().size());
-      assertEquals(6, testWorld.createView().of(TestComponent.class).getEntries().size());
+      assertEquals(6, testWorld.view().of(TestComponent.class).getEntries().size());
     }
   }
 

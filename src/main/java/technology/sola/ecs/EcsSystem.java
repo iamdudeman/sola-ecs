@@ -12,7 +12,7 @@ public abstract class EcsSystem {
   /**
    * Called to update the state of {@link Component}s attached to an {@link Entity}.
    * <p>
-   * Implementations will usually create a view via {@link World#createView()} to get {@code Entity} instances that have
+   * Implementations will usually get a view via {@link World#view()} to get {@code Entity} instances that have
    * a particular {@code Component} set to work on.
    *
    * @param world     the {@link World}
