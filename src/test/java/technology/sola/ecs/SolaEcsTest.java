@@ -10,6 +10,7 @@ import org.mockito.Mockito;
 import technology.sola.ecs.exception.EcsSystemNotFoundException;
 
 import java.util.Iterator;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -103,6 +104,18 @@ class SolaEcsTest {
     }
 
     @Test
+    void systemIterator_shouldBeUnmodifiable() {
+      EcsSystem ecsSystem = Mockito.mock(EcsSystem.class);
+      solaEcs.addSystem(ecsSystem);
+
+      Iterator<EcsSystem> iter = solaEcs.systemIterator();
+      iter.next();
+
+      assertThrows(UnsupportedOperationException.class, iter::remove);
+      assertEquals(1, solaEcs.getSystems().size());
+    }
+
+    @Test
     void getSystems_shouldReflectLaterChanges() {
       var systems = solaEcs.getSystems();
       EcsSystem ecsSystem = Mockito.mock(EcsSystem.class);
@@ -184,12 +197,128 @@ class SolaEcsTest {
 
       Mockito.verify(mockWorld, Mockito.times(2)).update();
     }
+
+    @Test
+    void whenSystemAddsSystemDuringUpdate_shouldApplyAfterSystemsRun() {
+      TestUpdateEcsSystem addedSystem = new TestUpdateEcsSystem();
+      CallbackEcsSystem[] holder = new CallbackEcsSystem[1];
+      holder[0] = new CallbackEcsSystem(() -> {
+        if (holder[0].updateCount == 1) {
+          solaEcs.addSystem(addedSystem);
+          assertEquals(List.of(holder[0]), solaEcs.getSystems(), "add should be queued during update");
+        }
+      });
+      solaEcs.addSystem(holder[0]);
+
+      assertDoesNotThrow(() -> solaEcs.updateWorld(1f));
+      assertEquals(0, addedSystem.updateCount);
+      assertEquals(List.of(holder[0], addedSystem), solaEcs.getSystems());
+
+      solaEcs.updateWorld(1f);
+      assertEquals(1, addedSystem.updateCount);
+      assertEquals(2, holder[0].updateCount);
+    }
+
+    @Test
+    void whenSystemRemovesItselfDuringUpdate_shouldFinishUpdateAndRunOthers() {
+      CallbackEcsSystem[] holder = new CallbackEcsSystem[1];
+      holder[0] = new CallbackEcsSystem(() -> solaEcs.removeSystem(holder[0]));
+      TestUpdateEcsSystem laterSystem = new TestUpdateEcsSystem();
+      solaEcs.addSystems(holder[0], laterSystem);
+
+      assertDoesNotThrow(() -> solaEcs.updateWorld(1f));
+      assertEquals(1, laterSystem.updateCount, "later system should still run this update");
+      assertEquals(List.of(laterSystem), solaEcs.getSystems());
+
+      solaEcs.updateWorld(1f);
+      assertEquals(1, holder[0].updateCount);
+      assertEquals(2, laterSystem.updateCount);
+    }
+
+    @Test
+    void whenSystemRemovesLaterSystemDuringUpdate_shouldStillRunItThisUpdate() {
+      TestUpdateEcsSystem laterSystem = new TestUpdateEcsSystem();
+      CallbackEcsSystem[] holder = new CallbackEcsSystem[1];
+      holder[0] = new CallbackEcsSystem(() -> {
+        if (holder[0].updateCount == 1) {
+          solaEcs.removeSystem(laterSystem);
+          assertEquals(laterSystem, solaEcs.getSystem(TestUpdateEcsSystem.class), "removal should be queued during update");
+        }
+      });
+      CallbackEcsSystem removingSystem = holder[0];
+      solaEcs.addSystems(removingSystem, laterSystem);
+
+      assertDoesNotThrow(() -> solaEcs.updateWorld(1f));
+      assertEquals(1, laterSystem.updateCount);
+      assertEquals(List.of(removingSystem), solaEcs.getSystems());
+
+      solaEcs.updateWorld(1f);
+      assertEquals(1, laterSystem.updateCount);
+    }
+
+    @Test
+    void whenSystemDeactivatesLaterSystemDuringUpdate_shouldSkipItImmediately() {
+      TestUpdateEcsSystem laterSystem = new TestUpdateEcsSystem();
+      CallbackEcsSystem deactivatingSystem = new CallbackEcsSystem(() -> laterSystem.setActive(false));
+      solaEcs.addSystems(deactivatingSystem, laterSystem);
+
+      solaEcs.updateWorld(1f);
+
+      assertEquals(0, laterSystem.updateCount);
+    }
+
+    @Test
+    void whenSystemActivatesLaterSystemDuringUpdate_shouldRunItImmediately() {
+      TestUpdateEcsSystem laterSystem = new TestUpdateEcsSystem();
+      laterSystem.setActive(false);
+      CallbackEcsSystem activatingSystem = new CallbackEcsSystem(() -> laterSystem.setActive(true));
+      solaEcs.addSystems(activatingSystem, laterSystem);
+
+      solaEcs.updateWorld(1f);
+
+      assertEquals(1, laterSystem.updateCount);
+    }
+
+    @Test
+    void whenSystemThrows_shouldStillApplyQueuedChanges() {
+      TestUpdateEcsSystem addedSystem = new TestUpdateEcsSystem();
+      CallbackEcsSystem throwingSystem = new CallbackEcsSystem(() -> {
+        solaEcs.addSystem(addedSystem);
+        throw new IllegalStateException("boom");
+      });
+      solaEcs.addSystem(throwingSystem);
+
+      assertThrows(IllegalStateException.class, () -> solaEcs.updateWorld(1f));
+      assertEquals(List.of(throwingSystem, addedSystem), solaEcs.getSystems());
+
+      solaEcs.removeSystem(throwingSystem);
+      assertEquals(List.of(addedSystem), solaEcs.getSystems(), "changes outside an update should apply immediately");
+    }
   }
 
   @NullMarked
   public static class TestUpdateEcsSystem extends EcsSystem {
+    int updateCount = 0;
+
     @Override
     public void update(World world, float deltaTime) {
+      updateCount++;
+    }
+  }
+
+  @NullMarked
+  private static class CallbackEcsSystem extends EcsSystem {
+    private final Runnable onUpdate;
+    int updateCount = 0;
+
+    CallbackEcsSystem(Runnable onUpdate) {
+      this.onUpdate = onUpdate;
+    }
+
+    @Override
+    public void update(World world, float deltaTime) {
+      updateCount++;
+      onUpdate.run();
     }
   }
 }

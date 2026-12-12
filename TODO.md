@@ -24,5 +24,4 @@
 ## Bugs
 
 1. `EntityNameCache` can remove the wrong entity: with two entities sharing a name, destroying or renaming the first removes the second's entry. Use `nameToEntityMap.remove(name, entity)`.
-2. Adding or removing a system during `SolaEcs.updateWorld` throws `ConcurrentModificationException`. Queue system changes or iterate over a snapshot.
-3. `World.nextOpenEntityIndex` keeps counting after a resize; if the search position wasn't at the end of the array it passes the new capacity again and resizes a second time (~2.25× growth, two full copies). After `resize()`, return the old capacity as the new index.
+2. `World.nextOpenEntityIndex` keeps counting after a resize; if the search position wasn't at the end of the array it passes the new capacity again and resizes a second time (~2.25× growth, two full copies). After `resize()`, return the old capacity as the new index.
