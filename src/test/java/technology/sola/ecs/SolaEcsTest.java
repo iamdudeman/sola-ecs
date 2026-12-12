@@ -257,6 +257,29 @@ class SolaEcsTest {
     }
 
     @Test
+    void whenSystemDeactivatesLaterSystemDuringUpdate_shouldSkipItImmediately() {
+      TestUpdateEcsSystem laterSystem = new TestUpdateEcsSystem();
+      CallbackEcsSystem deactivatingSystem = new CallbackEcsSystem(() -> laterSystem.setActive(false));
+      solaEcs.addSystems(deactivatingSystem, laterSystem);
+
+      solaEcs.updateWorld(1f);
+
+      assertEquals(0, laterSystem.updateCount);
+    }
+
+    @Test
+    void whenSystemActivatesLaterSystemDuringUpdate_shouldRunItImmediately() {
+      TestUpdateEcsSystem laterSystem = new TestUpdateEcsSystem();
+      laterSystem.setActive(false);
+      CallbackEcsSystem activatingSystem = new CallbackEcsSystem(() -> laterSystem.setActive(true));
+      solaEcs.addSystems(activatingSystem, laterSystem);
+
+      solaEcs.updateWorld(1f);
+
+      assertEquals(1, laterSystem.updateCount);
+    }
+
+    @Test
     void whenSystemThrows_shouldStillApplyQueuedChanges() {
       TestUpdateEcsSystem addedSystem = new TestUpdateEcsSystem();
       CallbackEcsSystem throwingSystem = new CallbackEcsSystem(() -> {

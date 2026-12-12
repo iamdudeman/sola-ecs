@@ -63,7 +63,8 @@ public class SolaEcs {
    * After these updates any {@link Entity} that were mutated will be updated.
    * <p>
    * Systems added or removed while this runs are queued and applied after every system has run, so a removed system
-   * still finishes this update and an added system first runs on the next update.
+   * still finishes this update and an added system first runs on the next update. Changes to
+   * {@link EcsSystem#setActive(boolean)} are not queued; each system's active state is checked when its turn comes.
    *
    * @param deltaTime the delta time between updates
    */

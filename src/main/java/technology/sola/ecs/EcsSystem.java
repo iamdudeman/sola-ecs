@@ -39,7 +39,9 @@ public abstract class EcsSystem {
   }
 
   /**
-   * Sets the active state of this {@link EcsSystem}.
+   * Sets the active state of this {@link EcsSystem}. Unlike adding or removing a system, this is not queued: it takes
+   * effect immediately, even during {@link SolaEcs#updateWorld(float)}. A system turned off by an earlier system in
+   * the same update is skipped for the rest of that update, and a system turned on runs when its turn comes.
    *
    * @param isActive the new active state
    */
