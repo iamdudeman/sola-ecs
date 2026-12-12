@@ -183,9 +183,7 @@ public class ViewCache {
 
   private void initializeView(ViewImpl<?> view) {
     for (Entity entity : world.getEntities()) {
-      if (!entity.isDisabled()) {
-        view.addEntryIfValidEntity(entity);
-      }
+      view.addEntryIfValidEntity(entity);
     }
   }
 

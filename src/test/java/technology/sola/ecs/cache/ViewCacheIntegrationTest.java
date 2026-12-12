@@ -174,6 +174,22 @@ public class ViewCacheIntegrationTest {
   }
 
   @Test
+  void updateForAddComponent_whenEntityDisabled_shouldNotAddToViews() {
+    entityDisabled.addComponent(new TestComponent("replaced"));
+    testWorld.update();
+    assertEquals(5, testComponentView1.getEntries().size());
+    assertEquals(3, testComponentView12.getEntries().size());
+    assertEquals(2, testComponentView123.getEntries().size());
+    assertEquals(1, testComponentView1234.getEntries().size());
+    assertEquals(1, testComponentViewN.getEntries().size());
+
+    entityDisabled.setDisabled(false);
+    testWorld.update();
+    assertEquals(6, testComponentView1.getEntries().size());
+    assertEquals(2, testComponentView1234.getEntries().size());
+  }
+
+  @Test
   void updateForRemoveComponent_integrationTest() {
     entityWithNoComponents.removeComponent(TestComponent.class);
     testWorld.update();

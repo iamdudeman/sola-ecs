@@ -62,6 +62,19 @@ class ViewImplTest {
 
       assertEquals(0, testView.getEntries().size());
     }
+
+    @Test
+    void whenDisabled_shouldNotAdd() {
+      var mockEntity = Mockito.mock(Entity.class);
+
+      Mockito.when(mockEntity.hasComponent(TestComponent.class)).thenReturn(true);
+      Mockito.when(mockEntity.hasComponent(TestComponent2.class)).thenReturn(true);
+      Mockito.when(mockEntity.isDisabled()).thenReturn(true);
+
+      testView.addEntryIfValidEntity(mockEntity);
+
+      assertEquals(0, testView.getEntries().size());
+    }
   }
 
   @Nested
@@ -91,6 +104,19 @@ class ViewImplTest {
 
       assertEquals(1, testView.getEntries().size());
       assertEquals(mockEntity, testView.getEntries().iterator().next().entity);
+    }
+
+    @Test
+    void whenDisabled_shouldNotAddEntry() {
+      Entity mockEntity = Mockito.mock(Entity.class);
+
+      Mockito.when(mockEntity.hasComponent(TestComponent.class)).thenReturn(true);
+      Mockito.when(mockEntity.hasComponent(TestComponent2.class)).thenReturn(true);
+      Mockito.when(mockEntity.isDisabled()).thenReturn(true);
+
+      testView.updateForAddComponent(mockEntity, TestComponent.class);
+
+      assertEquals(0, testView.getEntries().size());
     }
 
     @Test
