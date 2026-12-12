@@ -70,6 +70,10 @@ public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
   protected abstract E createEntryFromEntity(Entity entity);
 
   void addEntryIfValidEntity(Entity entity) {
+    if (entity.isDisabled()) {
+      return;
+    }
+
     E entry = createEntryFromEntity(entity);
 
     if (entry != null) {
