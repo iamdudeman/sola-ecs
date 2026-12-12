@@ -145,7 +145,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeSystem(technology.sola.ecs.EcsSystem)" class="member-name-link">removeSystem</a><wbr>(<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&nbsp;ecsSystem)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Removed an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> from the collection.</div>
+<div class="block">Removes an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> from the collection.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setWorld(technology.sola.ecs.World)" class="member-name-link">setWorld</a><wbr>(<a href="World.html" title="class in technology.sola.ecs">World</a>&nbsp;world)</code></div>
@@ -154,7 +154,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#systemIterator()" class="member-name-link">systemIterator</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a read-only <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link"><code>Iterator</code></a> over the current <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s in update order.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateWorld(float)" class="member-name-link">updateWorld</a><wbr>(float&nbsp;deltaTime)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -232,7 +234,11 @@ loadScripts(document, 'script');</script>
 <h3>updateWorld</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateWorld</span><wbr><span class="parameters">(float&nbsp;deltaTime)</span></div>
 <div class="block">Called when the <a href="World.html" title="class in technology.sola.ecs"><code>World</code></a> should be updated. All active <a href="EcsSystem.html#update(technology.sola.ecs.World,float)"><code>EcsSystem.update(technology.sola.ecs.World, float)</code></a> methods will be called.
- After these updates any <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> that were mutated will be updated.</div>
+ After these updates any <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> that were mutated will be updated.
+ <p>
+ Systems added or removed while this runs are queued and applied after every system has run, so a removed system
+ still finishes this update and an added system first runs on the next update. Changes to
+ <a href="EcsSystem.html#setActive(boolean)"><code>EcsSystem.setActive(boolean)</code></a> are not queued; each system's active state is checked when its turn comes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>deltaTime</code> - the delta time between updates</dd>
@@ -254,7 +260,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="addSystem(technology.sola.ecs.EcsSystem)">
 <h3>addSystem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addSystem</span><wbr><span class="parameters">(<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&nbsp;ecsSystem)</span></div>
-<div class="block">Adds an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> to the collection. Systems with the same order run in the order they were added.</div>
+<div class="block">Adds an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> to the collection. Systems with the same order run in the order they were added. If
+ called during <a href="#updateWorld(float)"><code>updateWorld(float)</code></a>, the add is applied after every system has run.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>ecsSystem</code> - the <code>EcsSystem</code> to add</dd>
@@ -265,7 +272,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="removeSystem(technology.sola.ecs.EcsSystem)">
 <h3>removeSystem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeSystem</span><wbr><span class="parameters">(<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&nbsp;ecsSystem)</span></div>
-<div class="block">Removed an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> from the collection.</div>
+<div class="block">Removes an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a> from the collection. If called during <a href="#updateWorld(float)"><code>updateWorld(float)</code></a>, the removal is
+ applied after every system has run.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>ecsSystem</code> - the <code>EcsSystem</code> to remove</dd>
@@ -294,7 +302,8 @@ loadScripts(document, 'script');</script>
 <h3>getSystems</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&gt;</span>&nbsp;<span class="element-name">getSystems</span>()</div>
 <div class="block">Returns a read-only view of the current <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s in update order. The view reflects later calls to
- <a href="#addSystem(technology.sola.ecs.EcsSystem)"><code>addSystem(EcsSystem)</code></a> and <a href="#removeSystem(technology.sola.ecs.EcsSystem)"><code>removeSystem(EcsSystem)</code></a>, which are the only way to change the systems.</div>
+ <a href="#addSystem(technology.sola.ecs.EcsSystem)"><code>addSystem(EcsSystem)</code></a> and <a href="#removeSystem(technology.sola.ecs.EcsSystem)"><code>removeSystem(EcsSystem)</code></a>, which are the only way to change the systems.
+ Changes made during <a href="#updateWorld(float)"><code>updateWorld(float)</code></a> show up once every system has run.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>an unmodifiable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of the current <code>EcsSystem</code>s</dd>
@@ -305,6 +314,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="systemIterator()">
 <h3>systemIterator</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;<a href="EcsSystem.html" title="class in technology.sola.ecs">EcsSystem</a>&gt;</span>&nbsp;<span class="element-name">systemIterator</span>()</div>
+<div class="block">Returns a read-only <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link"><code>Iterator</code></a> over the current <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s in update order. Its
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html#remove()" title="class or interface in java.util" class="external-link"><code>Iterator.remove()</code></a> is not supported; use <a href="#removeSystem(technology.sola.ecs.EcsSystem)"><code>removeSystem(EcsSystem)</code></a> instead.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>an <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link"><code>Iterator</code></a> for the <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s</dd>

@@ -201,7 +201,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="setActive(boolean)">
 <h3>setActive</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setActive</span><wbr><span class="parameters">(boolean&nbsp;isActive)</span></div>
-<div class="block">Sets the active state of this <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>.</div>
+<div class="block">Sets the active state of this <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>. Unlike adding or removing a system, this is not queued: it takes
+ effect immediately, even during <a href="SolaEcs.html#updateWorld(float)"><code>SolaEcs.updateWorld(float)</code></a>. A system turned off by an earlier system in
+ the same update is skipped for the rest of that update, and a system turned on runs when its turn comes.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>isActive</code> - the new active state</dd>
