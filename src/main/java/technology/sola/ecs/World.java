@@ -349,7 +349,13 @@ public class World {
       totalEntityCounter++;
 
       if (totalEntityCounter > currentCapacity) {
+        // every slot is taken, so the first new slot is the old capacity
+        int previousCapacity = currentCapacity;
+
         resize();
+        currentEntityIndex = previousCapacity;
+
+        return currentEntityIndex;
       }
     }
 
