@@ -40,6 +40,27 @@ class WorldTest {
     }
 
     @Test
+    void whenResizingWithSearchNotAtEnd_shouldResizeOnlyOnce() {
+      int initialCapacity = 10;
+      World world = new World(initialCapacity);
+      List<Entity> entities = new java.util.ArrayList<>();
+
+      for (int i = 0; i < initialCapacity; i++) {
+        entities.add(world.createEntity());
+      }
+
+      // free slot 0 and refill it so the search position sits at the start of a full array
+      entities.get(0).destroy();
+      world.update();
+      world.createEntity();
+
+      world.createEntity();
+
+      assertEquals(initialCapacity + 1, world.getEntityCount());
+      assertEquals(16, world.getCurrentCapacity());
+    }
+
+    @Test
     void whenCreatingEntities_shouldHaveTotalCount() {
       World world = new World(5);
 
