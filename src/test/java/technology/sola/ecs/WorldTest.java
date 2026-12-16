@@ -2,6 +2,7 @@ package technology.sola.ecs;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import technology.sola.ecs.exception.EntityNameAlreadyInUseException;
 
 import java.util.List;
 
@@ -149,6 +150,64 @@ class WorldTest {
       var result = world.findEntityByName("test");
 
       assertEquals(expected, result);
+    }
+
+    @Test
+    void whenCreatingEntityWithNameInUse_shouldThrowOnUpdate() {
+      World world = new World(2);
+      Entity first = world.createEntity("test");
+      world.update();
+
+      Entity second = world.createEntity("test");
+
+      assertThrows(EntityNameAlreadyInUseException.class, world::update);
+      assertEquals(first, world.findEntityByName("test"));
+      assertNull(second.getName());
+    }
+
+    @Test
+    void whenSettingNameInUse_shouldThrowOnUpdate() {
+      World world = new World(2);
+      Entity first = world.createEntity("test");
+      Entity second = world.createEntity("other");
+      world.update();
+
+      second.setName("test");
+
+      assertThrows(EntityNameAlreadyInUseException.class, world::update);
+      assertEquals(first, world.findEntityByName("test"));
+      assertEquals(second, world.findEntityByName("other"));
+      assertEquals("other", second.getName());
+    }
+
+    @Test
+    void whenSettingSameNameAgain_shouldNotThrow() {
+      World world = new World(2);
+      Entity entity = world.createEntity("test");
+      world.update();
+
+      entity.setName("test");
+
+      assertDoesNotThrow(world::update);
+      assertEquals(entity, world.findEntityByName("test"));
+    }
+
+    @Test
+    void whenNameFreedEarlierInSameUpdate_shouldAllowReuse() {
+      World world = new World(3);
+      Entity renamed = world.createEntity("test");
+      Entity destroyed = world.createEntity("destroyed");
+      world.update();
+
+      renamed.setName("renamed");
+      Entity taker = world.createEntity().setName("test");
+      destroyed.destroy();
+      Entity replacement = world.createEntity("destroyed");
+
+      assertDoesNotThrow(world::update);
+      assertEquals(taker, world.findEntityByName("test"));
+      assertEquals(renamed, world.findEntityByName("renamed"));
+      assertEquals(replacement, world.findEntityByName("destroyed"));
     }
   }
 
