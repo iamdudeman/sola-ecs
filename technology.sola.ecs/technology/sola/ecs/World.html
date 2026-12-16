@@ -420,6 +420,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Applies all queued <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> mutations (creation, component changes, name and disabled state changes, and
  destruction) in the order they were made. Should be called at the end of a frame;
  <a href="SolaEcs.html#updateWorld(float)"><code>SolaEcs.updateWorld(float)</code></a> calls it after all <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s have run.</div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="exception/EntityNameAlreadyInUseException.html" title="class in technology.sola.ecs.exception">EntityNameAlreadyInUseException</a></code> - if a queued name is already used by another
+                                                                       <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>; mutations queued after it
+                                                                       remain queued</dd>
+</dl>
 </section>
 </li>
 </ul>

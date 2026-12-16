@@ -107,20 +107,26 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(java.lang.String)" class="member-name-link">get</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkNameAvailable(technology.sola.ecs.Entity,java.lang.String)" class="member-name-link">checkNameAvailable</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks that a name can be given to an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="../Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(java.lang.String)" class="member-name-link">get</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> with desired name or null if not found.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remove(java.lang.String)" class="member-name-link">remove</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remove(java.lang.String)" class="member-name-link">remove</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Removes an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> from the cache by its name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(technology.sola.ecs.Entity,java.lang.String)" class="member-name-link">update</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(technology.sola.ecs.Entity,java.lang.String)" class="member-name-link">update</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
  @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;previousName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Updates the cache for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> using its previous name as reference.</div>
 </div>
 </div>
@@ -164,6 +170,22 @@ loadScripts(document, 'script');</script>
 <dd><code>name</code> - the name to check the cache for</dd>
 <dt>Returns:</dt>
 <dd>the desired <code>Entity</code> or null</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="checkNameAvailable(technology.sola.ecs.Entity,java.lang.String)">
+<h3>checkNameAvailable</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkNameAvailable</span><wbr><span class="parameters">(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="block">Checks that a name can be given to an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>. Names must be unique, so a name is only available if no
+ other <code>Entity</code> currently has it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the <code>Entity</code> that will be given the name</dd>
+<dd><code>name</code> - the name to check, null is always available</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../exception/EntityNameAlreadyInUseException.html" title="class in technology.sola.ecs.exception">EntityNameAlreadyInUseException</a></code> - if a different <code>Entity</code> already has the name</dd>
 </dl>
 </section>
 </li>

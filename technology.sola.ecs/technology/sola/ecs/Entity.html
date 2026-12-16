@@ -237,7 +237,10 @@ loadScripts(document, 'script');</script>
 <h3>setName</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">setName</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
 <div class="block">Queues setting the name of this Entity. A name can be used to look up an Entity via
- <a href="World.html#findEntityByName(java.lang.String)"><code>World.findEntityByName(String)</code></a>. The change is applied on the next <a href="World.html#update()"><code>World.update()</code></a>.</div>
+ <a href="World.html#findEntityByName(java.lang.String)"><code>World.findEntityByName(String)</code></a>. The change is applied on the next <a href="World.html#update()"><code>World.update()</code></a>.
+ <p>
+ Names must be unique within a World. If another Entity has this name when the change is applied, then
+ <a href="World.html#update()"><code>World.update()</code></a> throws <a href="exception/EntityNameAlreadyInUseException.html" title="class in technology.sola.ecs.exception"><code>EntityNameAlreadyInUseException</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - the name of the Entity</dd>
