@@ -22,6 +22,7 @@ interface EntityMutation {
     @Override
     public void apply(World world, ViewCache viewCache, EntityNameCache entityNameCache) {
       if (entity.isAlive()) {
+        entityNameCache.checkNameAvailable(entity, name);
         entity.setDisabledImmediately(false);
 
         // update the name cache if a name was set
@@ -45,6 +46,8 @@ interface EntityMutation {
     @Override
     public void apply(World world, ViewCache viewCache, EntityNameCache entityNameCache) {
       if (entity.isAlive()) {
+        entityNameCache.checkNameAvailable(entity, name);
+
         var previousName = entity.getName();
 
         entity.setNameImmediately(name);

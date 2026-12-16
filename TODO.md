@@ -20,7 +20,3 @@
 2. Optional components in views.
 3. Callbacks / events when components are added or removed.
 
-
-## Bugs
-
-1. `EntityNameCache` can remove the wrong entity: with two entities sharing a name, destroying or renaming the first removes the second's entry. Use `nameToEntityMap.remove(name, entity)`.

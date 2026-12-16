@@ -71,6 +71,9 @@ public class Entity {
   /**
    * Queues setting the name of this Entity. A name can be used to look up an Entity via
    * {@link World#findEntityByName(String)}. The change is applied on the next {@link World#update()}.
+   * <p>
+   * Names must be unique within a World. If another Entity has this name when the change is applied, then
+   * {@link World#update()} throws {@link technology.sola.ecs.exception.EntityNameAlreadyInUseException}.
    *
    * @param name the name of the Entity
    * @return this Entity

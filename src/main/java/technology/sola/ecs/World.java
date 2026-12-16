@@ -261,6 +261,10 @@ public class World {
    * Applies all queued {@link Entity} mutations (creation, component changes, name and disabled state changes, and
    * destruction) in the order they were made. Should be called at the end of a frame;
    * {@link SolaEcs#updateWorld(float)} calls it after all {@link EcsSystem}s have run.
+   *
+   * @throws technology.sola.ecs.exception.EntityNameAlreadyInUseException if a queued name is already used by another
+   *                                                                       {@link Entity}; mutations queued after it
+   *                                                                       remain queued
    */
   public void update() {
     while (!entityMutations.isEmpty()) {
