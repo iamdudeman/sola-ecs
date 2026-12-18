@@ -8,16 +8,24 @@ import technology.sola.ecs.view.View1;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * Benchmarks that mutate or build a world (create, update, delete, resize) run as single shots, since each needs a
+ * freshly populated world, with enough warmup iterations for the JIT to settle. Benchmarks that only read a world
+ * (the looping ones) override this to measure average time over many invocations.
+ */
 @State(Scope.Benchmark)
 @BenchmarkMode(Mode.SingleShotTime)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 @Fork(value = 3, warmups = 1)
-@Warmup(iterations = 1)
-@Measurement(iterations = 5)
+@Warmup(iterations = 10)
+@Measurement(iterations = 10)
 public class SolaEcsBenchmark {
   private static final int COUNT = 500_000;
 
   @Benchmark
+  @BenchmarkMode(Mode.AverageTime)
+  @Warmup(iterations = 5, time = 1)
+  @Measurement(iterations = 5, time = 1)
   public void loopingForOneComponent(OneComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
@@ -31,6 +39,9 @@ public class SolaEcsBenchmark {
   }
 
   @Benchmark
+  @BenchmarkMode(Mode.AverageTime)
+  @Warmup(iterations = 5, time = 1)
+  @Measurement(iterations = 5, time = 1)
   public void loopingForMultipleComponent(MultipleComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
@@ -62,29 +73,16 @@ public class SolaEcsBenchmark {
   public void update(IterationOneComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
-    int count = 0;
-
-    for (int i = 0; i < world.getCurrentCapacity() - 1; i++) {
-      count++;
-
-      if (count >= 4) {
-        world.getEntityAtIndex(i).removeComponent(TestComponent.class);
-        count = 0;
-      }
+    // remove the component from every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).removeComponent(TestComponent.class);
     }
 
     world.update();
 
-    for (int i = 0; i < world.getCurrentCapacity() - 1; i++) {
-      count++;
-
-      if (count >= 4) {
-        var entity = world.getEntityAtIndex(i);
-
-        if (!entity.hasComponent(TestComponent.class)) {
-          entity.addComponent(new TestComponent());
-        }
-      }
+    // then add it back to those same entities
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).addComponent(new TestComponent());
     }
 
     world.update();
@@ -96,15 +94,9 @@ public class SolaEcsBenchmark {
   public void delete(IterationOneComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
-    int count = 0;
-
-    for (int i = 0; i < world.getCurrentCapacity() - 1; i++) {
-      count++;
-
-      if (count >= 4) {
-        world.getEntityAtIndex(i).destroy();
-        count = 0;
-      }
+    // destroy every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).destroy();
     }
 
     world.update();
@@ -113,6 +105,9 @@ public class SolaEcsBenchmark {
   }
 
   @Benchmark
+  @BenchmarkMode(Mode.AverageTime)
+  @Warmup(iterations = 5, time = 1)
+  @Measurement(iterations = 5, time = 1)
   public void loopingForOneComponent_view(OneComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
@@ -128,6 +123,9 @@ public class SolaEcsBenchmark {
   }
 
   @Benchmark
+  @BenchmarkMode(Mode.AverageTime)
+  @Warmup(iterations = 5, time = 1)
+  @Measurement(iterations = 5, time = 1)
   public void loopingForMultipleComponent_view(MultipleComponentBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
@@ -165,29 +163,16 @@ public class SolaEcsBenchmark {
   public void update_view(IterationOneComponentWithViewBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
-    int count = 0;
-
-    for (int i = 0; i < world.getCurrentCapacity() - 1; i++) {
-      count++;
-
-      if (count >= 4) {
-        world.getEntityAtIndex(i).removeComponent(TestComponent.class);
-        count = 0;
-      }
+    // remove the component from every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).removeComponent(TestComponent.class);
     }
 
     world.update();
 
-    for (int i = 0; i < world.getCurrentCapacity() - 1; i++) {
-      count++;
-
-      if (count >= 4) {
-        var entity = world.getEntityAtIndex(i);
-
-        if (!entity.hasComponent(TestComponent.class)) {
-          entity.addComponent(new TestComponent());
-        }
-      }
+    // then add it back to those same entities
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).addComponent(new TestComponent());
     }
 
     world.update();
@@ -199,15 +184,9 @@ public class SolaEcsBenchmark {
   public void delete_view(IterationOneComponentWithViewBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
-    int count = 0;
-
-    for (int i = 0; i < world.getCurrentCapacity() - 1; i++) {
-      count++;
-
-      if (count >= 4) {
-        world.getEntityAtIndex(i).destroy();
-        count = 0;
-      }
+    // destroy every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).destroy();
     }
 
     world.update();
@@ -222,10 +201,14 @@ public class SolaEcsBenchmark {
     while (world.getEntityCount() < COUNT) {
       world.createEntity();
 
-      if (world.getEntityCount() < world.getCurrentCapacity() - 1) {
+      // apply queued creations once the world is full, so the next creation resizes a world whose entities and
+      // component arrays are populated
+      if (world.getEntityCount() == world.getCurrentCapacity()) {
         world.update();
       }
     }
+
+    world.update();
 
     blackhole.consume(world);
   }
@@ -237,10 +220,14 @@ public class SolaEcsBenchmark {
     while (world.getEntityCount() < COUNT) {
       world.createEntity(new TestComponent(), new TestComponent2(), new TestComponent3());
 
-      if (world.getEntityCount() < world.getCurrentCapacity() - 1) {
+      // apply queued creations once the world is full, so the next creation resizes a world whose entities and
+      // component arrays are populated
+      if (world.getEntityCount() == world.getCurrentCapacity()) {
         world.update();
       }
     }
+
+    world.update();
 
     blackhole.consume(world);
   }
