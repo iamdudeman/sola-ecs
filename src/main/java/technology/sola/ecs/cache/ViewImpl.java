@@ -7,10 +7,11 @@ import technology.sola.ecs.Entity;
 import technology.sola.ecs.view.View;
 import technology.sola.ecs.view.ViewEntry;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 /**
  * The View class is a container of {@link ViewEntry} that are updated whenever a {@link technology.sola.ecs.World}
@@ -25,7 +26,16 @@ public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
    * The component classes for the view.
    */
   protected final List<Class<? extends Component>> componentClasses;
-  private final Map<Integer, E> entryMap = new HashMap<>();
+  private static final int NOT_PRESENT = -1;
+  private static final int INITIAL_SIZE = 16;
+
+  // dense storage of entries, iterated in order (swap-remove keeps it packed)
+  private final List<E> entries = new ArrayList<>();
+  private final Collection<E> unmodifiableEntries = Collections.unmodifiableList(entries);
+  // entityIndexForPosition[position] is the entity index of entries.get(position)
+  private int[] entityIndexForPosition = new int[INITIAL_SIZE];
+  // positionForEntityIndex[entityIndex] is the position in entries, or NOT_PRESENT
+  private int[] positionForEntityIndex = newPositionArray(INITIAL_SIZE);
 
   /**
    * Creates a new view watching desired components.
@@ -37,10 +47,14 @@ public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
   }
 
   /**
-   * @return the {@link List} of {@link ViewEntry} in this View
+   * Returns an unmodifiable live {@link Collection} of the {@link ViewEntry} in this View. Iteration order is
+   * unspecified, but deterministic for the same sequence of world changes.
+   *
+   * @return the {@link ViewEntry} in this View
    */
+  @Override
   public Collection<E> getEntries() {
-    return entryMap.values();
+    return unmodifiableEntries;
   }
 
   /**
@@ -77,7 +91,7 @@ public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
     E entry = createEntryFromEntity(entity);
 
     if (entry != null) {
-      entryMap.put(entity.getIndexInWorld(), entry);
+      putEntry(entity.getIndexInWorld(), entry);
     }
   }
 
@@ -104,6 +118,64 @@ public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
   }
 
   void updateForDeletedEntity(Entity entity) {
-    entryMap.remove(entity.getIndexInWorld());
+    int entityIndex = entity.getIndexInWorld();
+
+    if (entityIndex >= positionForEntityIndex.length) {
+      return;
+    }
+
+    int position = positionForEntityIndex[entityIndex];
+
+    if (position == NOT_PRESENT) {
+      return;
+    }
+
+    int lastPosition = entries.size() - 1;
+
+    if (position != lastPosition) {
+      int movedEntityIndex = entityIndexForPosition[lastPosition];
+
+      entries.set(position, entries.get(lastPosition));
+      entityIndexForPosition[position] = movedEntityIndex;
+      positionForEntityIndex[movedEntityIndex] = position;
+    }
+
+    entries.remove(lastPosition);
+    positionForEntityIndex[entityIndex] = NOT_PRESENT;
+  }
+
+  private void putEntry(int entityIndex, E entry) {
+    if (entityIndex >= positionForEntityIndex.length) {
+      int oldLength = positionForEntityIndex.length;
+      int newLength = Math.max(oldLength * 2, entityIndex + 1);
+
+      positionForEntityIndex = Arrays.copyOf(positionForEntityIndex, newLength);
+      Arrays.fill(positionForEntityIndex, oldLength, newLength, NOT_PRESENT);
+    }
+
+    int existingPosition = positionForEntityIndex[entityIndex];
+
+    if (existingPosition != NOT_PRESENT) {
+      entries.set(existingPosition, entry);
+      return;
+    }
+
+    int position = entries.size();
+
+    if (position >= entityIndexForPosition.length) {
+      entityIndexForPosition = Arrays.copyOf(entityIndexForPosition, entityIndexForPosition.length * 2);
+    }
+
+    entries.add(entry);
+    entityIndexForPosition[position] = entityIndex;
+    positionForEntityIndex[entityIndex] = position;
+  }
+
+  private static int[] newPositionArray(int size) {
+    int[] array = new int[size];
+
+    Arrays.fill(array, NOT_PRESENT);
+
+    return array;
   }
 }

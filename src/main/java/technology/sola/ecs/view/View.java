@@ -17,7 +17,12 @@ import java.util.List;
 @NullMarked
 public interface View<E extends ViewEntry> {
   /**
-   * @return the {@link List} of {@link ViewEntry} in this View
+   * Returns an unmodifiable live {@link Collection} of the {@link ViewEntry} in this View. Iteration order is
+   * unspecified, but deterministic for the same sequence of world changes. Changing which entities match this view
+   * while iterating (such as adding or removing a watched component) may cause a
+   * {@link java.util.ConcurrentModificationException}.
+   *
+   * @return the {@link ViewEntry} in this View
    */
   Collection<E> getEntries();
 
