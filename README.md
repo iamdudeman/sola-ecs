@@ -58,21 +58,56 @@ public class Example {
 
 ## Performance
 
-Execute benchmark via gradle task `jmhBenchmark` in verification category.
+Benchmarks are in `SolaEcsBenchmark` and run via gradle tasks in the verification category:
 
-Results:
+| Task                | Takes      | Use for                                                                                                  |
+|---------------------|------------|----------------------------------------------------------------------------------------------------------|
+| `jmhBenchmark`      | ~3-4 min   | Precise results, such as before updating the full results below                                         |
+| `jmhBenchmarkQuick` | ~1 min     | Checking small changes; precise for the looping benchmarks, rough for create, update, delete and resize |
+
+Either task can run only some benchmarks with `-Pbenchmark=<regex>`, which is matched against benchmark names:
+
+```shell
+./gradlew jmhBenchmarkQuick -Pbenchmark=update
 ```
-Benchmark                                          Mode  Cnt   Score   Error  Units
-SolaEcsBenchmark.create                              ss   15  28.568 ± 6.150  ms/op
-SolaEcsBenchmark.create_view                         ss   15  53.271 ± 4.298  ms/op
-SolaEcsBenchmark.delete                              ss   15   7.005 ± 2.910  ms/op
-SolaEcsBenchmark.delete_view                         ss   15   7.406 ± 1.877  ms/op
-SolaEcsBenchmark.loopingForMultipleComponent         ss   15  41.334 ± 2.511  ms/op
-SolaEcsBenchmark.loopingForMultipleComponent_view    ss   15   6.689 ± 3.671  ms/op
-SolaEcsBenchmark.loopingForOneComponent              ss   15  22.657 ± 2.338  ms/op
-SolaEcsBenchmark.loopingForOneComponent_view         ss   15   5.587 ± 2.475  ms/op
-SolaEcsBenchmark.resizeWorld                         ss   15  23.046 ± 3.098  ms/op
-SolaEcsBenchmark.resizeWorldWithComponents           ss   15  44.782 ± 6.152  ms/op
-SolaEcsBenchmark.update                              ss   15   9.962 ± 3.621  ms/op
-SolaEcsBenchmark.update_view                         ss   15  22.687 ± 7.633  ms/op
+
+The looping benchmarks report the average time of one call (`avgt`). The create, update, delete and resize benchmarks
+report the time of one run on a freshly built world (`ss`). Scores depend on the machine they ran on, so only compare
+results from the same machine and the same task. The quick task warms up less, so its scores run higher than the
+full task's.
+
+### Full results
+
+```
+Benchmark                                          Mode  Cnt   Score    Error  Units
+SolaEcsBenchmark.loopingForMultipleComponent       avgt   15  37.120 ±  1.846  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15   3.341 ±  0.075  ms/op
+SolaEcsBenchmark.loopingForOneComponent            avgt   15  18.869 ±  1.639  ms/op
+SolaEcsBenchmark.loopingForOneComponent_view       avgt   15   2.879 ±  0.040  ms/op
+SolaEcsBenchmark.create                              ss   30  19.712 ±  2.341  ms/op
+SolaEcsBenchmark.create_view                         ss   30  48.823 ± 15.061  ms/op
+SolaEcsBenchmark.delete                              ss   30   4.090 ±  0.423  ms/op
+SolaEcsBenchmark.delete_view                         ss   30   6.923 ±  1.570  ms/op
+SolaEcsBenchmark.resizeWorld                         ss   30  24.049 ±  7.519  ms/op
+SolaEcsBenchmark.resizeWorldWithComponents           ss   30  45.833 ± 13.283  ms/op
+SolaEcsBenchmark.update                              ss   30   5.144 ±  1.443  ms/op
+SolaEcsBenchmark.update_view                         ss   30   9.960 ±  2.391  ms/op
+```
+
+### Quick results
+
+```
+Benchmark                                          Mode  Cnt   Score    Error  Units
+SolaEcsBenchmark.loopingForMultipleComponent       avgt   10  53.297 ±  1.881  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   10   5.603 ±  0.327  ms/op
+SolaEcsBenchmark.loopingForOneComponent            avgt   10  29.170 ±  1.097  ms/op
+SolaEcsBenchmark.loopingForOneComponent_view       avgt   10   4.588 ±  0.293  ms/op
+SolaEcsBenchmark.create                              ss   10  32.495 ± 12.402  ms/op
+SolaEcsBenchmark.create_view                         ss   10  65.251 ± 28.633  ms/op
+SolaEcsBenchmark.delete                              ss   10   7.867 ±  2.128  ms/op
+SolaEcsBenchmark.delete_view                         ss   10  20.489 ± 36.160  ms/op
+SolaEcsBenchmark.resizeWorld                         ss   10  27.796 ± 16.022  ms/op
+SolaEcsBenchmark.resizeWorldWithComponents           ss   10  57.486 ± 27.638  ms/op
+SolaEcsBenchmark.update                              ss   10   6.869 ±  1.696  ms/op
+SolaEcsBenchmark.update_view                         ss   10  19.698 ± 12.151  ms/op
 ```

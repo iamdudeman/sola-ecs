@@ -23,7 +23,7 @@ repositories {
 }
 
 dependencies {
-  api("com.github.iamdudeman:sola-json:4.1.1")
+  api("com.github.iamdudeman:sola-json:5.0.0")
 
   // nullability annotations
   api("org.jspecify:jspecify:1.0.0")
@@ -74,4 +74,16 @@ tasks.register("jmhBenchmark", JavaExec::class) {
   mainClass = "org.openjdk.jmh.Main"
 
   classpath = sourceSets.test.get().runtimeClasspath
+  args(listOfNotNull(findProperty("benchmark")))
+}
+
+tasks.register("jmhBenchmarkQuick", JavaExec::class) {
+  group = "verification"
+  description = "Execute a quick, less precise jmh benchmark run for checking small changes"
+  mainClass = "org.openjdk.jmh.Main"
+
+  classpath = sourceSets.test.get().runtimeClasspath
+  // one fork with fewer, shorter iterations; time options only affect the average time benchmarks
+  args("-f", "1", "-wi", "5", "-i", "10", "-w", "300ms", "-r", "300ms")
+  args(listOfNotNull(findProperty("benchmark")))
 }
