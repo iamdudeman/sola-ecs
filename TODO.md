@@ -9,8 +9,7 @@
    - `ViewN` builds a new list per entry
    - replacing a component of the same type creates a new entry record
 3. Component lookup goes through a `HashMap<Class, Component[]>`. Assign each component class a small integer id (via `ClassValue` or a registry) and store components in a `Component[][]`.
-4. `findEntityByUniqueId` scans every entity. Keep a `Map<String, Entity>` alongside the name cache.
-5. Memory scales with component types × capacity. Consider a sparse-set store per component type if many rarely used component types are added.
+4. Memory scales with component types × capacity. Consider a sparse-set store per component type if many rarely used component types are added.
 
 
 ## Features
