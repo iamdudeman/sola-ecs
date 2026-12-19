@@ -148,7 +148,9 @@ implements <a href="../view/View.html" title="interface in technology.sola.ecs.v
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="ViewImpl.html" title="type parameter in ViewImpl">E</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntries()" class="member-name-link">getEntries</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns an unmodifiable live <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link"><code>Collection</code></a> of the <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> in this View.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isWatchingComponent(java.lang.Class)" class="member-name-link">isWatchingComponent</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClassToCheck)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -210,11 +212,13 @@ implements <a href="../view/View.html" title="interface in technology.sola.ecs.v
 <section class="detail" id="getEntries()">
 <h3>getEntries</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="ViewImpl.html" title="type parameter in ViewImpl">E</a>&gt;</span>&nbsp;<span class="element-name">getEntries</span>()</div>
+<div class="block">Returns an unmodifiable live <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link"><code>Collection</code></a> of the <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> in this View. Iteration order is
+ unspecified, but deterministic for the same sequence of world changes.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="../view/View.html#getEntries()">getEntries</a></code>&nbsp;in interface&nbsp;<code><a href="../view/View.html" title="interface in technology.sola.ecs.view">View</a>&lt;<a href="ViewImpl.html" title="type parameter in ViewImpl">E</a> extends <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view">ViewEntry</a>&gt;</code></dd>
 <dt>Returns:</dt>
-<dd>the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> in this View</dd>
+<dd>the <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> in this View</dd>
 </dl>
 </section>
 </li>
