@@ -260,6 +260,63 @@ class WorldTest {
       assertNotEquals(destroyed.getUniqueId(), replacement.getUniqueId());
       assertNull(world.findEntityByUniqueId(destroyed.getUniqueId()));
     }
+
+    @Test
+    void whenCreated_shouldBeFoundBeforeUpdate() {
+      World world = new World(2);
+      Entity expected = world.createEntity("unique", null, new Component[]{});
+
+      assertEquals(expected, world.findEntityByUniqueId("unique"));
+    }
+
+    @Test
+    void whenDestroyed_shouldBeFoundUntilUpdate() {
+      World world = new World(2);
+      Entity entity = world.createEntity("unique", null, new Component[]{});
+      world.update();
+
+      entity.destroy();
+      assertEquals(entity, world.findEntityByUniqueId("unique"));
+
+      world.update();
+      assertNull(world.findEntityByUniqueId("unique"));
+    }
+
+    @Test
+    void whenResized_shouldStillFindEntities() {
+      World world = new World(1);
+      Entity first = world.createEntity("first", null, new Component[]{});
+      Entity second = world.createEntity("second", null, new Component[]{});
+
+      assertEquals(first, world.findEntityByUniqueId("first"));
+      assertEquals(second, world.findEntityByUniqueId("second"));
+    }
+
+    @Test
+    void whenUniqueIdReusedAfterDestroy_shouldReturnNewEntity() {
+      World world = new World(2);
+      Entity destroyed = world.createEntity("unique", null, new Component[]{});
+      world.update();
+      destroyed.destroy();
+      world.update();
+
+      Entity replacement = world.createEntity("unique", null, new Component[]{});
+
+      assertEquals(replacement, world.findEntityByUniqueId("unique"));
+    }
+
+    @Test
+    void whenDuplicateUniqueIdAndOlderDestroyed_shouldKeepNewerEntity() {
+      World world = new World(2);
+      Entity older = world.createEntity("unique", null, new Component[]{});
+      Entity newer = world.createEntity("unique", null, new Component[]{});
+      world.update();
+
+      older.destroy();
+      world.update();
+
+      assertEquals(newer, world.findEntityByUniqueId("unique"));
+    }
   }
 
   @Nested

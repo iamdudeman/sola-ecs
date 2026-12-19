@@ -29,6 +29,7 @@ import java.util.function.Function;
 @NullMarked
 public class World {
   private final EntityNameCache entityNameCache = new EntityNameCache();
+  private final Map<String, Entity> uniqueIdToEntityMap = new HashMap<>();
   private final ViewCache viewCache;
   private final ViewBuilder viewBuilder;
   private final Map<Class<? extends Component>, @Nullable Component[]> components = new HashMap<>();
@@ -117,6 +118,7 @@ public class World {
     Entity entity = new Entity(this, entityIndex, entityUniqueId);
 
     entities[entity.getIndexInWorld()] = entity;
+    uniqueIdToEntityMap.put(entityUniqueId, entity);
 
     addEntityMutation(new EntityMutation.Created(
       entity, name, components
@@ -155,15 +157,7 @@ public class World {
    */
   @Nullable
   public Entity findEntityByUniqueId(String uniqueId) {
-    for (Entity entity : entities) {
-      if (entity == null) continue;
-
-      if (uniqueId.equals(entity.getUniqueId())) {
-        return entity;
-      }
-    }
-
-    return null;
+    return uniqueIdToEntityMap.get(uniqueId);
   }
 
   /**
@@ -334,8 +328,12 @@ public class World {
 
   void destroy(int entityIndex) {
     // only "destroy" the entity if it actually exists still!
-    if (entities[entityIndex] != null) {
+    Entity entity = entities[entityIndex];
+
+    if (entity != null) {
       totalEntityCount--;
+      // only remove the mapping if it still points at this entity (another entity may have been given the same id)
+      uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
 
       for (var componentClass : getCurrentComponents(entityIndex)) {
         removeComponent(entityIndex, componentClass, false);
