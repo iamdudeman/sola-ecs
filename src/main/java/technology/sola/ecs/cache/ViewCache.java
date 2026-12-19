@@ -16,6 +16,8 @@ import java.util.function.Supplier;
 @NullMarked
 public class ViewCache {
   private final Map<ViewKey, ViewImpl<?>> builtViews = new HashMap<>();
+  // every view watching a component class, so a component change only touches the views that watch its class
+  private final Map<Class<? extends Component>, List<ViewImpl<?>>> viewsByComponentClass = new HashMap<>();
   private final World world;
 
   /**
@@ -115,7 +117,14 @@ public class ViewCache {
   public void destroyView(Class<? extends Component>[] componentClasses) {
     List<Class<? extends Component>> classes = List.of(componentClasses);
 
-    builtViews.keySet().removeIf(key -> key.componentClasses().equals(classes));
+    builtViews.entrySet().removeIf(entry -> {
+      if (entry.getKey().componentClasses().equals(classes)) {
+        unregisterView(entry.getValue());
+        return true;
+      }
+
+      return false;
+    });
   }
 
   /**
@@ -125,7 +134,13 @@ public class ViewCache {
    * @param componentClass the class of the {@code Component} added to the entity
    */
   public void updateForAddComponent(Entity entity, Class<? extends Component> componentClass) {
-    for (var view : builtViews.values()) {
+    var views = viewsByComponentClass.get(componentClass);
+
+    if (views == null) {
+      return;
+    }
+
+    for (var view : views) {
       view.updateForAddComponent(entity, componentClass);
     }
   }
@@ -137,7 +152,13 @@ public class ViewCache {
    * @param componentClass the class of the {@code Component} removed from the entity
    */
   public void updateForRemoveComponent(Entity entity, Class<? extends Component> componentClass) {
-    for (var view : builtViews.values()) {
+    var views = viewsByComponentClass.get(componentClass);
+
+    if (views == null) {
+      return;
+    }
+
+    for (var view : views) {
       view.updateForRemoveComponent(entity, componentClass);
     }
   }
@@ -176,9 +197,25 @@ public class ViewCache {
       view = newViewSupplier.get();
       initializeView(view);
       builtViews.put(key, view);
+      registerView(view, key.componentClasses());
     }
 
     return view;
+  }
+
+  private void registerView(ViewImpl<?> view, List<Class<? extends Component>> componentClasses) {
+    // a view may list the same class more than once, but should only be updated once per change
+    for (var componentClass : new LinkedHashSet<>(componentClasses)) {
+      viewsByComponentClass.computeIfAbsent(componentClass, key -> new ArrayList<>()).add(view);
+    }
+  }
+
+  private void unregisterView(ViewImpl<?> view) {
+    // drop empty lists so classes no view watches anymore do not keep an entry
+    viewsByComponentClass.values().removeIf(views -> {
+      views.remove(view);
+      return views.isEmpty();
+    });
   }
 
   private void initializeView(ViewImpl<?> view) {
