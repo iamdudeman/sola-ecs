@@ -62,7 +62,7 @@ Benchmarks are in `SolaEcsBenchmark` and run via gradle tasks in the verificatio
 
 | Task                | Takes      | Use for                                                                                                  |
 |---------------------|------------|----------------------------------------------------------------------------------------------------------|
-| `jmhBenchmark`      | ~3-4 min   | Precise results, such as before updating the full results below                                         |
+| `jmhBenchmark`      | ~6 min     | Precise results, such as before updating the full results below                                         |
 | `jmhBenchmarkQuick` | ~2 min     | Checking small changes; precise for the looping benchmarks, rough for the rest                           |
 
 Either task can run only some benchmarks with `-Pbenchmark=<regex>`, which is matched against benchmark names:
@@ -82,21 +82,21 @@ task warms up less, so its scores run higher than the full task's.
 
 ```
 Benchmark                                          Mode  Cnt    Score    Error  Units
-SolaEcsBenchmark.loopingForMultipleComponent       avgt   15   65.894 ±  2.390  ms/op
-SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15    0.867 ±  0.030  ms/op
-SolaEcsBenchmark.loopingForOneComponent            avgt   15   35.942 ±  2.475  ms/op
-SolaEcsBenchmark.loopingForOneComponent_view       avgt   15    0.585 ±  0.029  ms/op
-SolaEcsBenchmark.create                              ss   30   76.104 ± 15.242  ms/op
-SolaEcsBenchmark.create_view                         ss   30   98.008 ± 18.938  ms/op
-SolaEcsBenchmark.delete                              ss   30   15.849 ±  8.537  ms/op
-SolaEcsBenchmark.delete_multipleViews                ss   30  120.540 ±  5.944  ms/op
-SolaEcsBenchmark.delete_view                         ss   30   16.245 ±  3.093  ms/op
-SolaEcsBenchmark.disable_multipleViews               ss   30  212.356 ± 23.522  ms/op
-SolaEcsBenchmark.resizeWorld                         ss   30   63.970 ± 11.003  ms/op
-SolaEcsBenchmark.resizeWorldWithComponents           ss   30   97.951 ± 16.058  ms/op
-SolaEcsBenchmark.update                              ss   30    9.690 ±  6.203  ms/op
-SolaEcsBenchmark.update_multipleViews                ss   30  114.985 ± 30.374  ms/op
-SolaEcsBenchmark.update_view                         ss   30   17.600 ± 10.100  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent       avgt   15   47.276 ±  4.061  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15    0.647 ±  0.011  ms/op
+SolaEcsBenchmark.loopingForOneComponent            avgt   15   24.151 ±  1.359  ms/op
+SolaEcsBenchmark.loopingForOneComponent_view       avgt   15    0.444 ±  0.013  ms/op
+SolaEcsBenchmark.create                              ss   30   57.794 ± 14.134  ms/op
+SolaEcsBenchmark.create_view                         ss   30   70.908 ± 15.968  ms/op
+SolaEcsBenchmark.delete                              ss   30    9.977 ±  2.342  ms/op
+SolaEcsBenchmark.delete_multipleViews                ss   30   99.529 ± 11.955  ms/op
+SolaEcsBenchmark.delete_view                         ss   30   12.617 ±  5.117  ms/op
+SolaEcsBenchmark.disable_multipleViews               ss   30  151.907 ±  5.063  ms/op
+SolaEcsBenchmark.resizeWorld                         ss   30   49.022 ± 10.487  ms/op
+SolaEcsBenchmark.resizeWorldWithComponents           ss   30   76.663 ± 18.394  ms/op
+SolaEcsBenchmark.update                              ss   30    8.965 ±  7.157  ms/op
+SolaEcsBenchmark.update_multipleViews                ss   30   44.596 ±  3.354  ms/op
+SolaEcsBenchmark.update_view                         ss   30   14.734 ±  8.099  ms/op
 ```
 
 ### Quick results
