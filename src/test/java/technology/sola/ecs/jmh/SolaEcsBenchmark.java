@@ -6,6 +6,8 @@ import technology.sola.ecs.Component;
 import technology.sola.ecs.World;
 import technology.sola.ecs.view.View1;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -232,6 +234,62 @@ public class SolaEcsBenchmark {
     blackhole.consume(world);
   }
 
+  @Benchmark
+  public void update_multipleViews(IterationMultipleViewsBenchmarkState benchmarkState, Blackhole blackhole) {
+    World world = benchmarkState.world;
+
+    // remove the component from every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).removeComponent(TestComponent.class);
+    }
+
+    world.update();
+
+    // then add it back to those same entities
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).addComponent(new TestComponent());
+    }
+
+    world.update();
+
+    blackhole.consume(world);
+  }
+
+  @Benchmark
+  public void disable_multipleViews(IterationMultipleViewsBenchmarkState benchmarkState, Blackhole blackhole) {
+    World world = benchmarkState.world;
+
+    // disable every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).setDisabled(true);
+    }
+
+    world.update();
+
+    // then enable those same entities
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).setDisabled(false);
+    }
+
+    world.update();
+
+    blackhole.consume(world);
+  }
+
+  @Benchmark
+  public void delete_multipleViews(IterationMultipleViewsBenchmarkState benchmarkState, Blackhole blackhole) {
+    World world = benchmarkState.world;
+
+    // destroy every 4th entity
+    for (int i = 3; i < world.getCurrentCapacity(); i += 4) {
+      world.getEntityAtIndex(i).destroy();
+    }
+
+    world.update();
+
+    blackhole.consume(world);
+  }
+
   private static class TestComponent implements Component {
     public String state;
   }
@@ -292,6 +350,74 @@ public class SolaEcsBenchmark {
       world.update();
 
       view = world.view().of(TestComponent.class);
+    }
+  }
+
+  private static class TestComponent4 implements Component {
+    public String state;
+  }
+
+  private static class TestComponent5 implements Component {
+    public String state;
+  }
+
+  private static class TestComponent6 implements Component {
+    public String state;
+  }
+
+  /**
+   * A world with many views over different component combinations, like a game with many systems. Every entity has
+   * {@link TestComponent}, the component the update benchmark changes, and a mix of the other components based on its
+   * index. Only 3 of the 16 views watch {@code TestComponent}, so most views do not care about that change.
+   */
+  @State(Scope.Thread)
+  public static class IterationMultipleViewsBenchmarkState {
+    private World world;
+    private List<Object> views;
+
+    @Setup(Level.Iteration)
+    public void prepare() {
+      world = new World(COUNT);
+
+      for (int i = 0; i < world.getCurrentCapacity(); i++) {
+        world.createEntity(componentsForIndex(i));
+      }
+
+      world.update();
+
+      views = List.of(
+        world.view().of(TestComponent.class),
+        world.view().of(TestComponent.class, TestComponent2.class),
+        world.view().of(TestComponent.class, TestComponent3.class),
+        world.view().of(TestComponent2.class),
+        world.view().of(TestComponent3.class),
+        world.view().of(TestComponent4.class),
+        world.view().of(TestComponent5.class),
+        world.view().of(TestComponent6.class),
+        world.view().of(TestComponent2.class, TestComponent3.class),
+        world.view().of(TestComponent2.class, TestComponent4.class),
+        world.view().of(TestComponent3.class, TestComponent4.class),
+        world.view().of(TestComponent4.class, TestComponent5.class),
+        world.view().of(TestComponent5.class, TestComponent6.class),
+        world.view().of(TestComponent2.class, TestComponent3.class, TestComponent4.class),
+        world.view().of(TestComponent4.class, TestComponent5.class, TestComponent6.class),
+        world.view().of(TestComponent2.class, TestComponent4.class, TestComponent6.class)
+      );
+    }
+
+    // every entity has TestComponent, the low 5 bits of the index pick which of TestComponent2-6 it also has
+    private static Component[] componentsForIndex(int index) {
+      List<Component> components = new ArrayList<>(6);
+
+      components.add(new TestComponent());
+
+      if ((index & 1) != 0) components.add(new TestComponent2());
+      if ((index & 2) != 0) components.add(new TestComponent3());
+      if ((index & 4) != 0) components.add(new TestComponent4());
+      if ((index & 8) != 0) components.add(new TestComponent5());
+      if ((index & 16) != 0) components.add(new TestComponent6());
+
+      return components.toArray(new Component[0]);
     }
   }
 
