@@ -16,6 +16,13 @@ import java.util.function.Supplier;
 @NullMarked
 public class ViewCache {
   private final Map<ViewKey, ViewImpl<?>> builtViews = new HashMap<>();
+  // every view watching a component class, so a component change only touches the views that watch its class
+  private final Map<Class<? extends Component>, List<ViewImpl<?>>> viewsByComponentClass = new HashMap<>();
+  // every view keyed by its first watched component class. A view can only hold an entity that has that class, and
+  // each view appears here exactly once, so disable/enable/destroy visit each candidate view once
+  private final Map<Class<? extends Component>, List<ViewImpl<?>>> viewsByFirstComponentClass = new HashMap<>();
+  // views with no component classes are not in either index, so they are visited on every disable/enable/destroy
+  private final List<ViewImpl<?>> viewsWithoutComponentClasses = new ArrayList<>();
   private final World world;
 
   /**
@@ -115,7 +122,14 @@ public class ViewCache {
   public void destroyView(Class<? extends Component>[] componentClasses) {
     List<Class<? extends Component>> classes = List.of(componentClasses);
 
-    builtViews.keySet().removeIf(key -> key.componentClasses().equals(classes));
+    builtViews.entrySet().removeIf(entry -> {
+      if (entry.getKey().componentClasses().equals(classes)) {
+        unregisterView(entry.getValue());
+        return true;
+      }
+
+      return false;
+    });
   }
 
   /**
@@ -125,7 +139,13 @@ public class ViewCache {
    * @param componentClass the class of the {@code Component} added to the entity
    */
   public void updateForAddComponent(Entity entity, Class<? extends Component> componentClass) {
-    for (var view : builtViews.values()) {
+    var views = viewsByComponentClass.get(componentClass);
+
+    if (views == null) {
+      return;
+    }
+
+    for (var view : views) {
       view.updateForAddComponent(entity, componentClass);
     }
   }
@@ -137,29 +157,54 @@ public class ViewCache {
    * @param componentClass the class of the {@code Component} removed from the entity
    */
   public void updateForRemoveComponent(Entity entity, Class<? extends Component> componentClass) {
-    for (var view : builtViews.values()) {
+    var views = viewsByComponentClass.get(componentClass);
+
+    if (views == null) {
+      return;
+    }
+
+    for (var view : views) {
       view.updateForRemoveComponent(entity, componentClass);
     }
   }
 
   /**
-   * Updates cached {@link ViewImpl}s for an {@link Entity} that was disabled or enabled.
+   * Updates cached {@link ViewImpl}s for an {@link Entity} that was disabled or enabled. Only views whose first
+   * watched {@link Component} class the entity has are updated, since no other view can hold it.
    *
    * @param entity the {@code Entity} update
    */
   public void updateForDisabledStateChange(Entity entity) {
-    for (var view : builtViews.values()) {
+    for (var entry : viewsByFirstComponentClass.entrySet()) {
+      if (entity.hasComponent(entry.getKey())) {
+        for (var view : entry.getValue()) {
+          view.updateForDisabledStateChange(entity);
+        }
+      }
+    }
+
+    for (var view : viewsWithoutComponentClasses) {
       view.updateForDisabledStateChange(entity);
     }
   }
 
   /**
-   * Updates cached {@link ViewImpl}s for a deleted {@link Entity}.
+   * Updates cached {@link ViewImpl}s for a deleted {@link Entity}. Only views whose first watched {@link Component}
+   * class the entity has are updated, since no other view can hold it, so this must be called while the entity still
+   * has its components.
    *
    * @param entity the {@code Entity} deleted
    */
   public void updateForDeletedEntity(Entity entity) {
-    for (var view : builtViews.values()) {
+    for (var entry : viewsByFirstComponentClass.entrySet()) {
+      if (entity.hasComponent(entry.getKey())) {
+        for (var view : entry.getValue()) {
+          view.updateForDeletedEntity(entity);
+        }
+      }
+    }
+
+    for (var view : viewsWithoutComponentClasses) {
       view.updateForDeletedEntity(entity);
     }
   }
@@ -176,9 +221,38 @@ public class ViewCache {
       view = newViewSupplier.get();
       initializeView(view);
       builtViews.put(key, view);
+      registerView(view, key.componentClasses());
     }
 
     return view;
+  }
+
+  private void registerView(ViewImpl<?> view, List<Class<? extends Component>> componentClasses) {
+    if (componentClasses.isEmpty()) {
+      viewsWithoutComponentClasses.add(view);
+      return;
+    }
+
+    viewsByFirstComponentClass.computeIfAbsent(componentClasses.get(0), key -> new ArrayList<>()).add(view);
+
+    // a view may list the same class more than once, but should only be updated once per change
+    for (var componentClass : new LinkedHashSet<>(componentClasses)) {
+      viewsByComponentClass.computeIfAbsent(componentClass, key -> new ArrayList<>()).add(view);
+    }
+  }
+
+  private void unregisterView(ViewImpl<?> view) {
+    viewsWithoutComponentClasses.remove(view);
+    removeFromIndex(viewsByFirstComponentClass, view);
+    removeFromIndex(viewsByComponentClass, view);
+  }
+
+  private static void removeFromIndex(Map<Class<? extends Component>, List<ViewImpl<?>>> index, ViewImpl<?> view) {
+    // drop empty lists so disable/enable/destroy do not keep checking classes no view watches anymore
+    index.values().removeIf(views -> {
+      views.remove(view);
+      return views.isEmpty();
+    });
   }
 
   private void initializeView(ViewImpl<?> view) {
