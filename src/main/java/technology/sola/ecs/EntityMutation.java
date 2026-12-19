@@ -75,10 +75,9 @@ interface EntityMutation {
     @Override
     public void apply(World world, ViewCache viewCache, EntityNameCache entityNameCache) {
       if (entity.isAlive()) {
-        // views are updated first since the view cache uses the entity's components to find the views holding it
-        viewCache.updateForDeletedEntity(entity);
         world.destroy(entity.getIndexInWorld());
         entityNameCache.remove(entity.getName());
+        viewCache.updateForDeletedEntity(entity);
       }
     }
   }
