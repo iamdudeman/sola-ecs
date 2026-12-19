@@ -11,6 +11,8 @@ import technology.sola.ecs.Entity;
 import technology.sola.ecs.view.ViewEntry;
 
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -202,6 +204,85 @@ class ViewImplTest {
       testView.updateForDeletedEntity(mockEntity);
 
       assertEquals(0, testView.getEntries().size());
+    }
+  }
+
+  @Nested
+  class denseStorage {
+    @Test
+    void whenRemovingFromMiddle_shouldKeepRemainingEntries() {
+      var entities = createValidEntities(5);
+
+      entities.forEach(testView::addEntryIfValidEntity);
+      testView.updateForDeletedEntity(entities.get(1));
+      testView.updateForDeletedEntity(entities.get(3));
+
+      assertEquals(Set.of(entities.get(0), entities.get(2), entities.get(4)), entriesAsEntitySet());
+    }
+
+    @Test
+    void whenRemovingThenReAdding_shouldContainEntityOnce() {
+      var entities = createValidEntities(3);
+
+      entities.forEach(testView::addEntryIfValidEntity);
+      testView.updateForDeletedEntity(entities.get(0));
+      testView.addEntryIfValidEntity(entities.get(0));
+      testView.addEntryIfValidEntity(entities.get(0));
+
+      assertEquals(3, testView.getEntries().size());
+      assertEquals(Set.copyOf(entities), entriesAsEntitySet());
+    }
+
+    @Test
+    void whenRemovingEntityNotInView_shouldDoNothing() {
+      var entities = createValidEntities(2);
+
+      testView.addEntryIfValidEntity(entities.get(0));
+      testView.updateForDeletedEntity(entities.get(1));
+      testView.updateForDeletedEntity(createValidEntityAtIndex(1000));
+
+      assertEquals(Set.of(entities.get(0)), entriesAsEntitySet());
+    }
+
+    @Test
+    void whenEntityIndexesExceedInitialSize_shouldGrow() {
+      var entities = createValidEntities(100);
+
+      entities.forEach(testView::addEntryIfValidEntity);
+      testView.addEntryIfValidEntity(createValidEntityAtIndex(5000));
+
+      assertEquals(101, testView.getEntries().size());
+
+      entities.forEach(testView::updateForDeletedEntity);
+
+      assertEquals(1, testView.getEntries().size());
+    }
+
+    @Test
+    void getEntries_shouldBeUnmodifiable() {
+      var entities = createValidEntities(1);
+
+      testView.addEntryIfValidEntity(entities.get(0));
+
+      assertThrows(UnsupportedOperationException.class, () -> testView.getEntries().clear());
+    }
+
+    private Set<Entity> entriesAsEntitySet() {
+      return testView.getEntries().stream().map(TestView.TestViewEntry::entity).collect(Collectors.toSet());
+    }
+
+    private List<Entity> createValidEntities(int count) {
+      return java.util.stream.IntStream.range(0, count).mapToObj(this::createValidEntityAtIndex).toList();
+    }
+
+    private Entity createValidEntityAtIndex(int index) {
+      var mockEntity = Mockito.mock(Entity.class);
+
+      Mockito.when(mockEntity.getIndexInWorld()).thenReturn(index);
+      Mockito.when(mockEntity.hasComponent(TestComponent.class)).thenReturn(true);
+      Mockito.when(mockEntity.hasComponent(TestComponent2.class)).thenReturn(true);
+
+      return mockEntity;
     }
   }
 
