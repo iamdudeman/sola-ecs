@@ -7,7 +7,7 @@
    - `getEntities()` builds a new list each call (used by `initializeView`, `getEnabledEntities`; `findEntitiesWithComponents` has the same pattern)
    - `ViewN` builds a new list per entry
    - replacing a component of the same type creates a new entry record
-2. Component lookup goes through a `HashMap<Class, Component[]>`. Assign each component class a small integer id (via `ClassValue` or a registry) and store components in a `Component[][]`.
+2. Views still look up each component by class (`entity.getComponent(Class)`) when building entries. They could store their component ids up front and read the world's arrays directly, though this only runs when entities change, not on iteration.
 3. Memory scales with component types × capacity. Consider a sparse-set store per component type if many rarely used component types are added.
 
 

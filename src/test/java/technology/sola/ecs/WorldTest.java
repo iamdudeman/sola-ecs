@@ -377,6 +377,74 @@ class WorldTest {
       List<Entity> entities = world.findEntitiesWithComponents(TestComponent1.class, TestComponent2.class);
       assertEquals(0, entities.size());
     }
+
+    @Test
+    void whenComponentNeverAdded_shouldReturnEmpty() {
+      World world = new World(2);
+      world.createEntity(new TestComponent1());
+      world.update();
+
+      assertEquals(0, world.findEntitiesWithComponents(TestComponent1.class, TestComponent4.class).size());
+    }
+
+    @Test
+    void whenNoComponentClasses_shouldReturnAllEnabledEntities() {
+      World world = new World(2);
+      Entity enabledEntity = world.createEntity();
+      world.createEntity().setDisabled(true);
+      world.update();
+
+      assertEquals(List.of(enabledEntity), world.findEntitiesWithComponents());
+    }
+  }
+
+  @Nested
+  class componentStorage {
+    @Test
+    void whenResized_shouldKeepComponents() {
+      World world = new World(1);
+      TestComponent1 testComponent = new TestComponent1();
+      Entity entity = world.createEntity(testComponent);
+      world.update();
+
+      world.createEntity(new TestComponent2());
+      world.update();
+
+      assertTrue(world.getCurrentCapacity() > 1);
+      assertEquals(testComponent, entity.getComponent(TestComponent1.class));
+    }
+
+    @Test
+    void whenComponentClassFirstUsedByAnotherWorld_shouldStillBeStoredAndFound() {
+      World otherWorld = new World(1);
+      otherWorld.createEntity(new TestComponent3(), new TestComponent4(), new TestComponent5());
+      otherWorld.update();
+
+      World world = new World(1);
+      TestComponent5 testComponent = new TestComponent5();
+      Entity entity = world.createEntity(testComponent);
+      world.update();
+
+      assertEquals(testComponent, entity.getComponent(TestComponent5.class));
+      assertNull(entity.getComponent(TestComponent3.class));
+      assertEquals(List.of(TestComponent5.class), entity.getCurrentComponents());
+    }
+
+    @Test
+    void whenDestroyed_shouldClearEveryComponent() {
+      World world = new World(1);
+      Entity entity = world.createEntity(new TestComponent1(), new TestComponent2());
+      world.update();
+      entity.destroy();
+      world.update();
+
+      world.createEntity();
+      world.update();
+
+      assertNull(world.getComponent(0, TestComponent1.class));
+      assertNull(world.getComponent(0, TestComponent2.class));
+      assertEquals(List.of(), world.getCurrentComponents(0));
+    }
   }
 
   @Nested
@@ -434,7 +502,7 @@ class WorldTest {
       assertEquals(1, view.getEntries().size());
 
       world.dropView(TestComponent1.class, TestComponent2.class);
-      world.removeComponent(entity.getIndexInWorld(), TestComponent1.class, true);
+      world.removeComponent(entity.getIndexInWorld(), TestComponent1.class);
       assertEquals(1, view.getEntries().size());
       assertEquals(0, world.view().of(TestComponent1.class, TestComponent2.class).getEntries().size());
     }
@@ -459,7 +527,7 @@ class WorldTest {
     world.createEntity();
 
     world.addComponent(0, testComponent);
-    world.removeComponent(0, TestComponent1.class, true);
+    world.removeComponent(0, TestComponent1.class);
 
     assertNull(world.getComponent(0, TestComponent1.class));
   }
