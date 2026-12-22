@@ -32,7 +32,7 @@ public class World {
   private final ViewCache viewCache;
   private final ViewBuilder viewBuilder;
   // componentsById[ComponentTypeIds.of(class)][entityIndex], an inner array is null until a component of that class is added
-  private @Nullable Component @Nullable [][] componentsById = new Component[0][];
+  private @Nullable Component[] @Nullable [] componentsById = new Component[0][];
   // componentClassesById[id] is the class for componentsById[id] (null where componentsById[id] is null)
   private @Nullable Class<? extends Component>[] componentClassesById = newComponentClassArray(0);
   private final Queue<EntityMutation> entityMutations = new ArrayDeque<>();
@@ -209,7 +209,7 @@ public class World {
     @Nullable Component[][] componentArrays = new Component[componentClasses.length][];
 
     for (int i = 0; i < componentClasses.length; i++) {
-      @Nullable Component @Nullable [] componentsOfType = getComponentsOfType(componentClasses[i]);
+      @Nullable Component[] componentsOfType = getComponentsOfType(componentClasses[i]);
 
       if (componentsOfType == null) {
         // no entity has ever had this component
@@ -299,7 +299,7 @@ public class World {
         componentClassesById = Arrays.copyOf(componentClassesById, newLength);
       }
 
-      @Nullable Component @Nullable [] componentsOfType = componentsById[componentId];
+      @Nullable Component[] componentsOfType = componentsById[componentId];
 
       if (componentsOfType == null) {
         componentsOfType = new Component[currentCapacity];
@@ -315,7 +315,7 @@ public class World {
 
   @Nullable
   <T extends Component> T getComponent(int entityIndex, Class<T> componentClass) {
-    @Nullable Component @Nullable [] componentsOfType = getComponentsOfType(componentClass);
+    @Nullable Component[] componentsOfType = getComponentsOfType(componentClass);
 
     return componentsOfType == null ? null : componentClass.cast(componentsOfType[entityIndex]);
   }
@@ -324,7 +324,7 @@ public class World {
     List<Class<? extends Component>> currentComponents = new ArrayList<>();
 
     for (int componentId = 0; componentId < componentsById.length; componentId++) {
-      @Nullable Component @Nullable [] componentsOfType = componentsById[componentId];
+      @Nullable Component[] componentsOfType = componentsById[componentId];
 
       if (componentsOfType != null && componentsOfType[entityIndex] != null) {
         currentComponents.add(Objects.requireNonNull(componentClassesById[componentId]));
@@ -335,7 +335,7 @@ public class World {
   }
 
   boolean hasComponent(int entityIndex, Class<? extends Component> componentClass) {
-    @Nullable Component @Nullable [] componentsOfType = getComponentsOfType(componentClass);
+    @Nullable Component[] componentsOfType = getComponentsOfType(componentClass);
 
     return componentsOfType != null && componentsOfType[entityIndex] != null;
   }
@@ -344,7 +344,7 @@ public class World {
     var entity = entities[entityIndex];
 
     if (entity != null) {
-      @Nullable Component @Nullable [] componentsOfType = getComponentsOfType(componentClass);
+      @Nullable Component[] componentsOfType = getComponentsOfType(componentClass);
 
       if (componentsOfType != null) {
         viewCache.updateForRemoveComponent(entity, componentClass);
@@ -363,7 +363,7 @@ public class World {
       uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
 
       // views are updated for the whole entity by the caller, so components are cleared without updating them
-      for (@Nullable Component @Nullable [] componentsOfType : componentsById) {
+      for (@Nullable Component[] componentsOfType : componentsById) {
         if (componentsOfType != null) {
           componentsOfType[entityIndex] = null;
         }
@@ -407,7 +407,7 @@ public class World {
     entities = Arrays.copyOf(entities, this.currentCapacity);
 
     for (int componentId = 0; componentId < componentsById.length; componentId++) {
-      @Nullable Component @Nullable [] componentsOfType = componentsById[componentId];
+      @Nullable Component[] componentsOfType = componentsById[componentId];
 
       if (componentsOfType != null) {
         componentsById[componentId] = Arrays.copyOf(componentsOfType, this.currentCapacity);
