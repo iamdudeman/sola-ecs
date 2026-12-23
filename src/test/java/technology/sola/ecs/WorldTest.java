@@ -4,7 +4,9 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import technology.sola.ecs.exception.EntityNameAlreadyInUseException;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,7 +43,7 @@ class WorldTest {
     }
 
     @Test
-    void whenResizingWithSearchNotAtEnd_shouldResizeOnlyOnce() {
+    void whenResizingAfterReusingIndex_shouldResizeOnlyOnce() {
       int initialCapacity = 10;
       World world = new World(initialCapacity);
       List<Entity> entities = new java.util.ArrayList<>();
@@ -50,7 +52,7 @@ class WorldTest {
         entities.add(world.createEntity());
       }
 
-      // free slot 0 and refill it so the search position sits at the start of a full array
+      // free index 0 and refill it so the world is full again
       entities.get(0).destroy();
       world.update();
       world.createEntity();
@@ -59,6 +61,58 @@ class WorldTest {
 
       assertEquals(initialCapacity + 1, world.getEntityCount());
       assertEquals(16, world.getCurrentCapacity());
+    }
+
+    @Test
+    void whenEntitiesDestroyed_shouldReuseEachIndexBeforeResizing() {
+      // more destroyed entities than the initial size of the freed index stack
+      int capacity = 50;
+      World world = new World(capacity);
+
+      for (int i = 0; i < capacity; i++) {
+        world.createEntity();
+      }
+
+      world.update();
+
+      Set<Integer> freedIndices = new HashSet<>();
+
+      for (int i = 0; i < capacity; i += 2) {
+        world.getEntityAtIndex(i).destroy();
+        freedIndices.add(i);
+      }
+
+      world.update();
+
+      Set<Integer> reusedIndices = new HashSet<>();
+
+      for (int i = 0; i < freedIndices.size(); i++) {
+        reusedIndices.add(world.createEntity().getIndexInWorld());
+      }
+
+      assertEquals(freedIndices, reusedIndices);
+      assertEquals(capacity, world.getCurrentCapacity());
+
+      assertEquals(capacity, world.createEntity().getIndexInWorld());
+      assertEquals(capacity + 1, world.getEntityCount());
+      assertEquals(capacity + 1, world.getEntities().size());
+    }
+
+    @Test
+    void whenEntityDestroyedTwice_shouldReuseIndexOnlyOnce() {
+      World world = new World(3);
+      Entity entity = world.createEntity();
+      world.update();
+
+      entity.destroy();
+      entity.destroy();
+      world.update();
+
+      Entity first = world.createEntity();
+      Entity second = world.createEntity();
+
+      assertNotEquals(first.getIndexInWorld(), second.getIndexInWorld());
+      assertEquals(2, world.getEntities().size());
     }
 
     @Test

@@ -87,7 +87,7 @@ SolaEcsBenchmark.loopingForMultipleComponent       avgt   15   31.959 ±  0.322 
 SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15    0.570 ±  0.002  ms/op
 SolaEcsBenchmark.loopingForOneComponent            avgt   15   21.784 ±  0.411  ms/op
 SolaEcsBenchmark.loopingForOneComponent_view       avgt   15    0.409 ±  0.002  ms/op
-SolaEcsBenchmark.churn_fullWorld                     ss   30  103.053 ±  4.829  ms/op
+SolaEcsBenchmark.churn_fullWorld                     ss   30    1.509 ±  0.053  ms/op
 SolaEcsBenchmark.create                              ss   30   62.483 ± 15.082  ms/op
 SolaEcsBenchmark.create_view                         ss   30   68.651 ± 15.503  ms/op
 SolaEcsBenchmark.delete                              ss   30    6.370 ±  1.426  ms/op
@@ -109,7 +109,7 @@ SolaEcsBenchmark.loopingForMultipleComponent       avgt   10   52.348 ±  3.896 
 SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   10    0.572 ±  0.007  ms/op
 SolaEcsBenchmark.loopingForOneComponent            avgt   10   25.421 ±  1.917  ms/op
 SolaEcsBenchmark.loopingForOneComponent_view       avgt   10    0.416 ±  0.008  ms/op
-SolaEcsBenchmark.churn_fullWorld                     ss   10  101.590 ±  0.685  ms/op
+SolaEcsBenchmark.churn_fullWorld                     ss   10    1.599 ±  0.235  ms/op
 SolaEcsBenchmark.create                              ss   10   55.718 ± 28.767  ms/op
 SolaEcsBenchmark.create_view                         ss   10   69.374 ± 28.727  ms/op
 SolaEcsBenchmark.delete                              ss   10   13.659 ± 14.777  ms/op
