@@ -233,7 +233,7 @@ class EntityMutationTest {
         .apply(mockWorld, mockViewCache, mockEntityNameCache);
 
       Mockito.verify(mockWorld)
-        .removeComponent(0, TestComponent.class, true);
+        .removeComponent(0, TestComponent.class);
     }
 
     @Test

@@ -6,7 +6,6 @@ import technology.sola.ecs.cache.EntityNameCache;
 import technology.sola.ecs.cache.ViewCache;
 
 import java.util.*;
-import java.util.function.Function;
 
 /**
  * World contains arrays of {@link Component}s and methods for creating {@link Entity} instances and searching for
@@ -32,8 +31,10 @@ public class World {
   private final Map<String, Entity> uniqueIdToEntityMap = new HashMap<>();
   private final ViewCache viewCache;
   private final ViewBuilder viewBuilder;
-  private final Map<Class<? extends Component>, @Nullable Component[]> components = new HashMap<>();
-  private final Function<Class<? extends Component>, @Nullable Component[]> componentsMappingFunction = (key) -> new Component[World.this.currentCapacity];
+  // componentsById[ComponentTypeIds.of(class)][entityIndex], an inner array is null until a component of that class is added
+  private @Nullable Component[] @Nullable [] componentsById = new Component[0][];
+  // componentClassesById[id] is the class for componentsById[id] (null where componentsById[id] is null)
+  private @Nullable Class<? extends Component>[] componentClassesById = newComponentClassArray(0);
   private final Queue<EntityMutation> entityMutations = new ArrayDeque<>();
   private final String baseUuid = UUID.randomUUID().toString().substring(0, 8);
   private long nextGeneratedUniqueId = 0;
@@ -204,16 +205,30 @@ public class World {
   @SafeVarargs
   public final List<Entity> findEntitiesWithComponents(Class<? extends Component>... componentClasses) {
     List<Entity> entitiesWithAllComponents = new ArrayList<>();
+    // resolve each class's component array once instead of once per entity
+    @Nullable Component[][] componentArrays = new Component[componentClasses.length][];
+
+    for (int i = 0; i < componentClasses.length; i++) {
+      @Nullable Component[] componentsOfType = getComponentsOfType(componentClasses[i]);
+
+      if (componentsOfType == null) {
+        // no entity has ever had this component
+        return entitiesWithAllComponents;
+      }
+
+      componentArrays[i] = componentsOfType;
+    }
 
     for (Entity entity : entities) {
       if (entity == null || entity.isDisabled()) {
         continue;
       }
 
+      int entityIndex = entity.getIndexInWorld();
       boolean hasAllClasses = true;
 
-      for (Class<? extends Component> componentClass : componentClasses) {
-        if (getComponent(entity.getIndexInWorld(), componentClass) == null) {
+      for (@Nullable Component[] componentsOfType : componentArrays) {
+        if (componentsOfType[entityIndex] == null) {
           hasAllClasses = false;
           break;
         }
@@ -275,10 +290,22 @@ public class World {
     var entity = entities[entityIndex];
 
     if (entity != null) {
-      @Nullable Component[] componentsOfType = components.computeIfAbsent(
-        componentClass,
-        componentsMappingFunction
-      );
+      int componentId = ComponentTypeIds.of(componentClass);
+
+      if (componentId >= componentsById.length) {
+        int newLength = Math.max(componentId + 1, componentsById.length * 2);
+
+        componentsById = Arrays.copyOf(componentsById, newLength);
+        componentClassesById = Arrays.copyOf(componentClassesById, newLength);
+      }
+
+      @Nullable Component[] componentsOfType = componentsById[componentId];
+
+      if (componentsOfType == null) {
+        componentsOfType = new Component[currentCapacity];
+        componentsById[componentId] = componentsOfType;
+        componentClassesById[componentId] = componentClass;
+      }
 
       componentsOfType[entityIndex] = component;
 
@@ -288,7 +315,7 @@ public class World {
 
   @Nullable
   <T extends Component> T getComponent(int entityIndex, Class<T> componentClass) {
-    @Nullable Component[] componentsOfType = components.get(componentClass);
+    @Nullable Component[] componentsOfType = getComponentsOfType(componentClass);
 
     return componentsOfType == null ? null : componentClass.cast(componentsOfType[entityIndex]);
   }
@@ -296,9 +323,11 @@ public class World {
   List<Class<? extends Component>> getCurrentComponents(int entityIndex) {
     List<Class<? extends Component>> currentComponents = new ArrayList<>();
 
-    for (var entry : components.entrySet()) {
-      if (entry.getValue()[entityIndex] != null) {
-        currentComponents.add(entry.getKey());
+    for (int componentId = 0; componentId < componentsById.length; componentId++) {
+      @Nullable Component[] componentsOfType = componentsById[componentId];
+
+      if (componentsOfType != null && componentsOfType[entityIndex] != null) {
+        currentComponents.add(Objects.requireNonNull(componentClassesById[componentId]));
       }
     }
 
@@ -306,23 +335,21 @@ public class World {
   }
 
   boolean hasComponent(int entityIndex, Class<? extends Component> componentClass) {
-    @Nullable Component[] componentsOfType = components.get(componentClass);
+    @Nullable Component[] componentsOfType = getComponentsOfType(componentClass);
 
     return componentsOfType != null && componentsOfType[entityIndex] != null;
   }
 
-  void removeComponent(int entityIndex, Class<? extends Component> componentClass, boolean updateViewCache) {
+  void removeComponent(int entityIndex, Class<? extends Component> componentClass) {
     var entity = entities[entityIndex];
 
     if (entity != null) {
-      components.computeIfPresent(componentClass, (key, componentArray) -> {
-        if (updateViewCache) {
-          viewCache.updateForRemoveComponent(entity, componentClass);
-        }
-        componentArray[entityIndex] = null;
+      @Nullable Component[] componentsOfType = getComponentsOfType(componentClass);
 
-        return componentArray;
-      });
+      if (componentsOfType != null) {
+        viewCache.updateForRemoveComponent(entity, componentClass);
+        componentsOfType[entityIndex] = null;
+      }
     }
   }
 
@@ -335,12 +362,22 @@ public class World {
       // only remove the mapping if it still points at this entity (another entity may have been given the same id)
       uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
 
-      for (var componentClass : getCurrentComponents(entityIndex)) {
-        removeComponent(entityIndex, componentClass, false);
+      // views are updated for the whole entity by the caller, so components are cleared without updating them
+      for (@Nullable Component[] componentsOfType : componentsById) {
+        if (componentsOfType != null) {
+          componentsOfType[entityIndex] = null;
+        }
       }
 
       entities[entityIndex] = null;
     }
+  }
+
+  @Nullable
+  private Component @Nullable [] getComponentsOfType(Class<? extends Component> componentClass) {
+    int componentId = ComponentTypeIds.of(componentClass);
+
+    return componentId < componentsById.length ? componentsById[componentId] : null;
   }
 
   private int nextOpenEntityIndex() {
@@ -369,8 +406,17 @@ public class World {
 
     entities = Arrays.copyOf(entities, this.currentCapacity);
 
-    for (var entry : components.entrySet()) {
-      entry.setValue(Arrays.copyOf(entry.getValue(), this.currentCapacity));
+    for (int componentId = 0; componentId < componentsById.length; componentId++) {
+      @Nullable Component[] componentsOfType = componentsById[componentId];
+
+      if (componentsOfType != null) {
+        componentsById[componentId] = Arrays.copyOf(componentsOfType, this.currentCapacity);
+      }
     }
+  }
+
+  @SuppressWarnings("unchecked")
+  private static @Nullable Class<? extends Component>[] newComponentClassArray(int length) {
+    return (Class<? extends Component>[]) new Class<?>[length];
   }
 }

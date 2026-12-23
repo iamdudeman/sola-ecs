@@ -101,7 +101,7 @@ interface EntityMutation {
     @Override
     public void apply(World world, ViewCache viewCache, EntityNameCache entityNameCache) {
       if (entity.isAlive()) {
-        world.removeComponent(entity.getIndexInWorld(), componentClass, true);
+        world.removeComponent(entity.getIndexInWorld(), componentClass);
       }
     }
   }
