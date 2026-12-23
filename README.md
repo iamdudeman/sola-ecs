@@ -71,9 +71,10 @@ Either task can run only some benchmarks with `-Pbenchmark=<regex>`, which is ma
 ./gradlew jmhBenchmarkQuick -Pbenchmark=update
 ```
 
-The looping benchmarks report the average time of one call (`avgt`). The create, update, disable, delete and resize
-benchmarks report the time of one run on a freshly built world (`ss`). The `_multipleViews` benchmarks run on a world
-with 16 views over different component combinations, where only 3 views watch the component that changes.
+The looping benchmarks report the average time of one call (`avgt`). The churn, create, update, disable, delete and
+resize benchmarks report the time of one run on a freshly built world (`ss`). The `_multipleViews` benchmarks run on a
+world with 16 views over different component combinations, where only 3 views watch the component that changes. The
+`churn_fullWorld` benchmark runs 100 frames on a world at capacity, destroying and recreating 100 entities each frame.
 
 Scores depend on the machine they ran on, so only compare results from the same machine and the same task. The quick
 task warms up less, so its scores run higher than the full task's.
@@ -86,6 +87,7 @@ SolaEcsBenchmark.loopingForMultipleComponent       avgt   15   31.959 ±  0.322 
 SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15    0.570 ±  0.002  ms/op
 SolaEcsBenchmark.loopingForOneComponent            avgt   15   21.784 ±  0.411  ms/op
 SolaEcsBenchmark.loopingForOneComponent_view       avgt   15    0.409 ±  0.002  ms/op
+SolaEcsBenchmark.churn_fullWorld                     ss   30  103.053 ±  4.829  ms/op
 SolaEcsBenchmark.create                              ss   30   62.483 ± 15.082  ms/op
 SolaEcsBenchmark.create_view                         ss   30   68.651 ± 15.503  ms/op
 SolaEcsBenchmark.delete                              ss   30    6.370 ±  1.426  ms/op
@@ -107,6 +109,7 @@ SolaEcsBenchmark.loopingForMultipleComponent       avgt   10   52.348 ±  3.896 
 SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   10    0.572 ±  0.007  ms/op
 SolaEcsBenchmark.loopingForOneComponent            avgt   10   25.421 ±  1.917  ms/op
 SolaEcsBenchmark.loopingForOneComponent_view       avgt   10    0.416 ±  0.008  ms/op
+SolaEcsBenchmark.churn_fullWorld                     ss   10  101.590 ±  0.685  ms/op
 SolaEcsBenchmark.create                              ss   10   55.718 ± 28.767  ms/op
 SolaEcsBenchmark.create_view                         ss   10   69.374 ± 28.727  ms/op
 SolaEcsBenchmark.delete                              ss   10   13.659 ± 14.777  ms/op
