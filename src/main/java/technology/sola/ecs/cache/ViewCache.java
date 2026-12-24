@@ -19,14 +19,17 @@ public class ViewCache {
   // every view watching a component class, so a component change only touches the views that watch its class
   private final Map<Class<? extends Component>, List<ViewImpl<?>>> viewsByComponentClass = new HashMap<>();
   private final World world;
+  private final ComponentLookup componentLookup;
 
   /**
    * Creates a ViewCache instance for a {@link World}
    *
-   * @param world the {@code World} instance
+   * @param world           the {@code World} instance
+   * @param componentLookup reads {@link Component}s from the {@code World}
    */
-  public ViewCache(World world) {
+  public ViewCache(World world, ComponentLookup componentLookup) {
     this.world = world;
+    this.componentLookup = componentLookup;
   }
 
   /**
@@ -38,7 +41,7 @@ public class ViewCache {
    */
   @SuppressWarnings("unchecked")
   public <C1 extends Component> View1<C1> createView(Class<C1> c1Class) {
-    return (View1<C1>) getCachedViewOrCreate(View1.class, () -> new View1<>(c1Class), new Class[]{
+    return (View1<C1>) getCachedViewOrCreate(View1.class, () -> new View1Impl<>(componentLookup, c1Class), new Class[]{
       c1Class
     });
   }
@@ -54,7 +57,7 @@ public class ViewCache {
    */
   @SuppressWarnings("unchecked")
   public <C1 extends Component, C2 extends Component> View2<C1, C2> createView(Class<C1> c1Class, Class<C2> c2Class) {
-    return (View2<C1, C2>) getCachedViewOrCreate(View2.class, () -> new View2<>(c1Class, c2Class), new Class[]{
+    return (View2<C1, C2>) getCachedViewOrCreate(View2.class, () -> new View2Impl<>(componentLookup, c1Class, c2Class), new Class[]{
       c1Class, c2Class
     });
   }
@@ -72,7 +75,7 @@ public class ViewCache {
    */
   @SuppressWarnings("unchecked")
   public <C1 extends Component, C2 extends Component, C3 extends Component> View3<C1, C2, C3> createView(Class<C1> c1Class, Class<C2> c2Class, Class<C3> c3Class) {
-    return (View3<C1, C2, C3>) getCachedViewOrCreate(View3.class, () -> new View3<>(c1Class, c2Class, c3Class), new Class[]{
+    return (View3<C1, C2, C3>) getCachedViewOrCreate(View3.class, () -> new View3Impl<>(componentLookup, c1Class, c2Class, c3Class), new Class[]{
       c1Class, c2Class, c3Class
     });
   }
@@ -92,7 +95,7 @@ public class ViewCache {
    */
   @SuppressWarnings("unchecked")
   public <C1 extends Component, C2 extends Component, C3 extends Component, C4 extends Component> View4<C1, C2, C3, C4> createView(Class<C1> c1Class, Class<C2> c2Class, Class<C3> c3Class, Class<C4> c4Class) {
-    return (View4<C1, C2, C3, C4>) getCachedViewOrCreate(View4.class, () -> new View4<>(c1Class, c2Class, c3Class, c4Class), new Class[]{
+    return (View4<C1, C2, C3, C4>) getCachedViewOrCreate(View4.class, () -> new View4Impl<>(componentLookup, c1Class, c2Class, c3Class, c4Class), new Class[]{
       c1Class, c2Class, c3Class, c4Class
     });
   }
@@ -105,7 +108,7 @@ public class ViewCache {
    */
   @SafeVarargs
   public final ViewN createView(Class<? extends Component>... componentClasses) {
-    return (ViewN) getCachedViewOrCreate(ViewN.class, () -> new ViewN(componentClasses), componentClasses);
+    return (ViewN) getCachedViewOrCreate(ViewN.class, () -> new ViewNImpl(componentLookup, componentClasses), componentClasses);
   }
 
   /**

@@ -1,4 +1,4 @@
-package technology.sola.ecs.view;
+package technology.sola.ecs.cache;
 
 import org.jspecify.annotations.NullMarked;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,13 +11,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @NullMarked
-class ViewNTest extends ViewNTestBase {
-  private ViewN view;
+class ViewNImplTest extends ViewNImplTestBase {
+  private ViewNImpl view;
 
   @BeforeEach
   @SuppressWarnings("unchecked")
   void setup() {
-    view = new ViewN(new Class[] { TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class});
+    view = new ViewNImpl(componentLookup, new Class[] { TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class});
   }
 
   @Test

@@ -2,6 +2,7 @@ package technology.sola.ecs;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+import technology.sola.ecs.cache.ComponentTypeIds;
 import technology.sola.ecs.cache.EntityNameCache;
 import technology.sola.ecs.cache.ViewCache;
 
@@ -60,7 +61,7 @@ public class World {
 
     this.currentCapacity = initialCapacity;
     entities = new Entity[initialCapacity];
-    viewCache = new ViewCache(this);
+    viewCache = new ViewCache(this, this::getComponentById);
     viewBuilder = new ViewBuilder(viewCache);
   }
 
@@ -380,6 +381,17 @@ public class World {
       entities[entityIndex] = null;
       addFreedEntityIndex(entityIndex);
     }
+  }
+
+  @Nullable
+  private Component getComponentById(int entityIndex, int componentId) {
+    if (componentId >= componentsById.length) {
+      return null;
+    }
+
+    @Nullable Component[] componentsOfType = componentsById[componentId];
+
+    return componentsOfType == null ? null : componentsOfType[entityIndex];
   }
 
   @Nullable
