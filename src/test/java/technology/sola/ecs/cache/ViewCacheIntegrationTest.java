@@ -9,6 +9,8 @@ import technology.sola.ecs.Entity;
 import technology.sola.ecs.World;
 import technology.sola.ecs.view.*;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @NullMarked
@@ -58,6 +60,45 @@ public class ViewCacheIntegrationTest {
     testComponentView123 = testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class);
     testComponentView1234 = testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class);
     testComponentViewN = testWorld.view().of(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class, TestComponent.class);
+  }
+
+  @Nested
+  class replaceComponent {
+    @Test
+    void shouldKeepEntryOrderAndUseNewComponent() {
+      World world = new World(3);
+      var view = world.view().of(TestComponent.class, TestComponent2.class);
+      Entity first = world.createEntity(new TestComponent(), new TestComponent2());
+      Entity second = world.createEntity(new TestComponent(), new TestComponent2());
+      Entity third = world.createEntity(new TestComponent(), new TestComponent2());
+      world.update();
+
+      TestComponent2 replacement = new TestComponent2();
+      first.addComponent(replacement);
+      world.update();
+
+      var entries = List.copyOf(view.getEntries());
+
+      assertEquals(List.of(first, second, third), entries.stream().map(View2Entry::entity).toList());
+      assertSame(replacement, entries.get(0).c2());
+    }
+
+    @Test
+    void whenEntityDisabled_shouldNotAddToViewUntilEnabled() {
+      World world = new World(1);
+      var view = world.view().of(TestComponent.class);
+      Entity entity = world.createEntity(new TestComponent());
+      world.update();
+
+      TestComponent replacement = new TestComponent();
+      entity.setDisabled(true).addComponent(replacement);
+      world.update();
+      assertTrue(view.getEntries().isEmpty());
+
+      entity.setDisabled(false);
+      world.update();
+      assertSame(replacement, view.getEntries().iterator().next().c1());
+    }
   }
 
   @Nested
