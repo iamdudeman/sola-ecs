@@ -21,7 +21,7 @@ import java.util.List;
  * @param <E> the {@link ViewEntry} implementation
  */
 @NullMarked
-public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
+abstract class ViewImpl<E extends ViewEntry> implements View<E> {
   /**
    * The component classes for the view.
    */
@@ -42,7 +42,7 @@ public abstract class ViewImpl<E extends ViewEntry> implements View<E> {
    *
    * @param componentClasses the {@link Component} classes to watch
    */
-  public ViewImpl(List<Class<? extends Component>> componentClasses) {
+  ViewImpl(List<Class<? extends Component>> componentClasses) {
     this.componentClasses = componentClasses;
   }
 
