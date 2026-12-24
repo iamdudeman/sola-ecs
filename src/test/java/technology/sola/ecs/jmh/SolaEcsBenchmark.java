@@ -196,6 +196,36 @@ public class SolaEcsBenchmark {
     blackhole.consume(world);
   }
 
+  /**
+   * Replaces a few entities each frame in a world that stays at capacity, like a game spawning and destroying
+   * projectiles. The only open slots are the ones just freed, so this measures the cost of finding them.
+   */
+  @Benchmark
+  public void churn_fullWorld(IterationOneComponentBenchmarkState benchmarkState, Blackhole blackhole) {
+    World world = benchmarkState.world;
+    int frames = 100;
+    int entitiesPerFrame = 100;
+    int spacing = COUNT / entitiesPerFrame;
+
+    for (int frame = 0; frame < frames; frame++) {
+      // destroy entities spread evenly across the world, using different ones each frame
+      for (int i = 0; i < entitiesPerFrame; i++) {
+        world.getEntityAtIndex(i * spacing + frame).destroy();
+      }
+
+      world.update();
+
+      // then create the same number of entities to fill the world again
+      for (int i = 0; i < entitiesPerFrame; i++) {
+        blackhole.consume(world.createEntity(new TestComponent()));
+      }
+
+      world.update();
+    }
+
+    blackhole.consume(world);
+  }
+
   @Benchmark
   public void resizeWorld(Blackhole blackhole) {
     World world = new World(10);
@@ -232,6 +262,21 @@ public class SolaEcsBenchmark {
     world.update();
 
     blackhole.consume(world);
+  }
+
+  @Benchmark
+  public void create_multipleViews(Blackhole blackhole) {
+    World world = new World(COUNT);
+
+    var views = IterationMultipleViewsBenchmarkState.createViews(world);
+
+    for (int i = 0; i < world.getCurrentCapacity(); i++) {
+      blackhole.consume(world.createEntity(IterationMultipleViewsBenchmarkState.componentsForIndex(i)));
+    }
+
+    world.update();
+
+    blackhole.consume(views);
   }
 
   @Benchmark
@@ -385,7 +430,11 @@ public class SolaEcsBenchmark {
 
       world.update();
 
-      views = List.of(
+      views = createViews(world);
+    }
+
+    private static List<Object> createViews(World world) {
+      return List.of(
         world.view().of(TestComponent.class),
         world.view().of(TestComponent.class, TestComponent2.class),
         world.view().of(TestComponent.class, TestComponent3.class),

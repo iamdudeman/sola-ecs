@@ -40,7 +40,11 @@ public class World {
   private long nextGeneratedUniqueId = 0;
   private int currentCapacity;
   private @Nullable Entity[] entities;
-  private int currentEntityIndex = 0;
+  // every index at or after this one has never been used
+  private int nextUnusedEntityIndex = 0;
+  // stack of indices freed by destroyed entities, reused before any unused index
+  private int[] freedEntityIndices = new int[16];
+  private int freedEntityIndexCount = 0;
   private int totalEntityCount = 0;
 
   /**
@@ -198,6 +202,10 @@ public class World {
   /**
    * Gets a {@link List} of {@link Entity} where each {@code Entity} has all of the {@link Component} classes searched for
    * and is not disabled.
+   * <p>
+   * This scans every {@code Entity} in the world and builds a new {@code List} each call. For queries that run often,
+   * such as every frame in an {@link EcsSystem}, use {@link #view()} instead, which keeps its results up to date as
+   * entities change. This method is a better fit for one-off queries or when a snapshot is needed.
    *
    * @param componentClasses array of {@code Component} classes each {@code Entity} will have
    * @return a {@code List} of {@code Entity} each having the desired {@code Component}s
@@ -370,6 +378,7 @@ public class World {
       }
 
       entities[entityIndex] = null;
+      addFreedEntityIndex(entityIndex);
     }
   }
 
@@ -381,24 +390,26 @@ public class World {
   }
 
   private int nextOpenEntityIndex() {
-    int totalEntityCounter = 1; // Starting at 1 for this entity being created
+    if (freedEntityIndexCount > 0) {
+      freedEntityIndexCount--;
 
-    while (entities[currentEntityIndex] != null) {
-      currentEntityIndex = (currentEntityIndex + 1) % currentCapacity;
-      totalEntityCounter++;
-
-      if (totalEntityCounter > currentCapacity) {
-        // every slot is taken, so the first new slot is the old capacity
-        int previousCapacity = currentCapacity;
-
-        resize();
-        currentEntityIndex = previousCapacity;
-
-        return currentEntityIndex;
-      }
+      return freedEntityIndices[freedEntityIndexCount];
     }
 
-    return currentEntityIndex;
+    if (nextUnusedEntityIndex == currentCapacity) {
+      resize();
+    }
+
+    return nextUnusedEntityIndex++;
+  }
+
+  private void addFreedEntityIndex(int entityIndex) {
+    if (freedEntityIndexCount == freedEntityIndices.length) {
+      freedEntityIndices = Arrays.copyOf(freedEntityIndices, freedEntityIndices.length * 2);
+    }
+
+    freedEntityIndices[freedEntityIndexCount] = entityIndex;
+    freedEntityIndexCount++;
   }
 
   private void resize() {
