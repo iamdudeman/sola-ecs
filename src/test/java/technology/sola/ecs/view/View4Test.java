@@ -16,7 +16,7 @@ class View4Test extends ViewNTestBase {
 
   @BeforeEach
   void setup() {
-    view = new View4<>(TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class);
+    view = new View4<>(componentLookup, TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class);
   }
 
   @Test

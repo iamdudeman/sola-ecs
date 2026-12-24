@@ -63,6 +63,31 @@ public class ViewCacheIntegrationTest {
   @Nested
   class view {
     @Test
+    void whenCreatedBeforeComponentsExistAndWorldResizes_shouldContainCurrentComponents() {
+      World world = new World(1);
+      var view2 = world.view().of(TestComponent.class, TestComponent2.class);
+      var viewN = world.view().of(new Class[]{TestComponent.class, TestComponent2.class});
+
+      for (int i = 0; i < 20; i++) {
+        world.createEntity(new TestComponent(), new TestComponent2());
+        world.update();
+      }
+
+      assertEquals(20, view2.getEntries().size());
+      assertEquals(20, viewN.getEntries().size());
+
+      for (var entry : view2.getEntries()) {
+        assertSame(entry.entity().getComponent(TestComponent.class), entry.c1());
+        assertSame(entry.entity().getComponent(TestComponent2.class), entry.c2());
+      }
+
+      for (var entry : viewN.getEntries()) {
+        assertSame(entry.entity().getComponent(TestComponent.class), entry.c(0));
+        assertSame(entry.entity().getComponent(TestComponent2.class), entry.c(1));
+      }
+    }
+
+    @Test
     void whenCalledTwice_shouldReturnSameInstance() {
       assertEquals(testComponentView1, testWorld.view().of(TestComponent.class));
       assertEquals(testComponentView12, testWorld.view().of(TestComponent.class, TestComponent2.class));

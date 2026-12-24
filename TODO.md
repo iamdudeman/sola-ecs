@@ -8,8 +8,7 @@
    - `getEntities()` and `getEnabledEntities()` also build a new list per call
    - `ViewN` builds a new list per entry, even for entities that turn out to be missing a component
    - replacing a component of the same type removes the view entry and adds a new one, instead of overwriting it in place
-2. Views still look up each component by class (`entity.getComponent(Class)`) when building entries. They could store their component ids up front and read the world's arrays directly, though this only runs when entities change, not on iteration.
-3. Memory scales with component types × capacity. Consider a sparse-set store per component type if many rarely used component types are added.
+2. Memory scales with component types × capacity. Consider a sparse-set store per component type if many rarely used component types are added.
 
 
 ## Features

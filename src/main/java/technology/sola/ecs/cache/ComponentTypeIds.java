@@ -1,6 +1,8 @@
-package technology.sola.ecs;
+package technology.sola.ecs.cache;
 
 import org.jspecify.annotations.NullMarked;
+import technology.sola.ecs.Component;
+import technology.sola.ecs.World;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -10,7 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * never reused.
  */
 @NullMarked
-final class ComponentTypeIds {
+public final class ComponentTypeIds {
   private static final AtomicInteger NEXT_ID = new AtomicInteger();
   private static final ClassValue<Integer> IDS = new ClassValue<>() {
     @Override
@@ -25,7 +27,7 @@ final class ComponentTypeIds {
    * @param componentClass the class to get the id of
    * @return the id of the class
    */
-  static int of(Class<?> componentClass) {
+  public static int of(Class<?> componentClass) {
     return IDS.get(componentClass);
   }
 

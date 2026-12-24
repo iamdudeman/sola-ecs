@@ -17,7 +17,7 @@ class ViewNTest extends ViewNTestBase {
   @BeforeEach
   @SuppressWarnings("unchecked")
   void setup() {
-    view = new ViewN(new Class[] { TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class});
+    view = new ViewN(componentLookup, new Class[] { TestComponent.class, TestComponent2.class, TestComponent3.class, TestComponent4.class});
   }
 
   @Test
