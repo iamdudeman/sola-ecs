@@ -79,7 +79,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@NullMarked
 </span><span class="modifiers">public class </span><span class="element-name type-name-label">ViewCache</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The ViewCache classes handles caching and updating <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> instances when <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> modifications are made
+<div class="block">The ViewCache classes handles caching and updating <code>ViewImpl</code> instances when <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> modifications are made
  in a <a href="../World.html" title="class in technology.sola.ecs"><code>World</code></a>.</div>
 </section>
 <section class="summary">
@@ -92,7 +92,8 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(technology.sola.ecs.World)" class="member-name-link">ViewCache</a><wbr>(<a href="../World.html" title="class in technology.sola.ecs">World</a>&nbsp;world)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(technology.sola.ecs.World,technology.sola.ecs.cache.ComponentLookup)" class="member-name-link">ViewCache</a><wbr>(<a href="../World.html" title="class in technology.sola.ecs">World</a>&nbsp;world,
+ <a href="ComponentLookup.html" title="interface in technology.sola.ecs.cache">ComponentLookup</a>&nbsp;componentLookup)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a ViewCache instance for a <a href="../World.html" title="class in technology.sola.ecs"><code>World</code></a></div>
 </div>
@@ -110,42 +111,42 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="../view/ViewN.html" title="class in technology.sola.ecs.view">ViewN</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="../view/ViewN.html" title="interface in technology.sola.ecs.view">ViewN</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createView(java.lang.Class...)" class="member-name-link">createView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets a <a href="../view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/ViewN.html" title="interface in technology.sola.ecs.view"><code>ViewN</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View1.html" title="class in technology.sola.ecs.view">View1</a>&lt;C1&gt;</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View1.html" title="interface in technology.sola.ecs.view">View1</a>&lt;C1&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createView(java.lang.Class)" class="member-name-link">createView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets a <a href="../view/View1.html" title="class in technology.sola.ecs.view"><code>View1</code></a> for the desired component class from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View1.html" title="interface in technology.sola.ecs.view"><code>View1</code></a> for the desired component class from the cache or creates it if it does not exist.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
-C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View2.html" title="class in technology.sola.ecs.view">View2</a>&lt;C1,<wbr>C2&gt;</code></div>
+C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View2.html" title="interface in technology.sola.ecs.view">View2</a>&lt;C1,<wbr>C2&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createView(java.lang.Class,java.lang.Class)" class="member-name-link">createView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C2&gt;&nbsp;c2Class)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets a <a href="../view/View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View2.html" title="interface in technology.sola.ecs.view"><code>View2</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
-C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View3.html" title="class in technology.sola.ecs.view">View3</a>&lt;C1,<wbr>C2,<wbr>C3&gt;</code></div>
+C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View3.html" title="interface in technology.sola.ecs.view">View3</a>&lt;C1,<wbr>C2,<wbr>C3&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createView(java.lang.Class,java.lang.Class,java.lang.Class)" class="member-name-link">createView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C2&gt;&nbsp;c2Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C3&gt;&nbsp;c3Class)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets a <a href="../view/View3.html" title="class in technology.sola.ecs.view"><code>View3</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View3.html" title="interface in technology.sola.ecs.view"><code>View3</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
-C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View4.html" title="class in technology.sola.ecs.view">View4</a>&lt;C1,<wbr>C2,<wbr>C3,<wbr>C4&gt;</code></div>
+C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;<br><a href="../view/View4.html" title="interface in technology.sola.ecs.view">View4</a>&lt;C1,<wbr>C2,<wbr>C3,<wbr>C4&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createView(java.lang.Class,java.lang.Class,java.lang.Class,java.lang.Class)" class="member-name-link">createView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C2&gt;&nbsp;c2Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C3&gt;&nbsp;c3Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C4&gt;&nbsp;c4Class)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets a <a href="../view/View4.html" title="class in technology.sola.ecs.view"><code>View4</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View4.html" title="interface in technology.sola.ecs.view"><code>View4</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#destroyView(java.lang.Class%5B%5D)" class="member-name-link">destroyView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;[]&nbsp;componentClasses)</code></div>
@@ -156,23 +157,23 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateForAddComponent(technology.sola.ecs.Entity,java.lang.Class)" class="member-name-link">updateForAddComponent</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClass)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s added <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s added <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateForDeletedEntity(technology.sola.ecs.Entity)" class="member-name-link">updateForDeletedEntity</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for a deleted <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for a deleted <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateForDisabledStateChange(technology.sola.ecs.Entity)" class="member-name-link">updateForDisabledStateChange</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> that was disabled or enabled.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> that was disabled or enabled.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateForRemoveComponent(technology.sola.ecs.Entity,java.lang.Class)" class="member-name-link">updateForRemoveComponent</a><wbr>(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClass)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s removed <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s removed <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
 </div>
 </div>
 </div>
@@ -192,13 +193,15 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(technology.sola.ecs.World)">
+<section class="detail" id="&lt;init&gt;(technology.sola.ecs.World,technology.sola.ecs.cache.ComponentLookup)">
 <h3>ViewCache</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ViewCache</span><wbr><span class="parameters">(<a href="../World.html" title="class in technology.sola.ecs">World</a>&nbsp;world)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ViewCache</span><wbr><span class="parameters">(<a href="../World.html" title="class in technology.sola.ecs">World</a>&nbsp;world,
+ <a href="ComponentLookup.html" title="interface in technology.sola.ecs.cache">ComponentLookup</a>&nbsp;componentLookup)</span></div>
 <div class="block">Creates a ViewCache instance for a <a href="../World.html" title="class in technology.sola.ecs"><code>World</code></a></div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>world</code> - the <code>World</code> instance</dd>
+<dd><code>componentLookup</code> - reads <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s from the <code>World</code></dd>
 </dl>
 </section>
 </li>
@@ -213,8 +216,8 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <li>
 <section class="detail" id="createView(java.lang.Class)">
 <h3>createView</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type"><a href="../view/View1.html" title="class in technology.sola.ecs.view">View1</a>&lt;C1&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class)</span></div>
-<div class="block">Gets a <a href="../view/View1.html" title="class in technology.sola.ecs.view"><code>View1</code></a> for the desired component class from the cache or creates it if it does not exist.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>&nbsp;<span class="return-type"><a href="../view/View1.html" title="interface in technology.sola.ecs.view">View1</a>&lt;C1&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class)</span></div>
+<div class="block">Gets a <a href="../view/View1.html" title="interface in technology.sola.ecs.view"><code>View1</code></a> for the desired component class from the cache or creates it if it does not exist.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>C1</code> - the component type</dd>
@@ -230,9 +233,9 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <h3>createView</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>
-<span class="return-type"><a href="../view/View2.html" title="class in technology.sola.ecs.view">View2</a>&lt;C1,<wbr>C2&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
+<span class="return-type"><a href="../view/View2.html" title="interface in technology.sola.ecs.view">View2</a>&lt;C1,<wbr>C2&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C2&gt;&nbsp;c2Class)</span></div>
-<div class="block">Gets a <a href="../view/View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View2.html" title="interface in technology.sola.ecs.view"><code>View2</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>C1</code> - the first component type</dd>
@@ -251,10 +254,10 @@ C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters-long">&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>
-<span class="return-type"><a href="../view/View3.html" title="class in technology.sola.ecs.view">View3</a>&lt;C1,<wbr>C2,<wbr>C3&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
+<span class="return-type"><a href="../view/View3.html" title="interface in technology.sola.ecs.view">View3</a>&lt;C1,<wbr>C2,<wbr>C3&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C2&gt;&nbsp;c2Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C3&gt;&nbsp;c3Class)</span></div>
-<div class="block">Gets a <a href="../view/View3.html" title="class in technology.sola.ecs.view"><code>View3</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View3.html" title="interface in technology.sola.ecs.view"><code>View3</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>C1</code> - the first component type</dd>
@@ -276,11 +279,11 @@ C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>
 C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</span>
-<span class="return-type"><a href="../view/View4.html" title="class in technology.sola.ecs.view">View4</a>&lt;C1,<wbr>C2,<wbr>C3,<wbr>C4&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
+<span class="return-type"><a href="../view/View4.html" title="interface in technology.sola.ecs.view">View4</a>&lt;C1,<wbr>C2,<wbr>C3,<wbr>C4&gt;</span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C1&gt;&nbsp;c1Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C2&gt;&nbsp;c2Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C3&gt;&nbsp;c3Class,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;C4&gt;&nbsp;c4Class)</span></div>
-<div class="block">Gets a <a href="../view/View4.html" title="class in technology.sola.ecs.view"><code>View4</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+<div class="block">Gets a <a href="../view/View4.html" title="interface in technology.sola.ecs.view"><code>View4</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>C1</code> - the first component type</dd>
@@ -301,8 +304,8 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <section class="detail" id="createView(java.lang.Class...)">
 <h3>createView</h3>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/SafeVarargs.html" title="class or interface in java.lang" class="external-link">@SafeVarargs</a>
-</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../view/ViewN.html" title="class in technology.sola.ecs.view">ViewN</a></span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</span></div>
-<div class="block">Gets a <a href="../view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
+</span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../view/ViewN.html" title="interface in technology.sola.ecs.view">ViewN</a></span>&nbsp;<span class="element-name">createView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</span></div>
+<div class="block">Gets a <a href="../view/ViewN.html" title="interface in technology.sola.ecs.view"><code>ViewN</code></a> for the desired component classes from the cache or creates it if it does not exist.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>componentClasses</code> - the component classes for the view</dd>
@@ -316,7 +319,7 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <h3>destroyView</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">destroyView</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;[]&nbsp;componentClasses)</span></div>
 <div class="block">Destroys the views for these component classes from the cache so that they no longer receive any updates. This
- drops both the typed view (such as <a href="../view/View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a>) and the <a href="../view/ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a> for the same classes, if either exists.</div>
+ drops both the typed view (such as <a href="../view/View2.html" title="interface in technology.sola.ecs.view"><code>View2</code></a>) and the <a href="../view/ViewN.html" title="interface in technology.sola.ecs.view"><code>ViewN</code></a> for the same classes, if either exists.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>componentClasses</code> - the component classes for the view</dd>
@@ -328,7 +331,7 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <h3>updateForAddComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateForAddComponent</span><wbr><span class="parameters">(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClass)</span></div>
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s added <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s added <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>entity</code> - the <code>Entity</code> updated</dd>
@@ -341,7 +344,7 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <h3>updateForRemoveComponent</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateForRemoveComponent</span><wbr><span class="parameters">(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;&nbsp;componentClass)</span></div>
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s removed <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s removed <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>entity</code> - the <code>Entity</code> updated</dd>
@@ -353,7 +356,7 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <section class="detail" id="updateForDisabledStateChange(technology.sola.ecs.Entity)">
 <h3>updateForDisabledStateChange</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateForDisabledStateChange</span><wbr><span class="parameters">(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity)</span></div>
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> that was disabled or enabled.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> that was disabled or enabled.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>entity</code> - the <code>Entity</code> update</dd>
@@ -364,7 +367,7 @@ C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">
 <section class="detail" id="updateForDeletedEntity(technology.sola.ecs.Entity)">
 <h3>updateForDeletedEntity</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateForDeletedEntity</span><wbr><span class="parameters">(<a href="../Entity.html" title="class in technology.sola.ecs">Entity</a>&nbsp;entity)</span></div>
-<div class="block">Updates cached <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a>s for a deleted <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>.</div>
+<div class="block">Updates cached <code>ViewImpl</code>s for a deleted <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>entity</code> - the <code>Entity</code> deleted</dd>

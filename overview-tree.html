@@ -63,6 +63,7 @@ loadScripts(document, 'script');</script>
 <ul>
 <li class="circle">java.lang.<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" class="type-name-link external-link" title="class or interface in java.lang">Object</a>
 <ul>
+<li class="circle">technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/ComponentTypeIds.html" class="type-name-link" title="class in technology.sola.ecs.cache">ComponentTypeIds</a></li>
 <li class="circle">technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/EcsSystem.html" class="type-name-link" title="class in technology.sola.ecs">EcsSystem</a></li>
 <li class="circle">technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Entity.html" class="type-name-link" title="class in technology.sola.ecs">Entity</a></li>
 <li class="circle">technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/EntityNameCache.html" class="type-name-link" title="class in technology.sola.ecs.cache">EntityNameCache</a></li>
@@ -94,15 +95,6 @@ loadScripts(document, 'script');</script>
 </li>
 <li class="circle">technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/ViewBuilder.html" class="type-name-link" title="class in technology.sola.ecs">ViewBuilder</a></li>
 <li class="circle">technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/ViewCache.html" class="type-name-link" title="class in technology.sola.ecs.cache">ViewCache</a></li>
-<li class="circle">technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/ViewImpl.html" class="type-name-link" title="class in technology.sola.ecs.cache">ViewImpl</a>&lt;E&gt; (implements technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View.html" title="interface in technology.sola.ecs.view">View</a>&lt;E&gt;)
-<ul>
-<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View1.html" class="type-name-link" title="class in technology.sola.ecs.view">View1</a>&lt;C1&gt;</li>
-<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View2.html" class="type-name-link" title="class in technology.sola.ecs.view">View2</a>&lt;C1,<wbr>C2&gt;</li>
-<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View3.html" class="type-name-link" title="class in technology.sola.ecs.view">View3</a>&lt;C1,<wbr>C2,<wbr>C3&gt;</li>
-<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View4.html" class="type-name-link" title="class in technology.sola.ecs.view">View4</a>&lt;C1,<wbr>C2,<wbr>C3,<wbr>C4&gt;</li>
-<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/ViewN.html" class="type-name-link" title="class in technology.sola.ecs.view">ViewN</a></li>
-</ul>
-</li>
 <li class="circle">technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/World.html" class="type-name-link" title="class in technology.sola.ecs">World</a></li>
 <li class="circle">technology.sola.ecs.io.json.<a href="technology.sola.ecs/technology/sola/ecs/io/json/WorldJsonMapper.html" class="type-name-link" title="class in technology.sola.ecs.io.json">WorldJsonMapper</a> (implements technology.sola.json.mapper.JsonMapper&lt;T&gt;)</li>
 </ul>
@@ -113,7 +105,16 @@ loadScripts(document, 'script');</script>
 <h2 title="Interface Hierarchy">Interface Hierarchy</h2>
 <ul>
 <li class="circle">technology.sola.ecs.<a href="technology.sola.ecs/technology/sola/ecs/Component.html" class="type-name-link" title="interface in technology.sola.ecs">Component</a></li>
-<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View.html" class="type-name-link" title="interface in technology.sola.ecs.view">View</a>&lt;E&gt;</li>
+<li class="circle">technology.sola.ecs.cache.<a href="technology.sola.ecs/technology/sola/ecs/cache/ComponentLookup.html" class="type-name-link" title="interface in technology.sola.ecs.cache">ComponentLookup</a></li>
+<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View.html" class="type-name-link" title="interface in technology.sola.ecs.view">View</a>&lt;E&gt;
+<ul>
+<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View1.html" class="type-name-link" title="interface in technology.sola.ecs.view">View1</a>&lt;C1&gt;</li>
+<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View2.html" class="type-name-link" title="interface in technology.sola.ecs.view">View2</a>&lt;C1,<wbr>C2&gt;</li>
+<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View3.html" class="type-name-link" title="interface in technology.sola.ecs.view">View3</a>&lt;C1,<wbr>C2,<wbr>C3&gt;</li>
+<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/View4.html" class="type-name-link" title="interface in technology.sola.ecs.view">View4</a>&lt;C1,<wbr>C2,<wbr>C3,<wbr>C4&gt;</li>
+<li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/ViewN.html" class="type-name-link" title="interface in technology.sola.ecs.view">ViewN</a></li>
+</ul>
+</li>
 <li class="circle">technology.sola.ecs.view.<a href="technology.sola.ecs/technology/sola/ecs/view/ViewEntry.html" class="type-name-link" title="interface in technology.sola.ecs.view">ViewEntry</a></li>
 <li class="circle">technology.sola.ecs.io.<a href="technology.sola.ecs/technology/sola/ecs/io/WorldIo.html" class="type-name-link" title="interface in technology.sola.ecs.io">WorldIo</a></li>
 </ul>

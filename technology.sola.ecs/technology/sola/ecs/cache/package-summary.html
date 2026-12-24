@@ -15,7 +15,11 @@
 <script type="text/javascript" src="../../../../../script-dir/jquery-ui.min.js"></script>
 </head>
 <body class="package-declaration-page">
-<script type="text/javascript">var pathtoroot = "../../../../../";
+<script type="text/javascript">var evenRowColor = "even-row-color";
+var oddRowColor = "odd-row-color";
+var tableTab = "table-tab";
+var activeTableTab = "active-table-tab";
+var pathtoroot = "../../../../../";
 loadScripts(document, 'script');</script>
 <noscript>
 <div>JavaScript is disabled on your browser.</div>
@@ -85,31 +89,37 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><a href="../view/package-summary.html">technology.sola.ecs.view</a></div>
 <div class="col-last odd-row-color">
-<div class="block">This package provides implementations of <a href="../view/View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>.</div>
+<div class="block">This package provides <a href="../view/View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>s and their entries.</div>
 </div>
 </div>
 </div>
 </li>
 <li>
 <div id="class-summary">
-<div class="caption"><span>Classes</span></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button></div>
+<div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="ComponentLookup.html" title="interface in technology.sola.ecs.cache">ComponentLookup</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="block">Reads <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s by their id from <a href="ComponentTypeIds.html" title="class in technology.sola.ecs.cache"><code>ComponentTypeIds</code></a>, so views can look up the ids of the classes they
+ watch once instead of every time an entity changes.</div>
+</div>
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ComponentTypeIds.html" title="class in technology.sola.ecs.cache">ComponentTypeIds</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Assigns each <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> class a small integer id the first time it is seen, so a <a href="../World.html" title="class in technology.sola.ecs"><code>World</code></a> can store
+ components in arrays indexed by id instead of a map keyed by class.</div>
+</div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="EntityNameCache.html" title="class in technology.sola.ecs.cache">EntityNameCache</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">The EntityNameCache class handles caching <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> by their name for quicker searching by name.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="ViewCache.html" title="class in technology.sola.ecs.cache">ViewCache</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">The ViewCache classes handles caching and updating <a href="ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> instances when <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> modifications are made
+<div class="block">The ViewCache classes handles caching and updating <code>ViewImpl</code> instances when <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> modifications are made
  in a <a href="../World.html" title="class in technology.sola.ecs"><code>World</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ViewImpl.html" title="class in technology.sola.ecs.cache">ViewImpl</a>&lt;E extends <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view">ViewEntry</a>&gt;</div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">The View class is a container of <a href="../view/ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> that are updated whenever a <a href="../World.html" title="class in technology.sola.ecs"><code>World</code></a>
- updates an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s components that now satisfies or no longer satisfies the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of watched
- <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
 </div>
 </div>
 </div>

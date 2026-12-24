@@ -65,7 +65,8 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="package-signature">package <span class="element-name">technology.sola.ecs.view</span></div>
 <section class="package-description" id="package-description">
-<div class="block">This package provides implementations of <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>.</div>
+<div class="block">This package provides <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>s and their entries. Views are created by
+ <a href="../World.html#view()"><code>World.view()</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -96,7 +97,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li>
 <div id="class-summary">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab2" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab2', 2)" class="table-tab">Classes</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="class-summary-tab0" role="tab" aria-selected="true" aria-controls="class-summary.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="class-summary-tab1" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab1', 2)" class="table-tab">Interfaces</button><button id="class-summary-tab4" role="tab" aria-selected="false" aria-controls="class-summary.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('class-summary', 'class-summary-tab4', 2)" class="table-tab">Record Classes</button></div>
 <div id="class-summary.tabpanel" role="tabpanel" aria-labelledby="class-summary-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
@@ -107,49 +108,49 @@ loadScripts(document, 'script');</script>
  updates an <a href="../Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a>'s components that now satisfies or no longer satisfies the <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of watched
  <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="View1.html" title="class in technology.sola.ecs.view">View1</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">View1 is a <a href="../cache/ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> implementation for <a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> for one <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="View1.html" title="interface in technology.sola.ecs.view">View1</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">View1 is a <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of entities that have one <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="View1Entry.html" title="class in technology.sola.ecs.view">View1Entry</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View1.html" title="class in technology.sola.ecs.view"><code>View1</code></a>.</div>
+<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View1.html" title="interface in technology.sola.ecs.view"><code>View1</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="View2.html" title="class in technology.sola.ecs.view">View2</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">View2 is a <a href="../cache/ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> implementation for <a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> for two <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="View2.html" title="interface in technology.sola.ecs.view">View2</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">View2 is a <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of entities that have two <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="View2Entry.html" title="class in technology.sola.ecs.view">View2Entry</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View2.html" title="class in technology.sola.ecs.view"><code>View2</code></a>.</div>
+<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View2.html" title="interface in technology.sola.ecs.view"><code>View2</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="View3.html" title="class in technology.sola.ecs.view">View3</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">View3 is a <a href="../cache/ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> implementation for <a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> for three <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="View3.html" title="interface in technology.sola.ecs.view">View3</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">View3 is a <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of entities that have three <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="View3Entry.html" title="class in technology.sola.ecs.view">View3Entry</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View3.html" title="class in technology.sola.ecs.view"><code>View3</code></a>.</div>
+<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View3.html" title="interface in technology.sola.ecs.view"><code>View3</code></a>.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="View4.html" title="class in technology.sola.ecs.view">View4</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
-<div class="col-last odd-row-color class-summary class-summary-tab2">
-<div class="block">View4 is a <a href="../cache/ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> implementation for <a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> for four <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>.</div>
+<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="View4.html" title="interface in technology.sola.ecs.view">View4</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
+<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="block">View4 is a <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of entities that have four <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab4"><a href="View4Entry.html" title="class in technology.sola.ecs.view">View4Entry</a>&lt;C1 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C2 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C3 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>,<wbr>C4 extends <a href="../Component.html" title="interface in technology.sola.ecs">Component</a>&gt;</div>
 <div class="col-last even-row-color class-summary class-summary-tab4">
-<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View4.html" title="class in technology.sola.ecs.view"><code>View4</code></a>.</div>
+<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="View4.html" title="interface in technology.sola.ecs.view"><code>View4</code></a>.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab1"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view">ViewEntry</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab1">
 <div class="block">The ViewEntry interface defines the api for an entry in a <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a>.</div>
 </div>
-<div class="col-first even-row-color class-summary class-summary-tab2"><a href="ViewN.html" title="class in technology.sola.ecs.view">ViewN</a></div>
-<div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">ViewN is a <a href="../cache/ViewImpl.html" title="class in technology.sola.ecs.cache"><code>ViewImpl</code></a> implementation for <a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> for N many <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="ViewN.html" title="interface in technology.sola.ecs.view">ViewN</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
+<div class="block">ViewN is a <a href="View.html" title="interface in technology.sola.ecs.view"><code>View</code></a> of entities that have any number of <a href="../Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab4"><a href="ViewNEntry.html" title="class in technology.sola.ecs.view">ViewNEntry</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab4">
-<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="ViewN.html" title="class in technology.sola.ecs.view"><code>ViewN</code></a>.</div>
+<div class="block"><a href="ViewEntry.html" title="interface in technology.sola.ecs.view"><code>ViewEntry</code></a> implementation for <a href="ViewN.html" title="interface in technology.sola.ecs.view"><code>ViewN</code></a>.</div>
 </div>
 </div>
 </div>
