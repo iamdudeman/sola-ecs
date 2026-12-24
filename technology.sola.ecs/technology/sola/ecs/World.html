@@ -376,7 +376,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/SafeVarargs.html" title="class or interface in java.lang" class="external-link">@SafeVarargs</a>
 </span><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</span>&nbsp;<span class="element-name">findEntitiesWithComponents</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</span></div>
 <div class="block">Gets a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> where each <code>Entity</code> has all of the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> classes searched for
- and is not disabled.</div>
+ and is not disabled.
+ <p>
+ This scans every <code>Entity</code> in the world and builds a new <code>List</code> each call. For queries that run often,
+ such as every frame in an <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>, use <a href="#view()"><code>view()</code></a> instead, which keeps its results up to date as
+ entities change. This method is a better fit for one-off queries or when a snapshot is needed.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>componentClasses</code> - array of <code>Component</code> classes each <code>Entity</code> will have</dd>
