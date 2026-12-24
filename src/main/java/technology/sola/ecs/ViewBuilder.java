@@ -61,7 +61,7 @@ public class ViewBuilder {
   }
 
   /**
-   * Returns a {@link View4} of entries having three {@link Component}s.
+   * Returns a {@link View4} of entries having four {@link Component}s.
    *
    * @param <C1>    the type for the first component
    * @param <C2>    the type for the second component
