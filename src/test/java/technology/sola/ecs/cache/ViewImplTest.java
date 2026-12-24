@@ -82,7 +82,7 @@ class ViewImplTest {
   @Nested
   class updateForAddComponent {
     @Test
-    void whenAlreadyCached_shouldRemoveAndAddAgain() {
+    void whenAlreadyCached_shouldContainEntityOnce() {
       var mockEntity = Mockito.mock(Entity.class);
 
       Mockito.when(mockEntity.hasComponent(TestComponent.class)).thenReturn(true);

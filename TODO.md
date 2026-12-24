@@ -7,7 +7,6 @@
    - `findEntitiesWithComponents()` builds a new list and scans every entity slot per call, and games that do not use a view typically call it every frame. It could check the component arrays before loading each entity, and stop at the highest index ever used
    - `getEntities()` and `getEnabledEntities()` also build a new list per call
    - `ViewN` builds a new list per entry, even for entities that turn out to be missing a component
-   - replacing a component of the same type removes the view entry and adds a new one, instead of overwriting it in place
 2. Memory scales with component types × capacity. Consider a sparse-set store per component type if many rarely used component types are added.
 
 

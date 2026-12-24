@@ -97,8 +97,7 @@ abstract class ViewImpl<E extends ViewEntry> implements View<E> {
 
   void updateForAddComponent(Entity entity, Class<? extends Component> componentClass) {
     if (isWatchingComponent(componentClass)) {
-      // remove old one first in case component instance was updated
-      updateForDeletedEntity(entity);
+      // if the entity is already in this view its entry is overwritten in place, so replacing a component keeps the order
       addEntryIfValidEntity(entity);
     }
   }
