@@ -265,6 +265,21 @@ public class SolaEcsBenchmark {
   }
 
   @Benchmark
+  public void create_multipleViews(Blackhole blackhole) {
+    World world = new World(COUNT);
+
+    var views = IterationMultipleViewsBenchmarkState.createViews(world);
+
+    for (int i = 0; i < world.getCurrentCapacity(); i++) {
+      blackhole.consume(world.createEntity(IterationMultipleViewsBenchmarkState.componentsForIndex(i)));
+    }
+
+    world.update();
+
+    blackhole.consume(views);
+  }
+
+  @Benchmark
   public void update_multipleViews(IterationMultipleViewsBenchmarkState benchmarkState, Blackhole blackhole) {
     World world = benchmarkState.world;
 
@@ -415,7 +430,11 @@ public class SolaEcsBenchmark {
 
       world.update();
 
-      views = List.of(
+      views = createViews(world);
+    }
+
+    private static List<Object> createViews(World world) {
+      return List.of(
         world.view().of(TestComponent.class),
         world.view().of(TestComponent.class, TestComponent2.class),
         world.view().of(TestComponent.class, TestComponent3.class),

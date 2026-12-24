@@ -202,6 +202,10 @@ public class World {
   /**
    * Gets a {@link List} of {@link Entity} where each {@code Entity} has all of the {@link Component} classes searched for
    * and is not disabled.
+   * <p>
+   * This scans every {@code Entity} in the world and builds a new {@code List} each call. For queries that run often,
+   * such as every frame in an {@link EcsSystem}, use {@link #view()} instead, which keeps its results up to date as
+   * entities change. This method is a better fit for one-off queries or when a snapshot is needed.
    *
    * @param componentClasses array of {@code Component} classes each {@code Entity} will have
    * @return a {@code List} of {@code Entity} each having the desired {@code Component}s
