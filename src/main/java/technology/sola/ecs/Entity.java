@@ -34,8 +34,11 @@ import java.util.List;
 @NullMarked
 public class Entity {
   private final int entityIndex;
-  private final String uniqueId;
   private final World world;
+  // only used to build the unique id when it is first needed, unused if the unique id was set when created
+  private final long generatedIdNumber;
+  @Nullable
+  private String uniqueId;
   @Nullable
   private String name = null;
   private boolean isDisabled = true;
@@ -55,6 +58,10 @@ public class Entity {
    * @return the unique id of the Entity
    */
   public String getUniqueId() {
+    if (uniqueId == null) {
+      uniqueId = world.buildGeneratedUniqueId(generatedIdNumber);
+    }
+
     return uniqueId;
   }
 
@@ -202,5 +209,13 @@ public class Entity {
     this.world = world;
     this.entityIndex = entityIndex;
     this.uniqueId = uniqueId;
+    this.generatedIdNumber = -1;
+  }
+
+  Entity(World world, int entityIndex, long generatedIdNumber) {
+    this.world = world;
+    this.entityIndex = entityIndex;
+    this.uniqueId = null;
+    this.generatedIdNumber = generatedIdNumber;
   }
 }

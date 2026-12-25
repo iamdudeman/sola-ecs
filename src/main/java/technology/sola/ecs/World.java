@@ -39,7 +39,7 @@ public class World {
   private @Nullable Class<? extends Component>[] componentClassesById = newComponentClassArray(0);
   private final Queue<EntityMutation> entityMutations = new ArrayDeque<>();
   private final String baseUuid = UUID.randomUUID().toString().substring(0, 8);
-  private long nextGeneratedUniqueId = 0;
+  private long nextGeneratedIdNumber = 0;
   private int currentCapacity;
   private @Nullable Entity[] entities;
   // every index at or after this one has never been used
@@ -105,7 +105,7 @@ public class World {
    * @return a new {@code Entity}
    */
   public Entity createEntity(@Nullable String name, Component... components) {
-    return restoreEntity(baseUuid + nextGeneratedUniqueId++, name, components);
+    return addEntity(new Entity(this, nextOpenEntityIndex(), nextGeneratedIdNumber++), name, components);
   }
 
   /**
@@ -122,21 +122,7 @@ public class World {
    * @return the recreated {@code Entity}
    */
   public Entity restoreEntity(String uniqueId, @Nullable String name, Component... components) {
-    totalEntityCount++;
-
-    Entity entity = new Entity(this, nextOpenEntityIndex(), uniqueId);
-
-    entities[entity.getIndexInWorld()] = entity;
-
-    if (uniqueIdToEntityMap != null) {
-      uniqueIdToEntityMap.put(uniqueId, entity);
-    }
-
-    addEntityMutation(new EntityMutation.Created(
-      entity, name, components
-    ));
-
-    return entity;
+    return addEntity(new Entity(this, nextOpenEntityIndex(), uniqueId), name, components);
   }
 
   /**
@@ -303,6 +289,10 @@ public class World {
     }
   }
 
+  String buildGeneratedUniqueId(long generatedIdNumber) {
+    return baseUuid + generatedIdNumber;
+  }
+
   void addEntityMutation(EntityMutation entityMutation) {
     entityMutations.add(entityMutation);
   }
@@ -414,6 +404,21 @@ public class World {
     int componentId = ComponentTypeIds.of(componentClass);
 
     return componentId < componentsById.length ? componentsById[componentId] : null;
+  }
+
+  private Entity addEntity(Entity entity, @Nullable String name, Component... components) {
+    totalEntityCount++;
+    entities[entity.getIndexInWorld()] = entity;
+
+    if (uniqueIdToEntityMap != null) {
+      uniqueIdToEntityMap.put(entity.getUniqueId(), entity);
+    }
+
+    addEntityMutation(new EntityMutation.Created(
+      entity, name, components
+    ));
+
+    return entity;
   }
 
   private Map<String, Entity> buildUniqueIdToEntityMap() {

@@ -85,44 +85,44 @@ collection, can skew an `ss` score, which shows up as a large error.
 
 ```
 Benchmark                                          Mode  Cnt    Score    Error  Units
-SolaEcsBenchmark.loopingForMultipleComponent       avgt   15   26.808 ±  2.207  ms/op
-SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15    0.590 ±  0.017  ms/op
-SolaEcsBenchmark.loopingForOneComponent            avgt   15   16.740 ±  1.188  ms/op
-SolaEcsBenchmark.loopingForOneComponent_view       avgt   15    0.469 ±  0.046  ms/op
-SolaEcsBenchmark.churn_fullWorld                     ss   30    0.838 ±  0.028  ms/op
-SolaEcsBenchmark.create                              ss   30   21.452 ±  3.755  ms/op
-SolaEcsBenchmark.create_multipleViews                ss   30  267.063 ± 48.220  ms/op
-SolaEcsBenchmark.create_view                         ss   30   39.559 ± 11.745  ms/op
-SolaEcsBenchmark.delete                              ss   30    2.115 ±  0.364  ms/op
-SolaEcsBenchmark.delete_multipleViews                ss   30   70.884 ±  2.871  ms/op
-SolaEcsBenchmark.delete_view                         ss   30    4.286 ±  0.838  ms/op
-SolaEcsBenchmark.disable_multipleViews               ss   30  123.891 ± 24.020  ms/op
-SolaEcsBenchmark.resizeWorld                         ss   30   18.188 ±  6.589  ms/op
-SolaEcsBenchmark.resizeWorldWithComponents           ss   30   41.733 ± 11.509  ms/op
-SolaEcsBenchmark.update                              ss   30    5.357 ±  2.151  ms/op
-SolaEcsBenchmark.update_multipleViews                ss   30   31.103 ±  4.549  ms/op
-SolaEcsBenchmark.update_view                         ss   30    7.975 ±  1.469  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent       avgt   15   22.869 ±  1.954  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   15    0.703 ±  0.025  ms/op
+SolaEcsBenchmark.loopingForOneComponent            avgt   15   13.211 ±  0.243  ms/op
+SolaEcsBenchmark.loopingForOneComponent_view       avgt   15    0.452 ±  0.003  ms/op
+SolaEcsBenchmark.churn_fullWorld                     ss   30    0.635 ±  0.039  ms/op
+SolaEcsBenchmark.create                              ss   30   13.074 ±  3.285  ms/op
+SolaEcsBenchmark.create_multipleViews                ss   30  260.953 ± 43.238  ms/op
+SolaEcsBenchmark.create_view                         ss   30   30.155 ±  9.555  ms/op
+SolaEcsBenchmark.delete                              ss   30    2.155 ±  0.179  ms/op
+SolaEcsBenchmark.delete_multipleViews                ss   30   69.783 ±  2.889  ms/op
+SolaEcsBenchmark.delete_view                         ss   30    3.963 ±  0.485  ms/op
+SolaEcsBenchmark.disable_multipleViews               ss   30  115.287 ± 15.188  ms/op
+SolaEcsBenchmark.resizeWorld                         ss   30    9.798 ±  4.256  ms/op
+SolaEcsBenchmark.resizeWorldWithComponents           ss   30   35.315 ±  9.746  ms/op
+SolaEcsBenchmark.update                              ss   30    4.829 ±  1.674  ms/op
+SolaEcsBenchmark.update_multipleViews                ss   30   33.918 ± 18.153  ms/op
+SolaEcsBenchmark.update_view                         ss   30   10.119 ±  4.911  ms/op
 ```
 
 ### Quick results
 
 ```
 Benchmark                                          Mode  Cnt    Score    Error  Units
-SolaEcsBenchmark.loopingForMultipleComponent       avgt   10   23.787 ±  0.771  ms/op
-SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   10    0.568 ±  0.005  ms/op
-SolaEcsBenchmark.loopingForOneComponent            avgt   10   18.068 ±  0.547  ms/op
-SolaEcsBenchmark.loopingForOneComponent_view       avgt   10    0.463 ±  0.004  ms/op
-SolaEcsBenchmark.churn_fullWorld                     ss   10    0.916 ±  0.192  ms/op
-SolaEcsBenchmark.create                              ss   10   21.393 ±  3.600  ms/op
-SolaEcsBenchmark.create_multipleViews                ss   10  260.029 ± 75.343  ms/op
-SolaEcsBenchmark.create_view                         ss   10   40.722 ± 22.736  ms/op
-SolaEcsBenchmark.delete                              ss   10    3.615 ±  6.834  ms/op
-SolaEcsBenchmark.delete_multipleViews                ss   10   79.867 ± 33.570  ms/op
-SolaEcsBenchmark.delete_view                         ss   10    4.794 ±  2.074  ms/op
-SolaEcsBenchmark.disable_multipleViews               ss   10  120.310 ± 28.928  ms/op
-SolaEcsBenchmark.resizeWorld                         ss   10   18.663 ± 14.451  ms/op
-SolaEcsBenchmark.resizeWorldWithComponents           ss   10   43.416 ± 19.696  ms/op
-SolaEcsBenchmark.update                              ss   10    4.793 ±  1.280  ms/op
-SolaEcsBenchmark.update_multipleViews                ss   10   27.012 ± 11.586  ms/op
-SolaEcsBenchmark.update_view                         ss   10    8.899 ±  4.522  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent       avgt   10   21.223 ±  0.677  ms/op
+SolaEcsBenchmark.loopingForMultipleComponent_view  avgt   10    0.673 ±  0.021  ms/op
+SolaEcsBenchmark.loopingForOneComponent            avgt   10   11.080 ±  0.224  ms/op
+SolaEcsBenchmark.loopingForOneComponent_view       avgt   10    0.453 ±  0.003  ms/op
+SolaEcsBenchmark.churn_fullWorld                     ss   10    0.697 ±  0.230  ms/op
+SolaEcsBenchmark.create                              ss   10   15.580 ±  7.900  ms/op
+SolaEcsBenchmark.create_multipleViews                ss   10  254.837 ± 61.667  ms/op
+SolaEcsBenchmark.create_view                         ss   10   28.937 ± 19.756  ms/op
+SolaEcsBenchmark.delete                              ss   10    2.451 ±  0.901  ms/op
+SolaEcsBenchmark.delete_multipleViews                ss   10   77.187 ± 29.669  ms/op
+SolaEcsBenchmark.delete_view                         ss   10    4.345 ±  1.843  ms/op
+SolaEcsBenchmark.disable_multipleViews               ss   10  110.643 ± 10.328  ms/op
+SolaEcsBenchmark.resizeWorld                         ss   10   10.034 ±  6.826  ms/op
+SolaEcsBenchmark.resizeWorldWithComponents           ss   10   36.828 ± 22.052  ms/op
+SolaEcsBenchmark.update                              ss   10    4.390 ±  0.757  ms/op
+SolaEcsBenchmark.update_multipleViews                ss   10   30.453 ± 33.343  ms/op
+SolaEcsBenchmark.update_view                         ss   10    7.936 ±  2.088  ms/op
 ```

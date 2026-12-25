@@ -301,6 +301,30 @@ class WorldTest {
     }
 
     @Test
+    void whenUniqueIdGenerated_shouldBeDifferentPerEntityAndNeverChange() {
+      World world = new World(2);
+      Entity first = world.createEntity();
+      Entity second = world.createEntity();
+      Entity third = world.createEntity();
+
+      // read out of creation order, since generated ids are only built when first needed
+      String thirdId = third.getUniqueId();
+      String firstId = first.getUniqueId();
+      String secondId = second.getUniqueId();
+
+      assertEquals(3, Set.of(firstId, secondId, thirdId).size());
+
+      world.update();
+      second.destroy();
+      world.update();
+
+      assertEquals(firstId, first.getUniqueId());
+      assertEquals(secondId, second.getUniqueId());
+      assertEquals(third, world.findEntityByUniqueId(thirdId));
+      assertNull(world.findEntityByUniqueId(secondId));
+    }
+
+    @Test
     void whenIndexReused_shouldGenerateNewUniqueId() {
       World world = new World(2);
       Entity destroyed = world.createEntity();
