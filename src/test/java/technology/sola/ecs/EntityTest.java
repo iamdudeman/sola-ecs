@@ -18,7 +18,7 @@ public class EntityTest {
   class constructor {
     @Test
     void constructor_whenCreated_ShouldHaveIndexAndUniqueId() {
-      Entity entity = new Entity(mockWorld, 1, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 1, "uuid");
 
       assertEquals(1, entity.getIndexInWorld());
       assertEquals("uuid", entity.getUniqueId());
@@ -26,7 +26,7 @@ public class EntityTest {
 
     @Test
     void whenCreated_ShouldBeDisabled() {
-      Entity entity = new Entity(mockWorld, 1, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 1, "uuid");
 
       assertTrue(entity.isDisabled());
     }
@@ -36,7 +36,7 @@ public class EntityTest {
   class isAlive {
     @Test
     void whenWorldHasThisEntityAtIndex_shouldReturnTrue() {
-      Entity entity = new Entity(mockWorld, 1, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 1, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(entity);
 
       assertTrue(entity.isAlive());
@@ -44,7 +44,7 @@ public class EntityTest {
 
     @Test
     void whenWorldHasNoEntityAtIndex_shouldReturnFalse() {
-      Entity entity = new Entity(mockWorld, 1, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 1, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(null);
 
       assertFalse(entity.isAlive());
@@ -52,8 +52,8 @@ public class EntityTest {
 
     @Test
     void whenWorldHasDifferentEntityAtIndex_shouldReturnFalse() {
-      Entity entity = new Entity(mockWorld, 1, "uuid", 0);
-      Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(new Entity(mockWorld, 1, "other", 0));
+      Entity entity = new Entity(mockWorld, 1, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(1)).thenReturn(new Entity(mockWorld, 1, "other"));
 
       assertFalse(entity.isAlive());
     }
@@ -63,7 +63,7 @@ public class EntityTest {
   class setName {
     @Test
     void shouldAddEntityMutation() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
 
       entity.setName("test");
 
@@ -73,7 +73,7 @@ public class EntityTest {
 
     @Test
     void setImmediately_shouldUpdateName() {
-      Entity entity = new Entity(mockWorld, 1, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 1, "uuid");
       assertNull(entity.getName());
 
       entity.setNameImmediately("newName");
@@ -85,7 +85,7 @@ public class EntityTest {
   class setDisabled {
     @Test
     void shouldAddEntityMutation() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
 
       entity.setDisabled(false);
 
@@ -95,7 +95,7 @@ public class EntityTest {
 
     @Test
     void setImmediately_shouldUpdateDisabled() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
       assertTrue(entity.isDisabled());
 
       entity.setDisabledImmediately(false);
@@ -108,7 +108,7 @@ public class EntityTest {
   class addComponent {
     @Test
     void shouldAddEntityMutation() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
 
       entity.addComponent(new TestComponent1());
       entity.addComponent(new TestComponent1());
@@ -122,7 +122,7 @@ public class EntityTest {
   class removeComponent {
     @Test
     void shouldAddEntityMutation() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
 
       entity.removeComponent(TestComponent1.class);
 
@@ -132,7 +132,7 @@ public class EntityTest {
 
     @Test
     void shouldReturnSameEntityForChaining() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
 
       assertSame(entity, entity.removeComponent(TestComponent1.class));
     }
@@ -142,7 +142,7 @@ public class EntityTest {
   class getComponent {
     @Test
     void whenCalled_shouldGetFromWorld() {
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       entity.getComponent(TestComponent1.class);
@@ -152,8 +152,8 @@ public class EntityTest {
 
     @Test
     void whenNotAlive_shouldNotReadFromWorld() {
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
-      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other", 0));
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other"));
 
       entity.getComponent(TestComponent1.class);
 
@@ -165,7 +165,7 @@ public class EntityTest {
   class hasComponent {
     @Test
     void whenCalled_shouldGetFromWorld() {
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       entity.hasComponent(TestComponent1.class);
@@ -175,8 +175,8 @@ public class EntityTest {
 
     @Test
     void whenNotAlive_shouldNotReadFromWorld() {
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
-      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other", 0));
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other"));
 
       entity.hasComponent(TestComponent1.class);
 
@@ -188,7 +188,7 @@ public class EntityTest {
   class getCurrentComponents {
     @Test
     void whenCalled_shouldGetFromWorld() {
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       entity.getCurrentComponents();
@@ -198,8 +198,8 @@ public class EntityTest {
 
     @Test
     void whenNotAlive_shouldNotReadFromWorld() {
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
-      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other", 0));
+      Entity entity = new Entity(mockWorld, 0, "uuid");
+      Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(new Entity(mockWorld, 0, "other"));
 
       entity.getCurrentComponents();
 
@@ -211,7 +211,7 @@ public class EntityTest {
   class destroy {
     @Test
     void shouldAddEntityMutation() {
-      Entity entity = new Entity(mockWorld, 0, "", 0);
+      Entity entity = new Entity(mockWorld, 0, "");
 
       entity.destroy();
 

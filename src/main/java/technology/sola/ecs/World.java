@@ -40,7 +40,6 @@ public class World {
   private final Queue<EntityMutation> entityMutations = new ArrayDeque<>();
   private final String baseUuid = UUID.randomUUID().toString().substring(0, 8);
   private long nextGeneratedUniqueId = 0;
-  private long nextCreationOrder = 0;
   private int currentCapacity;
   private @Nullable Entity[] entities;
   // every index at or after this one has never been used
@@ -98,37 +97,39 @@ public class World {
 
   /**
    * Creates a new {@link Entity} inside this World with a random unique id. It is initialized with name and components.
+   * <p>
+   * The {@code Entity} is disabled and its name and components are not set until the next {@link #update()}.
    *
    * @param name       the name to initialize this Entity with
    * @param components the {@link Component}s to initialize the Entity with
    * @return a new {@code Entity}
    */
   public Entity createEntity(@Nullable String name, Component... components) {
-    return createEntity(null, name, components);
+    return restoreEntity(baseUuid + nextGeneratedUniqueId++, name, components);
   }
 
   /**
-   * Creates a new {@link Entity} inside this World with a set unique id. It is initialized with name and components. If
-   * the provided unique id is null, then one will be generated.
+   * Recreates a saved {@link Entity} with its original unique id. This is only meant for loading a saved World, such as
+   * in a {@link technology.sola.ecs.io.WorldIo} implementation. Use {@link #createEntity(String, Component...)} for
+   * everything else.
    * <p>
-   * The {@code Entity} is disabled and its name and components are not set until the next {@link #update()}.
+   * The unique id must not be used by another {@code Entity} in this World. This is not checked. The {@code Entity} is
+   * disabled and its name and components are not set until the next {@link #update()}.
    *
-   * @param uniqueId   the unique id to initialize this Entity with or null to generate one automatically
+   * @param uniqueId   the unique id the {@code Entity} was saved with
    * @param name       the name to initialize this Entity with
    * @param components the {@link Component}s to initialize the Entity with
-   * @return a new {@code Entity}
+   * @return the recreated {@code Entity}
    */
-  public Entity createEntity(@Nullable String uniqueId, @Nullable String name, Component... components) {
+  public Entity restoreEntity(String uniqueId, @Nullable String name, Component... components) {
     totalEntityCount++;
 
-    var entityIndex = nextOpenEntityIndex();
-    String entityUniqueId = uniqueId == null ? baseUuid + nextGeneratedUniqueId++ : uniqueId;
-    Entity entity = new Entity(this, entityIndex, entityUniqueId, nextCreationOrder++);
+    Entity entity = new Entity(this, nextOpenEntityIndex(), uniqueId);
 
     entities[entity.getIndexInWorld()] = entity;
 
     if (uniqueIdToEntityMap != null) {
-      uniqueIdToEntityMap.put(entityUniqueId, entity);
+      uniqueIdToEntityMap.put(uniqueId, entity);
     }
 
     addEntityMutation(new EntityMutation.Created(
@@ -382,8 +383,7 @@ public class World {
       totalEntityCount--;
 
       if (uniqueIdToEntityMap != null) {
-        // only remove the mapping if it still points at this entity (another entity may have been given the same id)
-        uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
+        uniqueIdToEntityMap.remove(entity.getUniqueId());
       }
 
       // views are updated for the whole entity by the caller, so components are cleared without updating them
@@ -421,10 +421,7 @@ public class World {
 
     for (Entity entity : entities) {
       if (entity != null) {
-        // the newest entity with an id wins, indices can not be used for this since they are reused
-        map.merge(
-          entity.getUniqueId(), entity, (a, b) -> a.getCreationOrder() > b.getCreationOrder() ? a : b
-        );
+        map.put(entity.getUniqueId(), entity);
       }
     }
 

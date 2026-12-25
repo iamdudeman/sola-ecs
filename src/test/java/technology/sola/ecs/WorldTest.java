@@ -282,7 +282,7 @@ class WorldTest {
     void whenEntityFoundWithUniqueID_shouldReturnEntity() {
       World world = new World(2);
       world.createEntity();
-      Entity expected = world.createEntity("unique", null, new Component[]{});
+      Entity expected = world.restoreEntity("unique", null);
 
       var result = world.findEntityByUniqueId("unique");
 
@@ -318,7 +318,7 @@ class WorldTest {
     @Test
     void whenCreated_shouldBeFoundBeforeUpdate() {
       World world = new World(2);
-      Entity expected = world.createEntity("unique", null, new Component[]{});
+      Entity expected = world.restoreEntity("unique", null);
 
       assertEquals(expected, world.findEntityByUniqueId("unique"));
     }
@@ -326,7 +326,7 @@ class WorldTest {
     @Test
     void whenDestroyed_shouldBeFoundUntilUpdate() {
       World world = new World(2);
-      Entity entity = world.createEntity("unique", null, new Component[]{});
+      Entity entity = world.restoreEntity("unique", null);
       world.update();
 
       entity.destroy();
@@ -339,8 +339,8 @@ class WorldTest {
     @Test
     void whenResized_shouldStillFindEntities() {
       World world = new World(1);
-      Entity first = world.createEntity("first", null, new Component[]{});
-      Entity second = world.createEntity("second", null, new Component[]{});
+      Entity first = world.restoreEntity("first", null);
+      Entity second = world.restoreEntity("second", null);
 
       assertEquals(first, world.findEntityByUniqueId("first"));
       assertEquals(second, world.findEntityByUniqueId("second"));
@@ -349,12 +349,12 @@ class WorldTest {
     @Test
     void whenUniqueIdReusedAfterDestroy_shouldReturnNewEntity() {
       World world = new World(2);
-      Entity destroyed = world.createEntity("unique", null, new Component[]{});
+      Entity destroyed = world.restoreEntity("unique", null);
       world.update();
       destroyed.destroy();
       world.update();
 
-      Entity replacement = world.createEntity("unique", null, new Component[]{});
+      Entity replacement = world.restoreEntity("unique", null);
 
       assertEquals(replacement, world.findEntityByUniqueId("unique"));
     }
@@ -362,11 +362,11 @@ class WorldTest {
     @Test
     void whenEntitiesChangeAfterFirstLookup_shouldStayUpToDate() {
       World world = new World(2);
-      Entity first = world.createEntity("first", null, new Component[]{});
+      Entity first = world.restoreEntity("first", null);
       world.update();
       assertEquals(first, world.findEntityByUniqueId("first"));
 
-      Entity second = world.createEntity("second", null, new Component[]{});
+      Entity second = world.restoreEntity("second", null);
       assertEquals(second, world.findEntityByUniqueId("second"));
 
       first.destroy();
@@ -378,46 +378,14 @@ class WorldTest {
     @Test
     void whenDestroyedBeforeFirstLookup_shouldReturnNull() {
       World world = new World(2);
-      Entity destroyed = world.createEntity("destroyed", null, new Component[]{});
-      Entity remaining = world.createEntity("remaining", null, new Component[]{});
+      Entity destroyed = world.restoreEntity("destroyed", null);
+      Entity remaining = world.restoreEntity("remaining", null);
       world.update();
       destroyed.destroy();
       world.update();
 
       assertNull(world.findEntityByUniqueId("destroyed"));
       assertEquals(remaining, world.findEntityByUniqueId("remaining"));
-    }
-
-    @Test
-    void whenDuplicateUniqueIdBeforeFirstLookup_shouldReturnNewerEntityEvenAtLowerIndex() {
-      World world = new World(2);
-      Entity placeholder = world.createEntity();
-      Entity older = world.createEntity("unique", null, new Component[]{});
-      world.update();
-      placeholder.destroy();
-      world.update();
-
-      Entity newer = world.createEntity("unique", null, new Component[]{});
-
-      assertTrue(newer.getIndexInWorld() < older.getIndexInWorld());
-      assertEquals(newer, world.findEntityByUniqueId("unique"));
-
-      older.destroy();
-      world.update();
-      assertEquals(newer, world.findEntityByUniqueId("unique"));
-    }
-
-    @Test
-    void whenDuplicateUniqueIdAndOlderDestroyed_shouldKeepNewerEntity() {
-      World world = new World(2);
-      Entity older = world.createEntity("unique", null, new Component[]{});
-      Entity newer = world.createEntity("unique", null, new Component[]{});
-      world.update();
-
-      older.destroy();
-      world.update();
-
-      assertEquals(newer, world.findEntityByUniqueId("unique"));
     }
   }
 

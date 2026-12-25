@@ -11,7 +11,7 @@ import java.util.List;
  * <h2>Deferred mutations</h2>
  * Changes made through an Entity ({@link #addComponent(Component)}, {@link #removeComponent(Class)},
  * {@link #setName(String)}, {@link #setDisabled(boolean)} and {@link #destroy()}), as well as the name and components
- * passed to {@link World#createEntity(String, String, Component...)}, are queued. They are applied in the order they
+ * passed to {@link World#createEntity(String, Component...)}, are queued. They are applied in the order they
  * were made when {@link World#update()} is called ({@link SolaEcs#updateWorld(float)} calls it after all
  * {@link EcsSystem}s have run). Until then, reads return the previous state. For example, after
  * {@code createEntity(...)} or {@code addComponent(...)} and before {@code World.update()}:
@@ -35,7 +35,6 @@ import java.util.List;
 public class Entity {
   private final int entityIndex;
   private final String uniqueId;
-  private final long creationOrder;
   private final World world;
   @Nullable
   private String name = null;
@@ -191,13 +190,6 @@ public class Entity {
     world.addEntityMutation(new EntityMutation.Destroy(this));
   }
 
-  /**
-   * Gets when this Entity was created relative to the others in its {@link World}. Newer entities have higher values.
-   */
-  long getCreationOrder() {
-    return creationOrder;
-  }
-
   void setNameImmediately(@Nullable String name) {
     this.name = name;
   }
@@ -206,10 +198,9 @@ public class Entity {
     isDisabled = disabled;
   }
 
-  Entity(World world, int entityIndex, String uniqueId, long creationOrder) {
+  Entity(World world, int entityIndex, String uniqueId) {
     this.world = world;
     this.entityIndex = entityIndex;
     this.uniqueId = uniqueId;
-    this.creationOrder = creationOrder;
   }
 }

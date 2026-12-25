@@ -57,7 +57,7 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
-      Entity entity = new Entity(world, 0, "stale", 0);
+      Entity entity = new Entity(world, 0, "stale");
 
       var mutation = new EntityMutation.Created(entity, null, new Component[0]);
 
@@ -109,7 +109,7 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
-      Entity entity = new Entity(world, 0, "stale", 0);
+      Entity entity = new Entity(world, 0, "stale");
 
       var mutation = new EntityMutation.Name(entity, "test");
 
@@ -134,7 +134,7 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
-      Entity entity = new Entity(world, 0, "stale", 0);
+      Entity entity = new Entity(world, 0, "stale");
 
       var mutation = new EntityMutation.Disable(entity, true);
 
@@ -178,7 +178,7 @@ class EntityMutationTest {
     @Test
     void whenEntityDoesNotExist_shouldDoNothing() {
       World world = new World(2);
-      Entity entity = new Entity(world, 0, "stale", 0);
+      Entity entity = new Entity(world, 0, "stale");
 
       var mutation = new EntityMutation.Destroy(entity);
 
@@ -191,7 +191,7 @@ class EntityMutationTest {
     @Test
     void test() {
       World mockWorld = Mockito.mock(World.class);
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
       var newComponent = new TestComponent();
 
@@ -226,7 +226,7 @@ class EntityMutationTest {
     @Test
     void test() {
       World mockWorld = Mockito.mock(World.class);
-      Entity entity = new Entity(mockWorld, 0, "uuid", 0);
+      Entity entity = new Entity(mockWorld, 0, "uuid");
       Mockito.when(mockWorld.getEntityAtIndex(0)).thenReturn(entity);
 
       new EntityMutation.RemoveComponent(entity, TestComponent.class)

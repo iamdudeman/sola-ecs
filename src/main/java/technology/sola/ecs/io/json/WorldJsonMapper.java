@@ -10,8 +10,10 @@ import technology.sola.json.JsonObject;
 import technology.sola.json.mapper.JsonMapper;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * {@link JsonMapper} implementation for {@link World}.
@@ -90,13 +92,18 @@ public class WorldJsonMapper implements JsonMapper<World> {
       jsonObject.getInt(FieldKeys.MAX_ENTITY_COUNT)
     );
 
+    Set<String> uniqueIds = new HashSet<>();
+
     jsonObject.getArray(FieldKeys.ENTITIES).forEach(entityJson -> {
       JsonObject entityObject = entityJson.asObject();
-      var nameJsonElement = entityObject.get(FieldKeys.NAME);
-      Entity entity = world.createEntity(
-        entityObject.getString(FieldKeys.UNIQUE_ID),
-        nameJsonElement.isNull() ? null : nameJsonElement.asString()
-      );
+      var name = entityObject.getStringOrNull(FieldKeys.NAME);
+      String uniqueId = entityObject.getString(FieldKeys.UNIQUE_ID);
+
+      if (!uniqueIds.add(uniqueId)) {
+        throw new IllegalArgumentException("Saved World has more than one Entity with unique id [" + uniqueId + "]");
+      }
+
+      Entity entity = world.restoreEntity(uniqueId, name);
 
       entityObject.getArray(FieldKeys.COMPONENTS).forEach(componentJson -> {
         JsonObject componentObject = componentJson.asObject();
