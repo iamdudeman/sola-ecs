@@ -99,6 +99,21 @@ class JsonWorldIoTest {
   }
 
   @Test
+  void parse_whenDuplicateUniqueId_shouldThrowException() {
+    String json = """
+      {"maxEntityCount":2,"entities":[
+        {"uniqueId":"id","name":null,"components":[]},
+        {"uniqueId":"id","name":null,"components":[]}
+      ]}
+      """;
+    JsonWorldIo worldIo = new JsonWorldIo(List.of());
+
+    var exception = assertThrows(IllegalArgumentException.class, () -> worldIo.parse(json));
+
+    assertTrue(exception.getMessage().contains("[id]"));
+  }
+
+  @Test
   void stringify_whenMissingJsonMapper_shouldThrowException() {
     World world = new World(2);
     world.createEntity()

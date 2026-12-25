@@ -29,7 +29,8 @@ import java.util.*;
 @NullMarked
 public class World {
   private final EntityNameCache entityNameCache = new EntityNameCache();
-  private final Map<String, Entity> uniqueIdToEntityMap = new HashMap<>();
+  // null until the first lookup by unique id, so worlds that never use one do not pay for it when creating entities
+  private @Nullable Map<String, Entity> uniqueIdToEntityMap = null;
   private final ViewCache viewCache;
   private final ViewBuilder viewBuilder;
   // componentsById[ComponentTypeIds.of(class)][entityIndex], an inner array is null until a component of that class is added
@@ -96,35 +97,40 @@ public class World {
 
   /**
    * Creates a new {@link Entity} inside this World with a random unique id. It is initialized with name and components.
+   * <p>
+   * The {@code Entity} is disabled and its name and components are not set until the next {@link #update()}.
    *
    * @param name       the name to initialize this Entity with
    * @param components the {@link Component}s to initialize the Entity with
    * @return a new {@code Entity}
    */
   public Entity createEntity(@Nullable String name, Component... components) {
-    return createEntity(null, name, components);
+    return restoreEntity(baseUuid + nextGeneratedUniqueId++, name, components);
   }
 
   /**
-   * Creates a new {@link Entity} inside this World with a set unique id. It is initialized with name and components. If
-   * the provided unique id is null, then one will be generated.
+   * Recreates a saved {@link Entity} with its original unique id. This is only meant for loading a saved World, such as
+   * in a {@link technology.sola.ecs.io.WorldIo} implementation. Use {@link #createEntity(String, Component...)} for
+   * everything else.
    * <p>
-   * The {@code Entity} is disabled and its name and components are not set until the next {@link #update()}.
+   * The unique id must not be used by another {@code Entity} in this World. This is not checked. The {@code Entity} is
+   * disabled and its name and components are not set until the next {@link #update()}.
    *
-   * @param uniqueId   the unique id to initialize this Entity with or null to generate one automatically
+   * @param uniqueId   the unique id the {@code Entity} was saved with
    * @param name       the name to initialize this Entity with
    * @param components the {@link Component}s to initialize the Entity with
-   * @return a new {@code Entity}
+   * @return the recreated {@code Entity}
    */
-  public Entity createEntity(@Nullable String uniqueId, @Nullable String name, Component... components) {
+  public Entity restoreEntity(String uniqueId, @Nullable String name, Component... components) {
     totalEntityCount++;
 
-    var entityIndex = nextOpenEntityIndex();
-    String entityUniqueId = uniqueId == null ? baseUuid + nextGeneratedUniqueId++ : uniqueId;
-    Entity entity = new Entity(this, entityIndex, entityUniqueId);
+    Entity entity = new Entity(this, nextOpenEntityIndex(), uniqueId);
 
     entities[entity.getIndexInWorld()] = entity;
-    uniqueIdToEntityMap.put(entityUniqueId, entity);
+
+    if (uniqueIdToEntityMap != null) {
+      uniqueIdToEntityMap.put(uniqueId, entity);
+    }
 
     addEntityMutation(new EntityMutation.Created(
       entity, name, components
@@ -157,12 +163,19 @@ public class World {
 
   /**
    * Searches for an {@link Entity} by its unique id. Returns null if not found.
+   * <p>
+   * The first call goes through every {@code Entity} in the world to build a lookup table, which is then kept up to
+   * date, so later calls are fast.
    *
    * @param uniqueId the unique id of the {@code Entity}
    * @return the {@code Entity} with desired uniqueId or null if not found
    */
   @Nullable
   public Entity findEntityByUniqueId(String uniqueId) {
+    if (uniqueIdToEntityMap == null) {
+      uniqueIdToEntityMap = buildUniqueIdToEntityMap();
+    }
+
     return uniqueIdToEntityMap.get(uniqueId);
   }
 
@@ -368,8 +381,10 @@ public class World {
 
     if (entity != null) {
       totalEntityCount--;
-      // only remove the mapping if it still points at this entity (another entity may have been given the same id)
-      uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
+
+      if (uniqueIdToEntityMap != null) {
+        uniqueIdToEntityMap.remove(entity.getUniqueId());
+      }
 
       // views are updated for the whole entity by the caller, so components are cleared without updating them
       for (@Nullable Component[] componentsOfType : componentsById) {
@@ -399,6 +414,18 @@ public class World {
     int componentId = ComponentTypeIds.of(componentClass);
 
     return componentId < componentsById.length ? componentsById[componentId] : null;
+  }
+
+  private Map<String, Entity> buildUniqueIdToEntityMap() {
+    Map<String, Entity> map = new HashMap<>((int) (totalEntityCount / 0.75f) + 1);
+
+    for (Entity entity : entities) {
+      if (entity != null) {
+        map.put(entity.getUniqueId(), entity);
+      }
+    }
+
+    return map;
   }
 
   private int nextOpenEntityIndex() {

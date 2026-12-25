@@ -11,7 +11,7 @@ import java.util.List;
  * <h2>Deferred mutations</h2>
  * Changes made through an Entity ({@link #addComponent(Component)}, {@link #removeComponent(Class)},
  * {@link #setName(String)}, {@link #setDisabled(boolean)} and {@link #destroy()}), as well as the name and components
- * passed to {@link World#createEntity(String, String, Component...)}, are queued. They are applied in the order they
+ * passed to {@link World#createEntity(String, Component...)}, are queued. They are applied in the order they
  * were made when {@link World#update()} is called ({@link SolaEcs#updateWorld(float)} calls it after all
  * {@link EcsSystem}s have run). Until then, reads return the previous state. For example, after
  * {@code createEntity(...)} or {@code addComponent(...)} and before {@code World.update()}:
