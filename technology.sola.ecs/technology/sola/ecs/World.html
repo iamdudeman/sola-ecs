@@ -125,69 +125,69 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEntity(java.lang.String,java.lang.String,technology.sola.ecs.Component...)" class="member-name-link">createEntity</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId,
- @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEntity(java.lang.String,technology.sola.ecs.Component...)" class="member-name-link">createEntity</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a set unique id.</div>
+<div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a random unique id.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEntity(java.lang.String,technology.sola.ecs.Component...)" class="member-name-link">createEntity</a><wbr>(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEntity(technology.sola.ecs.Component...)" class="member-name-link">createEntity</a><wbr>(<a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a random unique id.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEntity(technology.sola.ecs.Component...)" class="member-name-link">createEntity</a><wbr>(<a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dropView(java.lang.Class...)" class="member-name-link">dropView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a random unique id.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dropView(java.lang.Class...)" class="member-name-link">dropView</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Drops the views with desired <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s if they exist, both the typed view (such as
  <a href="view/View2.html" title="interface in technology.sola.ecs.view"><code>View2</code></a>) and the <a href="view/ViewN.html" title="interface in technology.sola.ecs.view"><code>ViewN</code></a> for the same classes.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntitiesWithComponents(java.lang.Class...)" class="member-name-link">findEntitiesWithComponents</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntitiesWithComponents(java.lang.Class...)" class="member-name-link">findEntitiesWithComponents</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;? extends <a href="Component.html" title="interface in technology.sola.ecs">Component</a>&gt;...&nbsp;componentClasses)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> where each <code>Entity</code> has all of the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a> classes searched for
  and is not disabled.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntityByName(java.lang.String)" class="member-name-link">findEntityByName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntityByName(java.lang.String)" class="member-name-link">findEntityByName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Searches for an <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> by its name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntityByUniqueId(java.lang.String)" class="member-name-link">findEntityByUniqueId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findEntityByUniqueId(java.lang.String)" class="member-name-link">findEntityByUniqueId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Searches for an <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> by its unique id.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentCapacity()" class="member-name-link">getCurrentCapacity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCurrentCapacity()" class="member-name-link">getCurrentCapacity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the current capacity of <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> for this world.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnabledEntities()" class="member-name-link">getEnabledEntities</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnabledEntities()" class="member-name-link">getEnabledEntities</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of all <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> in the world that are not disabled.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntities()" class="member-name-link">getEntities</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Entity.html" title="class in technology.sola.ecs">Entity</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntities()" class="member-name-link">getEntities</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of all <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> in the world even if they are disabled.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntityAtIndex(int)" class="member-name-link">getEntityAtIndex</a><wbr>(int&nbsp;index)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntityAtIndex(int)" class="member-name-link">getEntityAtIndex</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets an <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> by index or null if one is not present.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntityCount()" class="member-name-link">getEntityCount</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntityCount()" class="member-name-link">getEntityCount</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the current number of <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> in this World.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restoreEntity(java.lang.String,java.lang.String,technology.sola.ecs.Component...)" class="member-name-link">restoreEntity</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId,
+ @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Recreates a saved <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> with its original unique id.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
@@ -279,7 +279,9 @@ loadScripts(document, 'script');</script>
 <h3>createEntity</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">createEntity</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</span></div>
-<div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a random unique id. It is initialized with name and components.</div>
+<div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a random unique id. It is initialized with name and components.
+ <p>
+ The <code>Entity</code> is disabled and its name and components are not set until the next <a href="#update()"><code>update()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>name</code> - the name to initialize this Entity with</dd>
@@ -290,22 +292,24 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="createEntity(java.lang.String,java.lang.String,technology.sola.ecs.Component...)">
-<h3>createEntity</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">createEntity</span><wbr><span class="parameters">(@Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId,
+<section class="detail" id="restoreEntity(java.lang.String,java.lang.String,technology.sola.ecs.Component...)">
+<h3>restoreEntity</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">restoreEntity</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId,
  @Nullable <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="Component.html" title="interface in technology.sola.ecs">Component</a>...&nbsp;components)</span></div>
-<div class="block">Creates a new <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> inside this World with a set unique id. It is initialized with name and components. If
- the provided unique id is null, then one will be generated.
+<div class="block">Recreates a saved <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> with its original unique id. This is only meant for loading a saved World, such as
+ in a <a href="io/WorldIo.html" title="interface in technology.sola.ecs.io"><code>WorldIo</code></a> implementation. Use <a href="#createEntity(java.lang.String,technology.sola.ecs.Component...)"><code>createEntity(String, Component...)</code></a> for
+ everything else.
  <p>
- The <code>Entity</code> is disabled and its name and components are not set until the next <a href="#update()"><code>update()</code></a>.</div>
+ The unique id must not be used by another <code>Entity</code> in this World. This is not checked. The <code>Entity</code> is
+ disabled and its name and components are not set until the next <a href="#update()"><code>update()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>uniqueId</code> - the unique id to initialize this Entity with or null to generate one automatically</dd>
+<dd><code>uniqueId</code> - the unique id the <code>Entity</code> was saved with</dd>
 <dd><code>name</code> - the name to initialize this Entity with</dd>
 <dd><code>components</code> - the <a href="Component.html" title="interface in technology.sola.ecs"><code>Component</code></a>s to initialize the Entity with</dd>
 <dt>Returns:</dt>
-<dd>a new <code>Entity</code></dd>
+<dd>the recreated <code>Entity</code></dd>
 </dl>
 </section>
 </li>
@@ -339,7 +343,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="findEntityByUniqueId(java.lang.String)">
 <h3>findEntityByUniqueId</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">@Nullable <a href="Entity.html" title="class in technology.sola.ecs">Entity</a></span>&nbsp;<span class="element-name">findEntityByUniqueId</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;uniqueId)</span></div>
-<div class="block">Searches for an <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> by its unique id. Returns null if not found.</div>
+<div class="block">Searches for an <a href="Entity.html" title="class in technology.sola.ecs"><code>Entity</code></a> by its unique id. Returns null if not found.
+ <p>
+ The first call goes through every <code>Entity</code> in the world to build a lookup table, which is then kept up to
+ date, so later calls are fast.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>uniqueId</code> - the unique id of the <code>Entity</code></dd>

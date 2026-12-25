@@ -84,7 +84,7 @@ loadScripts(document, 'script');</script>
  <h2>Deferred mutations</h2>
  Changes made through an Entity (<a href="#addComponent(technology.sola.ecs.Component)"><code>addComponent(Component)</code></a>, <a href="#removeComponent(java.lang.Class)"><code>removeComponent(Class)</code></a>,
  <a href="#setName(java.lang.String)"><code>setName(String)</code></a>, <a href="#setDisabled(boolean)"><code>setDisabled(boolean)</code></a> and <a href="#destroy()"><code>destroy()</code></a>), as well as the name and components
- passed to <a href="World.html#createEntity(java.lang.String,java.lang.String,technology.sola.ecs.Component...)"><code>World.createEntity(String, String, Component...)</code></a>, are queued. They are applied in the order they
+ passed to <a href="World.html#createEntity(java.lang.String,technology.sola.ecs.Component...)"><code>World.createEntity(String, Component...)</code></a>, are queued. They are applied in the order they
  were made when <a href="World.html#update()"><code>World.update()</code></a> is called (<a href="SolaEcs.html#updateWorld(float)"><code>SolaEcs.updateWorld(float)</code></a> calls it after all
  <a href="EcsSystem.html" title="class in technology.sola.ecs"><code>EcsSystem</code></a>s have run). Until then, reads return the previous state. For example, after
  <code>createEntity(...)</code> or <code>addComponent(...)</code> and before <code>World.update()</code>:
