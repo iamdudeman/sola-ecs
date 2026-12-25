@@ -35,6 +35,7 @@ import java.util.List;
 public class Entity {
   private final int entityIndex;
   private final String uniqueId;
+  private final long creationOrder;
   private final World world;
   @Nullable
   private String name = null;
@@ -190,6 +191,13 @@ public class Entity {
     world.addEntityMutation(new EntityMutation.Destroy(this));
   }
 
+  /**
+   * Gets when this Entity was created relative to the others in its {@link World}. Newer entities have higher values.
+   */
+  long getCreationOrder() {
+    return creationOrder;
+  }
+
   void setNameImmediately(@Nullable String name) {
     this.name = name;
   }
@@ -198,9 +206,10 @@ public class Entity {
     isDisabled = disabled;
   }
 
-  Entity(World world, int entityIndex, String uniqueId) {
+  Entity(World world, int entityIndex, String uniqueId, long creationOrder) {
     this.world = world;
     this.entityIndex = entityIndex;
     this.uniqueId = uniqueId;
+    this.creationOrder = creationOrder;
   }
 }

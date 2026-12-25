@@ -29,7 +29,8 @@ import java.util.*;
 @NullMarked
 public class World {
   private final EntityNameCache entityNameCache = new EntityNameCache();
-  private final Map<String, Entity> uniqueIdToEntityMap = new HashMap<>();
+  // null until the first lookup by unique id, so worlds that never use one do not pay for it when creating entities
+  private @Nullable Map<String, Entity> uniqueIdToEntityMap = null;
   private final ViewCache viewCache;
   private final ViewBuilder viewBuilder;
   // componentsById[ComponentTypeIds.of(class)][entityIndex], an inner array is null until a component of that class is added
@@ -39,6 +40,7 @@ public class World {
   private final Queue<EntityMutation> entityMutations = new ArrayDeque<>();
   private final String baseUuid = UUID.randomUUID().toString().substring(0, 8);
   private long nextGeneratedUniqueId = 0;
+  private long nextCreationOrder = 0;
   private int currentCapacity;
   private @Nullable Entity[] entities;
   // every index at or after this one has never been used
@@ -121,10 +123,13 @@ public class World {
 
     var entityIndex = nextOpenEntityIndex();
     String entityUniqueId = uniqueId == null ? baseUuid + nextGeneratedUniqueId++ : uniqueId;
-    Entity entity = new Entity(this, entityIndex, entityUniqueId);
+    Entity entity = new Entity(this, entityIndex, entityUniqueId, nextCreationOrder++);
 
     entities[entity.getIndexInWorld()] = entity;
-    uniqueIdToEntityMap.put(entityUniqueId, entity);
+
+    if (uniqueIdToEntityMap != null) {
+      uniqueIdToEntityMap.put(entityUniqueId, entity);
+    }
 
     addEntityMutation(new EntityMutation.Created(
       entity, name, components
@@ -157,12 +162,19 @@ public class World {
 
   /**
    * Searches for an {@link Entity} by its unique id. Returns null if not found.
+   * <p>
+   * The first call goes through every {@code Entity} in the world to build a lookup table, which is then kept up to
+   * date, so later calls are fast.
    *
    * @param uniqueId the unique id of the {@code Entity}
    * @return the {@code Entity} with desired uniqueId or null if not found
    */
   @Nullable
   public Entity findEntityByUniqueId(String uniqueId) {
+    if (uniqueIdToEntityMap == null) {
+      uniqueIdToEntityMap = buildUniqueIdToEntityMap();
+    }
+
     return uniqueIdToEntityMap.get(uniqueId);
   }
 
@@ -368,8 +380,11 @@ public class World {
 
     if (entity != null) {
       totalEntityCount--;
-      // only remove the mapping if it still points at this entity (another entity may have been given the same id)
-      uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
+
+      if (uniqueIdToEntityMap != null) {
+        // only remove the mapping if it still points at this entity (another entity may have been given the same id)
+        uniqueIdToEntityMap.remove(entity.getUniqueId(), entity);
+      }
 
       // views are updated for the whole entity by the caller, so components are cleared without updating them
       for (@Nullable Component[] componentsOfType : componentsById) {
@@ -399,6 +414,21 @@ public class World {
     int componentId = ComponentTypeIds.of(componentClass);
 
     return componentId < componentsById.length ? componentsById[componentId] : null;
+  }
+
+  private Map<String, Entity> buildUniqueIdToEntityMap() {
+    Map<String, Entity> map = new HashMap<>((int) (totalEntityCount / 0.75f) + 1);
+
+    for (Entity entity : entities) {
+      if (entity != null) {
+        // the newest entity with an id wins, indices can not be used for this since they are reused
+        map.merge(
+          entity.getUniqueId(), entity, (a, b) -> a.getCreationOrder() > b.getCreationOrder() ? a : b
+        );
+      }
+    }
+
+    return map;
   }
 
   private int nextOpenEntityIndex() {
